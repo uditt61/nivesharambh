@@ -1,0 +1,17 @@
+export const SITE_CONFIG = {
+  brandName: 'Nivesh Arambh',
+  legalName: 'Nivesh Arambh Financial Services',
+  tagline: 'PLAN • INVEST • GROW',
+  arnNumber: 'ARN-XXXXXX (AMFI Registered)',
+  phone: '+91 98110 45678',
+  phoneRaw: '+919811045678',
+  whatsapp: 'https://wa.me/919811045678',
+  email: 'hello@nivesharambh.com',
+  officeAddress: 'Connaught Place, New Delhi – 110001, India',
+  founderName: 'Rajesh Sharma',
+  founderRole: 'Founder & Principal Wealth Advisor',
+  aumStat: 200,
+  clientsStat: 25000,
+  yearsStat: 25,
+  copyrightYear: 2026,
+} as const;

@@ -1,0 +1,118 @@
+/* =====================================================================
+   21st.dev @ruixen.ui/tilted-grid-hero — Scoped Stylesheet
+   Provides cylinder slice geometry & About "Closer Look" integration
+   ===================================================================== */
+
+.tgh-root {
+  position: relative;
+  overflow: hidden;
+}
+
+.tgh-band {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s ease;
+}
+
+.tgh-tile {
+  position: absolute;
+}
+
+.tgh-slice {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+  background: var(--soft-sage, #fff4ec);
+}
+
+.tgh-slice--start {
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+}
+
+.tgh-slice--end {
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+.tgh-slice-img {
+  position: absolute;
+  top: 0;
+  max-width: none !important;
+  object-fit: cover;
+  display: block;
+}
+
+/* About page "A closer look" integration (full-bleed width) */
+.na-closer-hero {
+  height: clamp(440px, 48vw, 600px);
+  width: 100%;
+  border-radius: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #fffaf6 0%, #f8f7f3 50%, #fff4ec 100%);
+}
+
+.na-closer-overlay {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 44px) 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.na-closer-top {
+  max-width: 34rem;
+}
+
+.na-closer-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(248, 247, 243, 0.85);
+  border: 1px solid rgba(23, 23, 23, 0.10);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-green);
+  margin-bottom: 10px;
+}
+
+.na-closer-heading {
+  font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--deep-green);
+  text-wrap: balance;
+}
+
+.na-closer-heading em {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--brand-green);
+}
+
+.na-closer-caption {
+  max-width: 30rem;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: balance;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(248, 247, 243, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+}
