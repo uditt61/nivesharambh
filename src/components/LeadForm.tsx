@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import type { LeadFormType } from '@/lib/leads-store';
+import { cn } from '@/lib/utils';
 
 export interface LeadFormProps {
   formType: LeadFormType;
@@ -16,7 +17,7 @@ export function LeadForm({
   formType,
   className = '',
   submitLabel,
-  submitClassName = 'btn btn-primary btn-lg',
+  submitClassName = 'inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6.5 py-4 text-[15.5px] font-bold text-white transition-colors hover:bg-brand disabled:opacity-60',
   submitStyle = { width: '100%', justifyContent: 'center' },
   children,
 }: LeadFormProps) {
@@ -77,7 +78,10 @@ export function LeadForm({
         {submitting ? 'Submitting...' : submitLabel}
       </button>
       <div
-        className={`form-status${status?.isError ? ' is-error' : ''}`}
+        className={cn(
+          'mt-3.5 min-h-[22px] text-[13.5px] font-bold',
+          status?.isError ? 'text-red-700' : 'text-brand'
+        )}
         role="status"
         aria-live="polite"
       >

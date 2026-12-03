@@ -14,9 +14,8 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { ArrowRight, ScanSearch } from 'lucide-react';
-import './xray-lens-hero.css';
+import { cn } from '@/lib/utils';
 
-const cn = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ');
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const SPRING_SOFT = { type: 'spring', stiffness: 240, damping: 30 } as const;
 const FOLLOW_SPRING = { stiffness: 160, damping: 22, mass: 0.6 };
@@ -78,10 +77,13 @@ function LensHeadline({ title, hiddenTitle }: { title: string; hiddenTitle: stri
   }, [isSteering, radius]);
 
   return (
-    <div ref={boxRef} className="xrl-lens-box">
+    <div
+      ref={boxRef}
+      className="relative mt-4 grid w-full max-w-5xl cursor-none touch-pan-y"
+    >
       <motion.h1
         style={{ maskImage: surfaceMask, WebkitMaskImage: surfaceMask }}
-        className="xrl-layer xrl-layer--top"
+        className="col-start-1 row-start-1 flex items-center justify-center px-4 py-8 text-5xl leading-[1.04] font-bold tracking-[-0.05em] text-balance text-ink sm:text-7xl lg:text-8xl"
       >
         {title}
         <span className="sr-only"> {hiddenTitle}</span>
@@ -89,7 +91,7 @@ function LensHeadline({ title, hiddenTitle }: { title: string; hiddenTitle: stri
       <motion.p
         aria-hidden
         style={{ maskImage: lensMask, WebkitMaskImage: lensMask }}
-        className="xrl-layer xrl-layer--hidden"
+        className="col-start-1 row-start-1 flex items-center justify-center rounded-3xl bg-brand px-4 py-8 font-serif text-5xl leading-[1.04] font-normal tracking-[-0.025em] text-balance text-white italic sm:text-7xl lg:text-8xl"
       >
         {hiddenTitle}
       </motion.p>
@@ -103,7 +105,7 @@ function LensHeadline({ title, hiddenTitle }: { title: string; hiddenTitle: stri
           translateX: '-50%',
           translateY: '-50%',
         }}
-        className="xrl-lens-ring"
+        className="pointer-events-none absolute top-0 left-0 rounded-full shadow-[0_25px_50px_-12px_rgb(23_23_23/0.25),0_0_0_1px_rgb(255_122_47/0.35)]"
       />
     </div>
   );
@@ -135,39 +137,62 @@ export function XRayLensHero({
 }: XRayLensHeroProps) {
   return (
     <MotionConfig reducedMotion="user">
-      <section className={cn('xrl-hero', className)}>
+      <section
+        className={cn(
+          'relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden bg-linear-to-b from-soft-orange via-ivory to-ivory px-5 pt-[clamp(116px,12vw,144px)] pb-20 text-center text-ink',
+          className
+        )}
+      >
         {eyebrow && (
-          <motion.p {...beat('eyebrow')} className="xrl-eyebrow">
-            <span aria-hidden className="xrl-ping-wrap">
-              <span className="xrl-ping-ring" />
-              <span className="xrl-ping-dot" />
+          <motion.p
+            {...beat('eyebrow')}
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-ivory/80 px-3.5 py-1.5 text-xs font-semibold text-muted-ink backdrop-blur-md"
+          >
+            <span aria-hidden className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-brand/60" />
+              <span className="relative h-2 w-2 rounded-full bg-brand" />
             </span>
             {eyebrow}
           </motion.p>
         )}
 
-        <motion.div {...beat('title')} className="xrl-title-outer">
+        <motion.div {...beat('title')} className="flex w-full justify-center">
           <LensHeadline title={title} hiddenTitle={hiddenTitle} />
         </motion.div>
 
-        <motion.p {...beat('description')} className="xrl-description">
+        <motion.p
+          {...beat('description')}
+          className="mt-2.5 max-w-xl text-lg leading-[1.65] text-balance text-muted-ink"
+        >
           {description}
         </motion.p>
 
-        <motion.div {...beat('actions')} className="xrl-actions-wrap">
-          <div className="xrl-cta-row">
-            <Link href={primaryCta.href} className="xrl-btn-primary">
+        <motion.div
+          {...beat('actions')}
+          className="mt-8 flex flex-col items-center gap-5"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href={primaryCta.href}
+              className="group inline-flex h-[46px] items-center gap-2 rounded-full bg-brand px-6.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-brand-hover"
+            >
               {primaryCta.label}
-              <ArrowRight className="xrl-btn-arrow" aria-hidden />
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden
+              />
             </Link>
             {secondaryCta && (
-              <Link href={secondaryCta.href} className="xrl-btn-secondary">
+              <Link
+                href={secondaryCta.href}
+                className="inline-flex h-[46px] items-center gap-2 rounded-full border border-hairline bg-white/80 px-6.5 text-[14.5px] font-semibold text-ink transition-colors hover:border-ink"
+              >
                 {secondaryCta.label}
               </Link>
             )}
           </div>
-          <p className="xrl-hint">
-            <ScanSearch aria-hidden style={{ width: 14, height: 14 }} />
+          <p className="inline-flex items-center gap-2 text-xs text-muted-ink">
+            <ScanSearch aria-hidden className="h-3.5 w-3.5" />
             Move over the headline to see what&apos;s underneath
           </p>
         </motion.div>

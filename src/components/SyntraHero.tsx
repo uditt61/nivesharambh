@@ -44,7 +44,6 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import './syntra-hero.css';
 
 function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(' ');
@@ -1016,31 +1015,31 @@ const StageBadges = ({
 }) => (
   <div
     className={cn(
-      'n3-stage-apps',
-      tiles ? 'n3-stage-apps--tiles' : 'n3-stage-apps--side',
+      'hidden shrink-0 items-center @min-[641px]:flex',
+      tiles
+        ? 'mt-[0.75em] justify-end gap-[0.45em]'
+        : 'col-3 row-span-2 gap-[0.3em] self-center',
       className
     )}
   >
     {stage.badges.map((key) => {
       const { Icon, color, bg, label } = BADGE_META[key];
       return tiles ? (
-        <span key={key} className="n3-app-tile" title={label}>
-          <Icon style={{ width: '1.2em', height: '1.2em', color }} strokeWidth={1.9} aria-hidden />
+        <span
+          key={key}
+          className="grid h-[2.15em] w-[2.15em] place-items-center rounded-[0.6em] border border-hairline bg-white shadow-[0_1px_2px_rgb(60_50_40/0.06)]"
+          title={label}
+        >
+          <Icon className="h-[1.2em] w-[1.2em]" style={{ color }} strokeWidth={1.9} aria-hidden />
         </span>
       ) : (
         <span
           key={key}
           title={label}
-          style={{
-            display: 'grid',
-            placeItems: 'center',
-            width: '1.45em',
-            height: '1.45em',
-            borderRadius: '0.38em',
-            background: bg,
-          }}
+          className="grid h-[1.45em] w-[1.45em] place-items-center rounded-[0.38em]"
+          style={{ background: bg }}
         >
-          <Icon style={{ width: '0.95em', height: '0.95em', color }} strokeWidth={2} aria-hidden />
+          <Icon className="h-[0.95em] w-[0.95em]" style={{ color }} strokeWidth={2} aria-hidden />
         </span>
       );
     })}
@@ -1056,24 +1055,33 @@ const StageCardBody = ({ index }: { index: number }) => {
   const Icon = 'icon' in stage && stage.icon ? STAGE_ICONS[stage.icon] : null;
 
   return (
-    <div className="n3-stage-body">
-      <span className="n3-stage-num">{String(index + 1).padStart(2, '0')}</span>
-      <div className={cn('n3-stage-head', main && 'is-main')}>
-        <p className="n3-stage-title">{stage.title}</p>
-        {main && <span className="n3-stage-main-tag">Main layer</span>}
+    <div className="grid grid-cols-[1.35em_minmax(0,1fr)_auto] items-start gap-x-[0.5em]">
+      <span className="col-1 row-1 flex h-[1.64em] items-center text-[0.8em] font-medium text-muted-ink tabular-nums">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <div
+        className={cn(
+          'col-2 row-1 flex flex-wrap items-baseline justify-between gap-x-[0.6em]',
+          main && 'col-span-2'
+        )}
+      >
+        <p className="text-[1.05em] leading-[1.25] font-semibold tracking-[-0.015em] text-ink md:whitespace-nowrap">
+          {stage.title}
+        </p>
+        {main && (
+          <span className="shrink-0 text-[0.72em] font-semibold tracking-[0.12em] text-brand uppercase">
+            Main layer
+          </span>
+        )}
       </div>
 
       {Icon && (
-        <span className="n3-stage-icon-wrap">
-          <Icon
-            style={{ width: '1.25em', height: '1.25em', color: 'var(--color-n3-accent)' }}
-            strokeWidth={1.7}
-            aria-hidden
-          />
+        <span className="col-1 row-2 mt-[0.4em] flex h-[1.276em] items-center">
+          <Icon className="h-[1.25em] w-[1.25em] text-brand" strokeWidth={1.7} aria-hidden />
         </span>
       )}
-      <div className={cn('n3-stage-items-col', main && 'is-main')}>
-        <p className="n3-stage-items-text">{stage.items.join(' · ')}</p>
+      <div className={cn('col-2 row-2 mt-[0.4em]', main && 'col-span-2')}>
+        <p className="text-[0.88em] leading-[1.45] text-muted-ink">{stage.items.join(' · ')}</p>
         {main && <StageBadges stage={stage} tiles />}
       </div>
 
@@ -1116,7 +1124,7 @@ const StageCard = ({
   return (
     <li
       style={{ top: pct(cornerY(index)), left: `${left}%`, width: `${width}%` }}
-      className="n3-stage-card-li"
+      className="absolute -translate-y-1/2"
     >
       <m.div
         style={{ opacity, x }}
@@ -1125,9 +1133,11 @@ const StageCard = ({
         }}
         onPointerLeave={() => onHover(null)}
         className={cn(
-          'n3-stage-card',
-          open && 'n3-stage-card--interactive',
-          lit && 'n3-stage-card-lit'
+          'rounded-[1.3em] border bg-white/82 p-[0.85em_0.9em] backdrop-blur-md transition-[border-color,box-shadow] duration-300',
+          open && 'pointer-events-auto',
+          lit
+            ? 'border-brand/35 shadow-[0_1px_2px_rgb(60_50_40/0.04),0_18px_38px_-18px_rgb(255_122_47/0.4),inset_0_1px_0_rgb(255_255_255/0.9)]'
+            : 'border-ink/6 shadow-[0_1px_2px_rgb(60_50_40/0.04),0_14px_34px_-18px_rgb(90_78_62/0.3),inset_0_1px_0_rgb(255_255_255/0.9)]'
         )}
       >
         <StageCardBody index={index} />
@@ -1150,7 +1160,7 @@ const StageCards = ({
   <ul
     aria-label="How Nivesh Arambh wealth architecture works"
     aria-hidden={!open}
-    className="n3-stage-cards-list"
+    className="pointer-events-none absolute inset-0 m-0 hidden list-none p-0 text-[clamp(10px,1.7cqw,15px)] md:block"
   >
     {STAGES.map((stage, i) => (
       <StageCard
@@ -1266,7 +1276,7 @@ const StageConnectors = ({
   active: boolean;
   hovered: number | null;
 }) => (
-  <div className="n3-stage-cards-list" style={{ pointerEvents: 'none' }}>
+  <div className="pointer-events-none absolute inset-0 m-0 hidden list-none p-0 text-[clamp(10px,1.7cqw,15px)] md:block">
     {STAGES.map((stage, i) => {
       const { edge, width } = STAGE_CARDS[stage.side];
       const cardEdge = stage.side === 'left' ? (edge + width) * 10 : (100 - edge - width) * 10;
@@ -1282,7 +1292,7 @@ const StageConnectors = ({
           lit={hovered === i}
           active={active}
           progress={progress}
-          className="n3-abs-svg n3-pointer-none"
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
         />
       );
     })}
@@ -1295,10 +1305,13 @@ const StageList = ({ reduce }: { reduce: boolean }) => (
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
     aria-label="How Nivesh Arambh wealth architecture works"
-    className="n3-stage-mobile-list"
+    className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 text-[13px] sm:grid-cols-2 md:hidden"
   >
     {STAGES.map((stage, i) => (
-      <li key={stage.title} className="n3-stage-card n3-stage-card--mobile">
+      <li
+        key={stage.title}
+        className="rounded-[1.3em] border border-ink/6 bg-white/82 p-[0.95em_1.05em] shadow-[0_1px_2px_rgb(60_50_40/0.04),0_14px_34px_-18px_rgb(90_78_62/0.3),inset_0_1px_0_rgb(255_255_255/0.9)] backdrop-blur-md"
+      >
         <StageCardBody index={i} />
       </li>
     ))}
@@ -1327,7 +1340,7 @@ const ParallaxLayer = ({
   const tx = useTransform(x, (v) => v * reach);
   const ty = useTransform(y, (v) => v * reach);
   return (
-    <m.div style={{ x: tx, y: ty }} className="n3-abs-fill n3-pointer-none">
+    <m.div style={{ x: tx, y: ty }} className="pointer-events-none absolute inset-0">
       {children}
     </m.div>
   );
@@ -1342,9 +1355,9 @@ const Tilted = ({
   rotateY: MotionValue<number>;
   children: ReactNode;
 }) => (
-  <div className="n3-tilted-perspective">
-    <m.div style={{ rotateX, rotateY }} className="n3-abs-fill">
-      <div className="n3-float">{children}</div>
+  <div className="pointer-events-none absolute inset-0 [perspective:1400px]">
+    <m.div style={{ rotateX, rotateY }} className="absolute inset-0">
+      <div className="n3-float-layer">{children}</div>
     </m.div>
   </div>
 );
@@ -1422,6 +1435,8 @@ const CoreVisual = () => {
     setOpen(false);
   };
 
+  const absSvgClass = 'absolute inset-0 h-full w-full overflow-visible';
+
   return (
     <LazyMotion features={domAnimation}>
       <>
@@ -1429,51 +1444,54 @@ const CoreVisual = () => {
           ref={visualRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="n3-enter n3-visual-box"
+          className="n3-enter relative mx-auto aspect-square w-full max-w-[440px] @container md:max-w-[780px] lg:mx-0 lg:w-[104%] lg:max-w-none"
         >
-          <div className="n3-abs-fill">
-            <div aria-hidden className="n3-halo" />
+          <div className="absolute inset-0">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.9),rgb(255_255_255/0))]"
+            />
 
-            <div className="n3-fade-edge">
+            <div className="absolute inset-0 lg:[mask-image:linear-gradient(to_right,transparent_0%,#000_14%)]">
               <ParallaxLayer x={x} y={y} reach={-MOTION.backdropParallax}>
-                <SyntraDepthBackdrop className="n3-abs-svg" />
-                <SyntraTechnicalBackdrop className="n3-abs-svg" />
+                <SyntraDepthBackdrop className={absSvgClass} />
+                <SyntraTechnicalBackdrop className={absSvgClass} />
               </ParallaxLayer>
             </div>
 
             <ParallaxLayer x={x} y={y} reach={MOTION.ringParallax}>
-              <m.div style={{ opacity: orbitOpacity }} className="n3-abs-fill">
-                <SyntraOrbitalSystem className="n3-abs-svg" />
+              <m.div style={{ opacity: orbitOpacity }} className="absolute inset-0">
+                <SyntraOrbitalSystem className={absSvgClass} />
                 <SyntraParticles
                   half="back"
                   animate={!reduce}
                   paused={beadsPaused}
-                  className="n3-abs-svg"
+                  className={absSvgClass}
                 />
               </m.div>
             </ParallaxLayer>
 
-            <m.div style={{ opacity: shadowOpacity }} className="n3-abs-fill">
-              <SyntraCoreShadow className="n3-abs-svg n3-pointer-none" />
+            <m.div style={{ opacity: shadowOpacity }} className="absolute inset-0">
+              <SyntraCoreShadow className={cn(absSvgClass, 'pointer-events-none')} />
             </m.div>
 
             <Tilted rotateX={rotateX} rotateY={rotateY}>
-              <m.div style={{ opacity: restOpacity }} className="n3-abs-fill">
-                <SyntraCoreObject className="n3-abs-svg" />
+              <m.div style={{ opacity: restOpacity }} className="absolute inset-0">
+                <SyntraCoreObject className={absSvgClass} />
               </m.div>
-              <m.div style={{ opacity: explodedOpacity }} className="n3-abs-fill">
-                <SyntraExplodedCore progress={progress} className="n3-abs-svg" />
+              <m.div style={{ opacity: explodedOpacity }} className="absolute inset-0">
+                <SyntraExplodedCore progress={progress} className={absSvgClass} />
               </m.div>
               <StageConnectors progress={progress} active={open && !reduce} hovered={hovered} />
             </Tilted>
 
             <ParallaxLayer x={x} y={y} reach={MOTION.ringParallax}>
-              <m.div style={{ opacity: orbitOpacity }} className="n3-abs-fill">
+              <m.div style={{ opacity: orbitOpacity }} className="absolute inset-0">
                 <SyntraParticles
                   half="front"
                   animate={!reduce}
                   paused={beadsPaused}
-                  className="n3-abs-svg"
+                  className={absSvgClass}
                 />
               </m.div>
             </ParallaxLayer>
@@ -1488,13 +1506,14 @@ const CoreVisual = () => {
             </Tilted>
           </div>
 
-          <m.p aria-hidden style={{ opacity: hintOpacity }} className="n3-hint">
-            <MousePointer2
-              style={{ width: 14, height: 14, color: 'var(--color-n3-accent)' }}
-              strokeWidth={1.8}
-            />
-            <span className="n3-hint-mouse">Hover to see how it works</span>
-            <span className="n3-hint-touch">Tap to see how it works</span>
+          <m.p
+            aria-hidden
+            style={{ opacity: hintOpacity }}
+            className="pointer-events-none absolute top-[84%] left-1/2 m-0 flex -translate-x-1/2 items-center gap-1.5 text-[12.5px] whitespace-nowrap text-muted-ink"
+          >
+            <MousePointer2 className="h-3.5 w-3.5 text-brand" strokeWidth={1.8} />
+            <span className="hidden [@media(hover:hover)]:inline">Hover to see how it works</span>
+            <span className="inline [@media(hover:hover)]:hidden">Tap to see how it works</span>
           </m.p>
 
           <button
@@ -1505,7 +1524,7 @@ const CoreVisual = () => {
             onPointerEnter={handleCorePointerEnter}
             onClick={handleCoreClick}
             onBlur={handleCoreBlur}
-            className="n3-core-hit"
+            className="focus-visible:outline-brand absolute top-[30%] left-[22%] h-[44%] w-[56%] cursor-default rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4"
           />
         </div>
         <StageList reduce={reduce} />
@@ -1523,12 +1542,10 @@ const FlipLabel = ({
   secondary?: boolean;
 }) => (
   <span className="n3-flip-box">
-    <span className={cn('n3-flip-face', secondary && 'n3-flip-face--secondary')}>
-      {children}
-    </span>
+    <span className={cn('n3-flip-face', secondary ? 'gap-3' : 'gap-2.5')}>{children}</span>
     <span
       aria-hidden
-      className={cn('n3-flip-face n3-flip-back', secondary && 'n3-flip-face--secondary')}
+      className={cn('n3-flip-face n3-flip-back', secondary ? 'gap-3' : 'gap-2.5')}
     >
       {children}
     </span>
@@ -1539,57 +1556,84 @@ const ICONS = { users: Users, star: Star, shield: ShieldCheck };
 const rise = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
 const HeroCopy = () => (
-  <div className="n3-copy-col">
-    <p {...rise(0.1)} className="n3-rise n3-eyebrow">
-      <span aria-hidden className="n3-dot" />
+  <div className="flex flex-col justify-center">
+    <p
+      {...rise(0.1)}
+      className="n3-rise flex items-center gap-3 text-[12px] font-medium tracking-[0.22em] text-muted-ink uppercase"
+    >
+      <span
+        aria-hidden
+        className="h-2 w-2 shrink-0 rounded-full bg-brand shadow-[0_0_0_4px_rgb(255_122_47/0.14)]"
+      />
       {COPY.eyebrow}
     </p>
 
-    <h1 id="n3-title" {...rise(0.18)} className="n3-rise n3-h1">
+    <h1
+      id="n3-title"
+      {...rise(0.18)}
+      className="n3-rise mt-5 text-[clamp(2.25rem,1.1rem+3.6vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.035em] text-ink sm:mt-7"
+    >
       {COPY.headline.map((line, i) => (
-        <span key={line} style={{ display: 'block' }}>
+        <span key={line} className="block">
           {line}
           {i === COPY.headline.length - 1 && (
-            <span className="n3-accent-word"> {COPY.accentWord}</span>
+            <span className="text-brand"> {COPY.accentWord}</span>
           )}
         </span>
       ))}
     </h1>
 
-    <p {...rise(0.3)} className="n3-rise n3-body">
+    <p
+      {...rise(0.3)}
+      className="n3-rise mt-5 max-w-[30rem] text-[15.5px] leading-[1.6] text-muted-ink sm:mt-7 sm:text-[17px] lg:text-[19px]"
+    >
       {COPY.body}
     </p>
 
-    <div {...rise(0.4)} className="n3-rise n3-cta-row">
-      <Link href="/start-your-sip" className="n3-flip n3-btn-primary">
+    <div
+      {...rise(0.4)}
+      className="n3-rise mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center"
+    >
+      <Link
+        href="/start-your-sip"
+        className="n3-flip inline-flex h-[52px] w-full items-center justify-center rounded-full bg-brand px-6.5 text-[15.5px] font-medium text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-[56px] sm:w-auto sm:px-7 sm:text-[16px]"
+      >
         <FlipLabel>
           {COPY.primaryCta}
-          <ArrowRight style={{ width: 16, height: 16 }} strokeWidth={1.8} aria-hidden />
+          <ArrowRight className="h-4 w-4" strokeWidth={1.8} aria-hidden />
         </FlipLabel>
       </Link>
-      <Link href="/calculators" className="n3-flip n3-btn-secondary">
+      <Link
+        href="/calculators"
+        className="n3-flip inline-flex h-[52px] w-full items-center justify-center rounded-full border border-hairline bg-white/50 px-6 text-[15.5px] font-medium text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-[56px] sm:w-auto sm:text-[16px]"
+      >
         <FlipLabel secondary>
-          <span className="n3-play-ring">
-            <Play
-              style={{ width: 10, height: 10, fill: 'currentColor' }}
-              strokeWidth={0}
-              aria-hidden
-            />
+          <span className="grid h-5 w-5 place-items-center rounded-full border border-ink">
+            <Play className="h-2.5 w-2.5 fill-current" strokeWidth={0} aria-hidden />
           </span>
           {COPY.secondaryCta}
         </FlipLabel>
       </Link>
     </div>
 
-    <dl {...rise(0.58)} className="n3-rise n3-metrics">
+    <dl
+      {...rise(0.58)}
+      className="n3-rise mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-12 sm:flex-nowrap sm:items-stretch sm:gap-0 lg:mt-20"
+    >
       {METRICS.map(({ value, label, icon }, i) => {
         const Icon = ICONS[icon];
         return (
-          <div key={label} className={cn('n3-metric-item', i > 0 && 'has-border')}>
-            <Icon className="n3-metric-icon" strokeWidth={1.25} aria-hidden />
+          <div
+            key={label}
+            className={cn(
+              'flex items-center gap-3 sm:pr-6 lg:pr-8',
+              i > 0 && 'sm:border-l sm:border-hairline sm:pl-6 lg:pl-8'
+            )}
+          >
+            <Icon className="h-7 w-7 shrink-0 text-ink sm:h-8 sm:w-8" strokeWidth={1.25} aria-hidden />
             <div>
-              <dd className="n3-metric-val">{value}</dd>
-              <dt className="n3-metric-lbl">{label}</dt>
+              <dd className="text-[14px] leading-5 font-medium text-ink">{value}</dd>
+              <dt className="text-[12.5px] leading-5 text-muted-ink sm:text-[13px]">{label}</dt>
             </div>
           </div>
         );
@@ -1672,15 +1716,24 @@ const HeroFloor = () => {
   }, []);
 
   return (
-    <div ref={ref} aria-hidden data-spot="off" className="n3-floor-wrap">
-      <SyntraFloorGrid id="n3-floor-cell" className="n3-floor" />
-      <div ref={spotRef} style={{ width: SPOT, height: SPOT }} className="n3-floor-spot">
-        <div ref={litRef} className="n3-floor-lit">
+    <div
+      ref={ref}
+      aria-hidden
+      data-spot="off"
+      className="group/floor pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <SyntraFloorGrid id="n3-floor-cell" className="n3-floor-mask absolute inset-0 opacity-35" />
+      <div
+        ref={spotRef}
+        style={{ width: SPOT, height: SPOT }}
+        className="absolute top-0 left-0 opacity-0 transition-opacity duration-400 will-change-[transform,opacity] [mask-image:radial-gradient(closest-side,#000_0%,transparent_100%)] group-data-[spot=on]/floor:opacity-70"
+      >
+        <div ref={litRef} className="n3-floor-mask absolute top-0 left-0 will-change-transform">
           <SyntraFloorGrid
             id="n3-floor-cell-lit"
             stroke="#FF7A2F"
             strokeWidth={1}
-            className="n3-abs-fill"
+            className="absolute inset-0"
           />
         </div>
       </div>
@@ -1695,10 +1748,19 @@ const motionVars = {
 
 export default function SyntraHero({ className }: { className?: string }) {
   return (
-    <div style={motionVars} className={cn('n3-root n3-bg', className)}>
-      <section aria-labelledby="n3-title" className="n3-hero">
+    <div
+      style={motionVars}
+      className={cn(
+        'w-full bg-[radial-gradient(ellipse_60%_70%_at_74%_52%,rgb(255_255_255/0.95)_0%,rgb(255_255_255/0)_70%),radial-gradient(ellipse_40%_45%_at_78%_58%,rgb(255_122_47/0.07)_0%,rgb(255_122_47/0)_70%),radial-gradient(ellipse_50%_40%_at_100%_0%,rgb(233_230_223/0.7)_0%,rgb(233_230_223/0)_70%)] bg-ivory text-ink antialiased [font-family:var(--font-onest),ui-sans-serif,system-ui,sans-serif]',
+        className
+      )}
+    >
+      <section
+        aria-labelledby="n3-title"
+        className="relative isolate overflow-x-clip pt-[84px] sm:pt-[96px] lg:min-h-[100dvh] lg:pt-[104px]"
+      >
         <HeroFloor />
-        <div className="n3-frame n3-hero-grid">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-6 px-4 pt-5 pb-10 sm:px-8 lg:min-h-[calc(100dvh-104px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:px-14 lg:py-10 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-20">
           <HeroCopy />
           <CoreVisual />
         </div>

@@ -21,8 +21,14 @@ export function BlogReadingProgress() {
   }, []);
 
   return (
-    <div className="blog-reading-progress" aria-hidden="true">
-      <span style={{ transform: `scaleX(${scale})` }} />
+    <div
+      className="pointer-events-none fixed top-0 left-0 z-[2000] h-1 w-full bg-ink/8"
+      aria-hidden="true"
+    >
+      <span
+        className="block h-full w-full origin-left bg-linear-to-r from-brand to-peach-light"
+        style={{ transform: `scaleX(${scale})` }}
+      />
     </div>
   );
 }
@@ -31,9 +37,10 @@ export function BlogToolActions() {
   const [copied, setCopied] = useState(false);
 
   return (
-    <div className="blog-tool-actions">
+    <div className="grid grid-cols-2 gap-2">
       <button
         type="button"
+        className="min-h-[38px] rounded-full border border-border bg-white text-[11.5px] font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
         onClick={() => {
           navigator.clipboard?.writeText(window.location.href);
           setCopied(true);
@@ -42,7 +49,11 @@ export function BlogToolActions() {
       >
         {copied ? 'Copied!' : 'Copy Link'}
       </button>
-      <button type="button" onClick={() => window.print()}>
+      <button
+        type="button"
+        className="min-h-[38px] rounded-full border border-border bg-white text-[11.5px] font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
+        onClick={() => window.print()}
+      >
         Print
       </button>
     </div>

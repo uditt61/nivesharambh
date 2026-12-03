@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { computeSip, formatINR } from '@/components/HomeInteractive';
+import { cn } from '@/lib/utils';
 
 export type CalcTab = 'sip' | 'lumpsum' | 'retirement' | 'goal' | 'emi' | 'swp';
 
@@ -14,6 +15,11 @@ const TAB_LABELS: { id: CalcTab; label: string }[] = [
   { id: 'swp', label: 'SWP Calculator' },
 ];
 
+const panelClass =
+  'grid grid-cols-1 gap-9 rounded-[26px] border border-border bg-[#FFFBF7] p-[clamp(24px,5vw,50px)] shadow-[0_26px_70px_rgba(23,23,23,0.08)] md:grid-cols-[1fr_0.9fr]';
+const resultBoxClass =
+  'flex flex-col justify-between rounded-[20px] bg-ink p-7.5 text-white';
+
 export function SipProjectionWidget() {
   const [amount, setAmount] = useState(10000);
   const [years, setYears] = useState(15);
@@ -22,15 +28,20 @@ export function SipProjectionWidget() {
   const { value, invested, gain } = computeSip(amount, years, rate);
 
   return (
-    <div className="calculator-panel">
+    <div className={panelClass}>
       <div>
-        <h2>SIP Projection</h2>
-        <p>Adjust monthly SIP, duration, and expected annualised return.</p>
-        <div className="calc-fields">
-          <div className="calc-field">
-            <label htmlFor="sip-widget-amount">
+        <h2 className="mb-2 text-[28px] font-bold text-ink">SIP Projection</h2>
+        <p className="text-[13.5px] text-muted-ink">
+          Adjust monthly SIP, duration, and expected annualised return.
+        </p>
+        <div className="mt-7 grid gap-5.5">
+          <div>
+            <label
+              htmlFor="sip-widget-amount"
+              className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink"
+            >
               <span>Monthly SIP Amount</span>
-              <output>&#8377;{amount.toLocaleString('en-IN')}</output>
+              <output className="text-brand">&#8377;{amount.toLocaleString('en-IN')}</output>
             </label>
             <input
               id="sip-widget-amount"
@@ -42,10 +53,13 @@ export function SipProjectionWidget() {
               onChange={(e) => setAmount(Number(e.target.value))}
             />
           </div>
-          <div className="calc-field">
-            <label htmlFor="sip-widget-years">
+          <div>
+            <label
+              htmlFor="sip-widget-years"
+              className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink"
+            >
               <span>Investment Duration</span>
-              <output>{years} yrs</output>
+              <output className="text-brand">{years} yrs</output>
             </label>
             <input
               id="sip-widget-years"
@@ -57,10 +71,13 @@ export function SipProjectionWidget() {
               onChange={(e) => setYears(Number(e.target.value))}
             />
           </div>
-          <div className="calc-field">
-            <label htmlFor="sip-widget-rate">
+          <div>
+            <label
+              htmlFor="sip-widget-rate"
+              className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink"
+            >
               <span>Expected Annual Return</span>
-              <output>{rate}%</output>
+              <output className="text-brand">{rate}%</output>
             </label>
             <input
               id="sip-widget-rate"
@@ -74,17 +91,22 @@ export function SipProjectionWidget() {
           </div>
         </div>
       </div>
-      <div className="calc-result-box">
-        <span>Projected Corpus</span>
-        <div className="calc-result-main">{formatINR(value)}</div>
-        <div className="calc-breakdown">
-          <p>
+
+      <div className={resultBoxClass}>
+        <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
+          Projected Corpus
+        </span>
+        <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+          {formatINR(value)}
+        </div>
+        <div className="grid gap-3 border-t border-white/15 pt-5">
+          <p className="flex justify-between text-[13.5px] text-white/75">
             <span>Total Amount Invested</span>
-            <strong>{formatINR(invested)}</strong>
+            <strong className="text-white">{formatINR(invested)}</strong>
           </p>
-          <p>
+          <p className="flex justify-between text-[13.5px] text-white/75">
             <span>Estimated Wealth Gain</span>
-            <strong>{formatINR(gain)}</strong>
+            <strong className="text-white">{formatINR(gain)}</strong>
           </p>
         </div>
       </div>
@@ -95,32 +117,26 @@ export function SipProjectionWidget() {
 export function CalculatorsSuite() {
   const [activeTab, setActiveTab] = useState<CalcTab>('sip');
 
-  // 1. SIP
   const [sipAmount, setSipAmount] = useState(10000);
   const [sipYears, setSipYears] = useState(15);
   const [sipRate, setSipRate] = useState(12);
 
-  // 2. Lump Sum
   const [lumpAmount, setLumpAmount] = useState(500000);
   const [lumpYears, setLumpYears] = useState(10);
   const [lumpRate, setLumpRate] = useState(12);
 
-  // 3. Retirement
   const [retExpense, setRetExpense] = useState(60000);
   const [retYears, setRetYears] = useState(20);
   const [retInflation, setRetInflation] = useState(6);
 
-  // 4. Goal Planning
   const [goalTarget, setGoalTarget] = useState(5000000);
   const [goalYears, setGoalYears] = useState(12);
   const [goalRate, setGoalRate] = useState(12);
 
-  // 5. EMI
   const [emiPrincipal, setEmiPrincipal] = useState(5000000);
   const [emiYears, setEmiYears] = useState(20);
   const [emiRate, setEmiRate] = useState(8.75);
 
-  // 6. SWP
   const [swpCorpus, setSwpCorpus] = useState(10000000);
   const [swpWithdrawal, setSwpWithdrawal] = useState(60000);
   const [swpYears, setSwpYears] = useState(15);
@@ -145,7 +161,6 @@ export function CalculatorsSuite() {
     }
   };
 
-  // Calculations
   const sipRes = computeSip(sipAmount, sipYears, sipRate);
 
   const lumpValue = lumpAmount * Math.pow(1 + lumpRate / 100, lumpYears);
@@ -181,12 +196,17 @@ export function CalculatorsSuite() {
 
   return (
     <>
-      <div className="calculator-tabs" role="tablist" aria-label="Choose a financial calculator">
+      <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Choose a financial calculator">
         {TAB_LABELS.map((tab) => (
           <button
             key={tab.id}
             type="button"
-            className={activeTab === tab.id ? 'active' : ''}
+            className={cn(
+              'min-h-[44px] rounded-full border px-4.5 text-[13px] font-bold transition-all',
+              activeTab === tab.id
+                ? 'border-ink bg-ink text-white'
+                : 'border-border bg-white text-muted-ink hover:border-brand hover:text-ink'
+            )}
             role="tab"
             aria-selected={activeTab === tab.id}
             onClick={() => handleSelectTab(tab.id)}
@@ -197,15 +217,17 @@ export function CalculatorsSuite() {
       </div>
 
       {activeTab === 'sip' && (
-        <div className="calculator-panel" data-calculator="sip">
+        <div className={panelClass} data-calculator="sip">
           <div>
-            <h2>SIP Calculator</h2>
-            <p>Estimate how regular monthly SIP investments compound over your chosen duration.</p>
-            <div className="calc-fields">
-              <div className="calc-field">
-                <label htmlFor="sip-amount">
+            <h2 className="mb-2 text-[28px] font-bold text-ink">SIP Calculator</h2>
+            <p className="text-[13.5px] text-muted-ink">
+              Estimate how regular monthly SIP investments compound over your chosen duration.
+            </p>
+            <div className="mt-7 grid gap-5.5">
+              <div>
+                <label htmlFor="sip-amount" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Monthly SIP Amount</span>
-                  <output>&#8377;{sipAmount.toLocaleString('en-IN')}</output>
+                  <output className="text-brand">&#8377;{sipAmount.toLocaleString('en-IN')}</output>
                 </label>
                 <input
                   id="sip-amount"
@@ -217,10 +239,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setSipAmount(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="sip-years">
+              <div>
+                <label htmlFor="sip-years" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Investment Duration</span>
-                  <output>{sipYears} yrs</output>
+                  <output className="text-brand">{sipYears} yrs</output>
                 </label>
                 <input
                   id="sip-years"
@@ -232,10 +254,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setSipYears(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="sip-rate">
+              <div>
+                <label htmlFor="sip-rate" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Expected Annual Return</span>
-                  <output>{sipRate}%</output>
+                  <output className="text-brand">{sipRate}%</output>
                 </label>
                 <input
                   id="sip-rate"
@@ -249,17 +271,21 @@ export function CalculatorsSuite() {
               </div>
             </div>
           </div>
-          <div className="calc-result-box">
-            <span>Projected Corpus</span>
-            <div className="calc-result-main">{formatINR(sipRes.value)}</div>
-            <div className="calc-breakdown">
-              <p>
+          <div className={resultBoxClass}>
+            <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
+              Projected Corpus
+            </span>
+            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+              {formatINR(sipRes.value)}
+            </div>
+            <div className="grid gap-3 border-t border-white/15 pt-5">
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Total Amount Invested</span>
-                <strong>{formatINR(sipRes.invested)}</strong>
+                <strong className="text-white">{formatINR(sipRes.invested)}</strong>
               </p>
-              <p>
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Estimated Wealth Gain</span>
-                <strong>{formatINR(sipRes.gain)}</strong>
+                <strong className="text-white">{formatINR(sipRes.gain)}</strong>
               </p>
             </div>
           </div>
@@ -267,15 +293,17 @@ export function CalculatorsSuite() {
       )}
 
       {activeTab === 'lumpsum' && (
-        <div className="calculator-panel" data-calculator="lumpsum">
+        <div className={panelClass} data-calculator="lumpsum">
           <div>
-            <h2>Lump Sum Calculator</h2>
-            <p>Estimate the future value of a one-time investment compounded annually.</p>
-            <div className="calc-fields">
-              <div className="calc-field">
-                <label htmlFor="lump-amount">
+            <h2 className="mb-2 text-[28px] font-bold text-ink">Lump Sum Calculator</h2>
+            <p className="text-[13.5px] text-muted-ink">
+              Estimate the future value of a one-time investment compounded annually.
+            </p>
+            <div className="mt-7 grid gap-5.5">
+              <div>
+                <label htmlFor="lump-amount" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>One-Time Investment</span>
-                  <output>&#8377;{lumpAmount.toLocaleString('en-IN')}</output>
+                  <output className="text-brand">&#8377;{lumpAmount.toLocaleString('en-IN')}</output>
                 </label>
                 <input
                   id="lump-amount"
@@ -287,10 +315,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setLumpAmount(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="lump-years">
+              <div>
+                <label htmlFor="lump-years" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Time Horizon</span>
-                  <output>{lumpYears} yrs</output>
+                  <output className="text-brand">{lumpYears} yrs</output>
                 </label>
                 <input
                   id="lump-years"
@@ -302,10 +330,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setLumpYears(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="lump-rate">
+              <div>
+                <label htmlFor="lump-rate" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Expected Annual Return</span>
-                  <output>{lumpRate}%</output>
+                  <output className="text-brand">{lumpRate}%</output>
                 </label>
                 <input
                   id="lump-rate"
@@ -319,17 +347,21 @@ export function CalculatorsSuite() {
               </div>
             </div>
           </div>
-          <div className="calc-result-box">
-            <span>Projected Future Value</span>
-            <div className="calc-result-main">{formatINR(lumpValue)}</div>
-            <div className="calc-breakdown">
-              <p>
+          <div className={resultBoxClass}>
+            <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
+              Projected Future Value
+            </span>
+            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+              {formatINR(lumpValue)}
+            </div>
+            <div className="grid gap-3 border-t border-white/15 pt-5">
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Principal Invested</span>
-                <strong>{formatINR(lumpAmount)}</strong>
+                <strong className="text-white">{formatINR(lumpAmount)}</strong>
               </p>
-              <p>
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Estimated Wealth Gain</span>
-                <strong>{formatINR(lumpGain)}</strong>
+                <strong className="text-white">{formatINR(lumpGain)}</strong>
               </p>
             </div>
           </div>
@@ -337,18 +369,17 @@ export function CalculatorsSuite() {
       )}
 
       {activeTab === 'retirement' && (
-        <div className="calculator-panel" data-calculator="retirement">
+        <div className={panelClass} data-calculator="retirement">
           <div>
-            <h2>Retirement Need Calculator</h2>
-            <p>
-              Estimate the retirement corpus required to sustain inflation-adjusted monthly
-              expenses.
+            <h2 className="mb-2 text-[28px] font-bold text-ink">Retirement Need Calculator</h2>
+            <p className="text-[13.5px] text-muted-ink">
+              Estimate the retirement corpus required to sustain inflation-adjusted monthly expenses.
             </p>
-            <div className="calc-fields">
-              <div className="calc-field">
-                <label htmlFor="ret-expense">
+            <div className="mt-7 grid gap-5.5">
+              <div>
+                <label htmlFor="ret-expense" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Current Monthly Expense</span>
-                  <output>&#8377;{retExpense.toLocaleString('en-IN')}</output>
+                  <output className="text-brand">&#8377;{retExpense.toLocaleString('en-IN')}</output>
                 </label>
                 <input
                   id="ret-expense"
@@ -360,10 +391,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setRetExpense(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="ret-years">
+              <div>
+                <label htmlFor="ret-years" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Years to Retirement</span>
-                  <output>{retYears} yrs</output>
+                  <output className="text-brand">{retYears} yrs</output>
                 </label>
                 <input
                   id="ret-years"
@@ -375,10 +406,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setRetYears(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="ret-inflation">
+              <div>
+                <label htmlFor="ret-inflation" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Assumed Inflation</span>
-                  <output>{retInflation}%</output>
+                  <output className="text-brand">{retInflation}%</output>
                 </label>
                 <input
                   id="ret-inflation"
@@ -392,17 +423,21 @@ export function CalculatorsSuite() {
               </div>
             </div>
           </div>
-          <div className="calc-result-box">
-            <span>Illustrative Retirement Corpus</span>
-            <div className="calc-result-main">{formatINR(retCorpus)}</div>
-            <div className="calc-breakdown">
-              <p>
+          <div className={resultBoxClass}>
+            <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
+              Illustrative Retirement Corpus
+            </span>
+            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+              {formatINR(retCorpus)}
+            </div>
+            <div className="grid gap-3 border-t border-white/15 pt-5">
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Future Monthly Expense</span>
-                <strong>{formatINR(retFutureMonthly)}</strong>
+                <strong className="text-white">{formatINR(retFutureMonthly)}</strong>
               </p>
-              <p>
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Horizon to Retirement</span>
-                <strong>{retYears} years</strong>
+                <strong className="text-white">{retYears} years</strong>
               </p>
             </div>
           </div>
@@ -410,15 +445,17 @@ export function CalculatorsSuite() {
       )}
 
       {activeTab === 'goal' && (
-        <div className="calculator-panel" data-calculator="goal">
+        <div className={panelClass} data-calculator="goal">
           <div>
-            <h2>Goal Planning Calculator</h2>
-            <p>Find the monthly SIP needed to reach a target milestone amount on time.</p>
-            <div className="calc-fields">
-              <div className="calc-field">
-                <label htmlFor="goal-target">
+            <h2 className="mb-2 text-[28px] font-bold text-ink">Goal Planning Calculator</h2>
+            <p className="text-[13.5px] text-muted-ink">
+              Find the monthly SIP needed to reach a target milestone amount on time.
+            </p>
+            <div className="mt-7 grid gap-5.5">
+              <div>
+                <label htmlFor="goal-target" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Target Goal Corpus</span>
-                  <output>&#8377;{goalTarget.toLocaleString('en-IN')}</output>
+                  <output className="text-brand">&#8377;{goalTarget.toLocaleString('en-IN')}</output>
                 </label>
                 <input
                   id="goal-target"
@@ -430,10 +467,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setGoalTarget(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="goal-years">
+              <div>
+                <label htmlFor="goal-years" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Years Until Goal</span>
-                  <output>{goalYears} yrs</output>
+                  <output className="text-brand">{goalYears} yrs</output>
                 </label>
                 <input
                   id="goal-years"
@@ -445,10 +482,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setGoalYears(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="goal-rate">
+              <div>
+                <label htmlFor="goal-rate" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Expected Return</span>
-                  <output>{goalRate}%</output>
+                  <output className="text-brand">{goalRate}%</output>
                 </label>
                 <input
                   id="goal-rate"
@@ -462,17 +499,21 @@ export function CalculatorsSuite() {
               </div>
             </div>
           </div>
-          <div className="calc-result-box">
-            <span>Required Monthly SIP</span>
-            <div className="calc-result-main">{formatINR(goalRequiredSip)}</div>
-            <div className="calc-breakdown">
-              <p>
+          <div className={resultBoxClass}>
+            <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
+              Required Monthly SIP
+            </span>
+            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+              {formatINR(goalRequiredSip)}
+            </div>
+            <div className="grid gap-3 border-t border-white/15 pt-5">
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Total Contributions</span>
-                <strong>{formatINR(goalTotalContrib)}</strong>
+                <strong className="text-white">{formatINR(goalTotalContrib)}</strong>
               </p>
-              <p>
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Target Corpus</span>
-                <strong>{formatINR(goalTarget)}</strong>
+                <strong className="text-white">{formatINR(goalTarget)}</strong>
               </p>
             </div>
           </div>
@@ -480,15 +521,17 @@ export function CalculatorsSuite() {
       )}
 
       {activeTab === 'emi' && (
-        <div className="calculator-panel" data-calculator="emi">
+        <div className={panelClass} data-calculator="emi">
           <div>
-            <h2>Loan EMI Calculator</h2>
-            <p>Compute monthly EMI outgo and total interest payable across tenure and rates.</p>
-            <div className="calc-fields">
-              <div className="calc-field">
-                <label htmlFor="emi-principal">
+            <h2 className="mb-2 text-[28px] font-bold text-ink">Loan EMI Calculator</h2>
+            <p className="text-[13.5px] text-muted-ink">
+              Compute monthly EMI outgo and total interest payable across tenure and rates.
+            </p>
+            <div className="mt-7 grid gap-5.5">
+              <div>
+                <label htmlFor="emi-principal" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Loan Amount</span>
-                  <output>&#8377;{emiPrincipal.toLocaleString('en-IN')}</output>
+                  <output className="text-brand">&#8377;{emiPrincipal.toLocaleString('en-IN')}</output>
                 </label>
                 <input
                   id="emi-principal"
@@ -500,10 +543,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setEmiPrincipal(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="emi-years">
+              <div>
+                <label htmlFor="emi-years" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Loan Tenure</span>
-                  <output>{emiYears} yrs</output>
+                  <output className="text-brand">{emiYears} yrs</output>
                 </label>
                 <input
                   id="emi-years"
@@ -515,10 +558,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setEmiYears(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="emi-rate">
+              <div>
+                <label htmlFor="emi-rate" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Interest Rate (p.a.)</span>
-                  <output>{emiRate}%</output>
+                  <output className="text-brand">{emiRate}%</output>
                 </label>
                 <input
                   id="emi-rate"
@@ -532,17 +575,21 @@ export function CalculatorsSuite() {
               </div>
             </div>
           </div>
-          <div className="calc-result-box">
-            <span>Monthly EMI</span>
-            <div className="calc-result-main">{formatINR(emiPayment)}</div>
-            <div className="calc-breakdown">
-              <p>
+          <div className={resultBoxClass}>
+            <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
+              Monthly EMI
+            </span>
+            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+              {formatINR(emiPayment)}
+            </div>
+            <div className="grid gap-3 border-t border-white/15 pt-5">
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Total Repayment</span>
-                <strong>{formatINR(emiTotal)}</strong>
+                <strong className="text-white">{formatINR(emiTotal)}</strong>
               </p>
-              <p>
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Total Interest Outgo</span>
-                <strong>{formatINR(emiInterest)}</strong>
+                <strong className="text-white">{formatINR(emiInterest)}</strong>
               </p>
             </div>
           </div>
@@ -550,17 +597,17 @@ export function CalculatorsSuite() {
       )}
 
       {activeTab === 'swp' && (
-        <div className="calculator-panel" data-calculator="swp">
+        <div className={panelClass} data-calculator="swp">
           <div>
-            <h2>SWP Calculator</h2>
-            <p>
+            <h2 className="mb-2 text-[28px] font-bold text-ink">SWP Calculator</h2>
+            <p className="text-[13.5px] text-muted-ink">
               Test how long a retirement or income corpus sustains regular monthly withdrawals.
             </p>
-            <div className="calc-fields">
-              <div className="calc-field">
-                <label htmlFor="swp-corpus">
+            <div className="mt-7 grid gap-5.5">
+              <div>
+                <label htmlFor="swp-corpus" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Initial Corpus</span>
-                  <output>&#8377;{swpCorpus.toLocaleString('en-IN')}</output>
+                  <output className="text-brand">&#8377;{swpCorpus.toLocaleString('en-IN')}</output>
                 </label>
                 <input
                   id="swp-corpus"
@@ -572,10 +619,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setSwpCorpus(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="swp-withdrawal">
+              <div>
+                <label htmlFor="swp-withdrawal" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Monthly Withdrawal</span>
-                  <output>&#8377;{swpWithdrawal.toLocaleString('en-IN')}</output>
+                  <output className="text-brand">&#8377;{swpWithdrawal.toLocaleString('en-IN')}</output>
                 </label>
                 <input
                   id="swp-withdrawal"
@@ -587,10 +634,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setSwpWithdrawal(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="swp-years">
+              <div>
+                <label htmlFor="swp-years" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Withdrawal Period</span>
-                  <output>{swpYears} yrs</output>
+                  <output className="text-brand">{swpYears} yrs</output>
                 </label>
                 <input
                   id="swp-years"
@@ -602,10 +649,10 @@ export function CalculatorsSuite() {
                   onChange={(e) => setSwpYears(Number(e.target.value))}
                 />
               </div>
-              <div className="calc-field">
-                <label htmlFor="swp-rate">
+              <div>
+                <label htmlFor="swp-rate" className="mb-2.5 flex justify-between text-[13.5px] font-bold text-ink">
                   <span>Assumed Return</span>
-                  <output>{swpRate}%</output>
+                  <output className="text-brand">{swpRate}%</output>
                 </label>
                 <input
                   id="swp-rate"
@@ -619,26 +666,30 @@ export function CalculatorsSuite() {
               </div>
             </div>
           </div>
-          <div className="calc-result-box">
-            <span>Estimated Balance After Period</span>
-            <div className="calc-result-main">
+          <div className={resultBoxClass}>
+            <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
+              Estimated Balance After Period
+            </span>
+            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
               {swpRemaining > 0 ? formatINR(swpRemaining) : '\u20B90'}
             </div>
-            <div className="calc-breakdown">
-              <p>
+            <div className="grid gap-3 border-t border-white/15 pt-5">
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Total Withdrawn</span>
-                <strong>{formatINR(swpWithdrawn)}</strong>
+                <strong className="text-white">{formatINR(swpWithdrawn)}</strong>
               </p>
-              <p>
+              <p className="flex justify-between text-[13.5px] text-white/75">
                 <span>Status</span>
-                <strong>{swpRemaining > 0 ? `Funded for ${swpYears} yrs` : 'Corpus may deplete'}</strong>
+                <strong className="text-white">
+                  {swpRemaining > 0 ? `Funded for ${swpYears} yrs` : 'Corpus may deplete'}
+                </strong>
               </p>
             </div>
           </div>
         </div>
       )}
 
-      <p className="calc-disclaimer">
+      <p className="mt-4.5 text-[11.5px] leading-[1.6] text-muted-ink">
         Note: All calculators above provide illustrative mathematical projections only. Actual
         mutual fund returns vary with market conditions and taxation.
       </p>

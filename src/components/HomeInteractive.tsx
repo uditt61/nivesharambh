@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/data/site';
+import { cn } from '@/lib/utils';
+import KineticGrid from '@/components/ui/kinetic-grid';
 
 export function formatINR(value: number): string {
   if (value >= 10000000) return `\u20B9${(value / 10000000).toFixed(2)} Cr`;
@@ -13,145 +15,11 @@ export function formatINR(value: number): string {
 export function computeSip(monthly: number, years: number, annualRate: number) {
   const months = years * 12;
   const rate = annualRate / 1200;
-  const value = rate ? monthly * ((Math.pow(1 + rate, months) - 1) / rate) * (1 + rate) : monthly * months;
+  const value = rate
+    ? monthly * ((Math.pow(1 + rate, months) - 1) / rate) * (1 + rate)
+    : monthly * months;
   const invested = monthly * months;
   return { value, invested, gain: value - invested };
-}
-
-export function HeroShowcase() {
-  const [activeTab, setActiveTab] = useState<'grow' | 'protect' | 'plan'>('grow');
-
-  return (
-    <div className="na-hero-showcase">
-      <div className="na-showcase-card" role="region" aria-label="Interactive Advisory Overview">
-        <div className="na-showcase-tabs" role="tablist">
-          <button
-            type="button"
-            className={`na-sc-tab${activeTab === 'grow' ? ' is-active' : ''}`}
-            role="tab"
-            aria-selected={activeTab === 'grow'}
-            onClick={() => setActiveTab('grow')}
-          >
-            01 &bull; Wealth &amp; SIP
-          </button>
-          <button
-            type="button"
-            className={`na-sc-tab${activeTab === 'protect' ? ' is-active' : ''}`}
-            role="tab"
-            aria-selected={activeTab === 'protect'}
-            onClick={() => setActiveTab('protect')}
-          >
-            02 &bull; Protection &amp; Tax
-          </button>
-          <button
-            type="button"
-            className={`na-sc-tab${activeTab === 'plan' ? ' is-active' : ''}`}
-            role="tab"
-            aria-selected={activeTab === 'plan'}
-            onClick={() => setActiveTab('plan')}
-          >
-            03 &bull; Portfolio Review
-          </button>
-        </div>
-
-        <div className={`na-sc-panel${activeTab === 'grow' ? ' is-active' : ''}`}>
-          <div className="na-sc-head">
-            <div>
-              <span>Systematic Compounding</span>
-              <h2>
-                Goal-aligned <em>SIP architecture.</em>
-              </h2>
-            </div>
-          </div>
-          <div className="na-sc-curve">
-            <img
-              src="/images/hero-wealth-curve.svg"
-              alt="Illustrative long-term compounding curve"
-            />
-          </div>
-          <div className="na-sc-metrics">
-            <div className="na-sc-metric">
-              <b>1,500+</b>
-              <span>Mutual fund schemes screened</span>
-            </div>
-            <div className="na-sc-metric">
-              <b>40+ AMCs</b>
-              <span>Multi-house access</span>
-            </div>
-          </div>
-        </div>
-
-        <div className={`na-sc-panel${activeTab === 'protect' ? ' is-active' : ''}`}>
-          <div className="na-sc-head">
-            <div>
-              <span>Risk &amp; Tax Shield</span>
-              <h2>
-                Protect first, <em>compound calmly.</em>
-              </h2>
-            </div>
-          </div>
-          <div className="na-sc-metrics" style={{ marginTop: '16px' }}>
-            <div className="na-sc-metric">
-              <b>Term Life</b>
-              <span>Income &amp; liability protection</span>
-            </div>
-            <div className="na-sc-metric">
-              <b>Health Cover</b>
-              <span>Family &amp; senior parent shield</span>
-            </div>
-            <div className="na-sc-metric">
-              <b>ELSS / 80C</b>
-              <span>Tax-aware equity allocation</span>
-            </div>
-            <div className="na-sc-metric">
-              <b>Emergency</b>
-              <span>6–12 month liquid buffer</span>
-            </div>
-          </div>
-        </div>
-
-        <div className={`na-sc-panel${activeTab === 'plan' ? ' is-active' : ''}`}>
-          <div className="na-sc-head">
-            <div>
-              <span>CAS &amp; Overlap Audit</span>
-              <h2>
-                Replace clutter <em>with conviction.</em>
-              </h2>
-            </div>
-          </div>
-          <div className="na-sc-metrics" style={{ marginTop: '16px' }}>
-            <div className="na-sc-metric">
-              <b>Overlap Check</b>
-              <span>Spot duplicate stock bets</span>
-            </div>
-            <div className="na-sc-metric">
-              <b>Rebalancing</b>
-              <span>Keep equity-debt mix aligned</span>
-            </div>
-            <div className="na-sc-metric">
-              <b>NRI Desk</b>
-              <span>NRE / NRO &amp; FEMA support</span>
-            </div>
-            <div className="na-sc-metric">
-              <b>SWP Design</b>
-              <span>Post-retirement monthly cash flow</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <Link className="na-showcase-strip" href="/contact">
-        <img src="/images/office-lounge.jpg" alt="Nivesh Arambh Advisory Lounge" />
-        <div>
-          <strong>Speak with a dedicated wealth advisor &rarr;</strong>
-          <p>
-            Schedule an in-person or video consultation for SIP planning, Demat setup, or a
-            portfolio review.
-          </p>
-        </div>
-      </Link>
-    </div>
-  );
 }
 
 export function TrustBar() {
@@ -189,26 +57,35 @@ export function TrustBar() {
     return () => io.disconnect();
   }, []);
 
+  const cells = [
+    { val: `\u20B9${aum.toLocaleString('en-IN')}Cr+`, lbl: 'Assets Under Guidance' },
+    { val: 'PAN India', lbl: 'Domestic & NRI Reach' },
+    { val: `${years}+ Yrs`, lbl: 'Capital Market Experience' },
+    { val: `${clients.toLocaleString('en-IN')}+`, lbl: 'Families & Investors Served' },
+  ];
+
   return (
-    <section className="trust" id="na-trust-bar" aria-label="Track record">
-      <div className="container">
-        <div className="trust-grid">
-          <div className="trust-cell">
-            <div className="num">&#8377;{aum.toLocaleString('en-IN')}Cr+</div>
-            <div className="lbl">Assets Under Guidance</div>
-          </div>
-          <div className="trust-cell">
-            <div className="num">PAN India</div>
-            <div className="lbl">Domestic &amp; NRI Reach</div>
-          </div>
-          <div className="trust-cell">
-            <div className="num">{years}+ Yrs</div>
-            <div className="lbl">Capital Market Experience</div>
-          </div>
-          <div className="trust-cell">
-            <div className="num">{clients.toLocaleString('en-IN')}+</div>
-            <div className="lbl">Families &amp; Investors Served</div>
-          </div>
+    <section
+      className="border-y border-border bg-white"
+      id="na-trust-bar"
+      aria-label="Track record"
+    >
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          {cells.map((cell, i) => (
+            <div
+              key={cell.lbl}
+              className={cn(
+                'px-5 py-7 transition-colors hover:bg-soft-orange sm:px-7 sm:py-9',
+                i % 2 === 1 && 'sm:border-l sm:border-border lg:border-l'
+              )}
+            >
+              <div className="text-[clamp(1.9rem,3.1vw,2.65rem)] leading-none font-extrabold tracking-[-0.03em] text-ink">
+                {cell.val}
+              </div>
+              <div className="mt-2 text-[13.5px] font-semibold text-muted-ink">{cell.lbl}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -285,62 +162,96 @@ export function EcosystemSwitcher() {
   const current = ARCH_DATA[active];
 
   return (
-    <section className="section ecosystem" id="ecosystem">
-      <div className="container">
-        <div className="section-head reveal">
-          <span className="eyebrow">Connected Architecture</span>
-          <h2 className="section-heading">
-            Four Disciplines, <span className="serif">One Coordinated Plan.</span>
+    <section className="bg-ivory py-[clamp(64px,8.5vw,112px)]" id="ecosystem">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="reveal mb-[clamp(36px,4.5vw,54px)] max-w-[720px]">
+          <span className="mb-4 inline-flex items-center gap-2.5 text-[11.5px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-[2px] before:w-5.5 before:rounded-sm before:bg-brand">
+            Connected Architecture
+          </span>
+          <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
+            Four Disciplines, <span className="font-serif font-medium italic">One Coordinated Plan.</span>
           </h2>
-          <p className="lead">
+          <p className="mt-4 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
             Select each stage below to see how Nivesh Arambh integrates planning, compounding,
             protection, and credit into a single household framework.
           </p>
         </div>
 
-        <div className="na-arch-tabs" role="tablist">
+        <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4" role="tablist">
           {(Object.keys(ARCH_DATA) as ArchKey[]).map((key) => {
             const item = ARCH_DATA[key];
+            const isActive = active === key;
             return (
               <button
                 key={key}
                 type="button"
-                className={`na-arch-tab${active === key ? ' is-active' : ''}`}
                 role="tab"
-                aria-selected={active === key}
+                aria-selected={isActive}
                 onClick={() => setActive(key)}
+                className={cn(
+                  'rounded-2xl border p-4.5 text-left transition-all duration-200 sm:p-5',
+                  isActive
+                    ? 'border-ink bg-ink text-white shadow-soft'
+                    : 'border-border bg-white text-ink hover:-translate-y-0.5 hover:border-brand'
+                )}
               >
-                <span>{item.kicker}</span>
-                <b>{item.tabLabel}</b>
+                <span
+                  className={cn(
+                    'mb-1.5 block text-[11px] font-extrabold tracking-[0.14em] uppercase',
+                    isActive ? 'text-peach-light' : 'text-brand'
+                  )}
+                >
+                  {item.kicker}
+                </span>
+                <b className="block text-[17px]">{item.tabLabel}</b>
               </button>
             );
           })}
         </div>
 
-        <div className="na-arch-stage reveal">
-          <div className="na-arch-copy">
+        <div className="reveal grid grid-cols-1 items-stretch gap-6 rounded-[26px] bg-linear-to-br from-ink to-ink-soft p-5 text-white shadow-elevated sm:gap-7 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+          <div className="flex flex-col justify-between gap-5">
             <div>
-              <span className="na-arch-kicker">{current.kicker}</span>
-              <h3>{current.title}</h3>
-              <p style={{ marginTop: '14px' }}>{current.desc}</p>
+              <span className="text-[11px] font-extrabold tracking-[0.15em] text-peach-light uppercase">
+                {current.kicker}
+              </span>
+              <h3 className="mt-2 text-[clamp(26px,3vw,38px)] leading-[1.1] font-bold text-white">
+                {current.title}
+              </h3>
+              <p className="mt-3.5 max-w-[50ch] text-[15.5px] leading-[1.7] text-white/80">
+                {current.desc}
+              </p>
             </div>
-            <div className="na-arch-pills">
+            <div className="flex flex-wrap gap-2">
               {current.pills.map((pill) => (
-                <span key={pill}>{pill}</span>
+                <span
+                  key={pill}
+                  className="rounded-full border border-peach-light/30 bg-white/10 px-3.5 py-2 text-[12.5px] font-semibold text-peach"
+                >
+                  {pill}
+                </span>
               ))}
             </div>
           </div>
 
-          <div className="na-arch-card">
+          <div className="flex flex-col justify-between rounded-[20px] bg-white/[0.97] p-5 text-ink sm:p-7">
             <div>
-              <h4>{current.cardTitle}</h4>
-              <ul>
+              <h4 className="mb-3 text-[19px] font-bold text-ink">{current.cardTitle}</h4>
+              <ul className="mb-5 grid gap-3">
                 {current.items.map((it) => (
-                  <li key={it}>{it}</li>
+                  <li key={it} className="flex gap-2.5 text-[14px] leading-normal text-muted-ink">
+                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-soft-orange text-[12px] font-extrabold text-brand">
+                      &#10003;
+                    </span>
+                    <span>{it}</span>
+                  </li>
                 ))}
               </ul>
             </div>
-            <Link className="btn btn-primary" href={current.href}>
+            <Link
+              className="inline-flex w-fit items-center gap-2 rounded-xl bg-ink px-5.5 py-3 text-[14.5px] font-bold text-white transition-colors hover:bg-brand"
+              href={current.href}
+            >
               {current.cta}
             </Link>
           </div>
@@ -391,12 +302,10 @@ const HOW_STEPS = [
 
 export function HowItWorks() {
   const [progress, setProgress] = useState(0.25);
-  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const updateHow = () => {
       const track = document.getElementById('na-how-track');
-      setIsMobile(window.innerWidth <= 800);
       if (!track) return;
       const rect = track.getBoundingClientRect();
       const focusPoint = window.innerHeight * 0.65;
@@ -414,35 +323,59 @@ export function HowItWorks() {
   }, []);
 
   return (
-    <section className="section how" id="how">
-      <div className="container">
-        <div className="section-head reveal">
-          <span className="eyebrow">Advisory Rhythm</span>
-          <h2 className="section-heading">
-            A Calm, Repeatable <span className="serif">4-Step Process.</span>
+    <section className="bg-white py-[clamp(64px,8.5vw,112px)]" id="how">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="reveal mb-[clamp(36px,4.5vw,54px)] max-w-[720px]">
+          <span className="mb-4 inline-flex items-center gap-2.5 text-[11.5px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-[2px] before:w-5.5 before:rounded-sm before:bg-brand">
+            Advisory Rhythm
+          </span>
+          <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
+            A Calm, Repeatable <span className="font-serif font-medium italic">4-Step Process.</span>
           </h2>
         </div>
-        <div className="how-track" id="na-how-track">
-          <div className="how-line" aria-hidden="true" />
+
+        <div className="relative mt-5" id="na-how-track">
           <div
-            className="how-line-fill"
+            className="absolute top-0 bottom-0 left-[27px] h-auto w-[2px] bg-border min-[801px]:top-7 min-[801px]:right-0 min-[801px]:bottom-auto min-[801px]:left-0 min-[801px]:h-[2px] min-[801px]:w-auto"
             aria-hidden="true"
-            style={
-              isMobile
-                ? { height: `${progress * 100}%`, width: '2px' }
-                : { width: `${progress * 100}%`, height: '2px' }
-            }
           />
-          <div className="how-steps">
+          <div
+            className="absolute top-0 left-[27px] block w-[2px] bg-brand transition-[height] duration-150 min-[801px]:hidden"
+            aria-hidden="true"
+            style={{ height: `${progress * 100}%` }}
+          />
+          <div
+            className="absolute top-7 left-0 hidden h-[2px] bg-brand transition-[width] duration-150 min-[801px]:block"
+            aria-hidden="true"
+            style={{ width: `${progress * 100}%` }}
+          />
+          <div className="relative grid grid-cols-1 min-[801px]:grid-cols-4 min-[801px]:gap-5.5">
             {HOW_STEPS.map((step, i) => {
               const isActive = i === 0 || progress >= (i + 0.25) / HOW_STEPS.length;
               return (
-                <div key={step.num} className={`how-step${isActive ? ' active' : ''}`}>
-                  <div className="st-num">{step.num}</div>
-                  <h3>{step.title}</h3>
-                  <ul>
+                <div
+                  key={step.num}
+                  className="relative pb-8.5 pl-[76px] min-[801px]:p-0"
+                >
+                  <div
+                    className={cn(
+                      'absolute top-0 left-0 z-10 grid h-14 w-14 place-items-center rounded-full border-2 text-[18px] font-extrabold transition-all duration-400 min-[801px]:relative min-[801px]:mb-5.5',
+                      isActive
+                        ? 'border-brand bg-brand text-white shadow-[0_0_0_6px_rgba(255,122,47,0.16)]'
+                        : 'border-border bg-white text-muted-ink'
+                    )}
+                  >
+                    {step.num}
+                  </div>
+                  <h3 className="mb-2.5 text-[20px] font-bold text-ink">{step.title}</h3>
+                  <ul className="space-y-1.5">
                     {step.items.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li
+                        key={item}
+                        className="relative pl-4.5 text-[14px] text-muted-ink before:absolute before:top-[9px] before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:bg-brand-hover"
+                      >
+                        {item}
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -462,13 +395,16 @@ export function QuickSipEstimator() {
   const { value, invested, gain } = computeSip(amount, years, 12);
 
   return (
-    <div className="calc-widget reveal d1">
-      <h3>Quick SIP Estimator</h3>
-      <p className="cw-sub">Illustrative projection assuming 12% p.a. compounding.</p>
-      <div className="cw-field">
-        <div className="cw-lbl">
-          <span>Monthly SIP Amount</span>
-          <b>&#8377;{amount.toLocaleString('en-IN')}</b>
+    <div className="reveal d1 rounded-[20px] border border-border bg-white p-5 shadow-soft sm:p-7">
+      <h3 className="mb-1 text-[20px] font-bold text-ink">Quick SIP Estimator</h3>
+      <p className="mb-5.5 text-[13px] text-muted-ink">
+        Illustrative projection assuming 12% p.a. compounding.
+      </p>
+
+      <div className="mb-5.5">
+        <div className="mb-3 flex items-baseline justify-between">
+          <span className="text-[14px] font-semibold text-ink">Monthly SIP Amount</span>
+          <b className="text-[17px] font-extrabold text-ink">&#8377;{amount.toLocaleString('en-IN')}</b>
         </div>
         <input
           id="calc-amount"
@@ -481,10 +417,11 @@ export function QuickSipEstimator() {
           aria-label="Monthly SIP Amount"
         />
       </div>
-      <div className="cw-field">
-        <div className="cw-lbl">
-          <span>Investment Duration</span>
-          <b>
+
+      <div className="mb-5.5">
+        <div className="mb-3 flex items-baseline justify-between">
+          <span className="text-[14px] font-semibold text-ink">Investment Duration</span>
+          <b className="text-[17px] font-extrabold text-ink">
             {years} {years === 1 ? 'Year' : 'Years'}
           </b>
         </div>
@@ -499,28 +436,41 @@ export function QuickSipEstimator() {
           aria-label="Investment Duration in Years"
         />
       </div>
-      <div className="cw-result">
-        <div className="cr-lbl">Projected Value</div>
-        <div className="cr-val">{formatINR(value)}</div>
-        <div className="cr-sub">Illustrative 12% annualised return</div>
+
+      <div className="mb-3 rounded-2xl bg-ink p-5.5 text-center text-white">
+        <div className="text-[12px] font-bold tracking-[0.12em] text-peach-light uppercase">
+          Projected Value
+        </div>
+        <div className="mt-1.5 text-[clamp(2rem,4vw,2.6rem)] font-extrabold tracking-[-0.02em]">
+          {formatINR(value)}
+        </div>
+        <div className="mt-1.5 text-[12.5px] text-white/75">Illustrative 12% annualised return</div>
       </div>
-      <div className="cw-invested">
+
+      <div className="flex justify-between px-0.5 py-1 text-[13px] text-muted-ink">
         <span>
-          Invested: <strong>{formatINR(invested)}</strong>
+          Invested: <strong className="text-ink">{formatINR(invested)}</strong>
         </span>
         <span>
-          Est. Gain: <strong>{formatINR(gain)}</strong>
+          Est. Gain: <strong className="text-ink">{formatINR(gain)}</strong>
         </span>
       </div>
-      <div style={{ marginTop: '18px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-        <Link className="btn btn-primary" style={{ flex: 1, justifyContent: 'center' }} href="/start-your-sip">
+
+      <div className="mt-4.5 flex flex-col gap-2.5 sm:flex-row">
+        <Link
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-[14px] font-bold text-white transition-colors hover:bg-brand sm:flex-1"
+          href="/start-your-sip"
+        >
           Start This SIP &rarr;
         </Link>
-        <Link className="btn btn-secondary" href="/calculators">
+        <Link
+          className="inline-flex w-full items-center justify-center rounded-xl border-[1.5px] border-border bg-white px-5 py-3 text-[14px] font-bold text-ink transition-colors hover:border-brand hover:text-brand sm:w-auto"
+          href="/calculators"
+        >
           All 6 Calculators
         </Link>
       </div>
-      <p className="cw-disclaimer">
+      <p className="mt-3.5 text-center text-[11.5px] text-muted-ink italic">
         Illustrative math only. Mutual fund returns are market-linked and not guaranteed.
       </p>
     </div>
@@ -528,45 +478,45 @@ export function QuickSipEstimator() {
 }
 
 export function SpotlightCta() {
-  const [pos, setPos] = useState({ mx: '50%', my: '42%' });
-
   return (
-    <section className="section final-cta" id="contact">
-      <div className="container">
-        <div
-          className="cta-panel reveal"
-          style={
-            {
-              '--mx': pos.mx,
-              '--my': pos.my,
-            } as React.CSSProperties
-          }
-          onPointerMove={(e) => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const r = e.currentTarget.getBoundingClientRect();
-            setPos({
-              mx: `${((e.clientX - r.left) / r.width) * 100}%`,
-              my: `${((e.clientY - r.top) / r.height) * 100}%`,
-            });
-          }}
+    <section className="py-[clamp(64px,8.5vw,112px)]" id="contact">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <KineticGrid
+          contained
+          globalColor="brand"
+          className="reveal rounded-[28px] border border-white/10 px-6 py-14 text-center text-white shadow-elevated sm:px-12 sm:py-20"
         >
-          <span className="eyebrow">Begin With Clarity</span>
-          <h2>
-            Your Financial Journey Deserves <span className="serif">a Clearer Plan.</span>
-          </h2>
-          <p>
-            Whether you are starting your first SIP, opening a Demat account, or reviewing an
-            existing family portfolio, our team is ready for a calm conversation.
-          </p>
-          <div className="cta-btns">
-            <Link className="btn btn-primary btn-lg" href="/start-your-sip">
-              Start Your SIP <span className="arrow">&rarr;</span>
-            </Link>
-            <Link className="btn btn-secondary btn-lg" href="/contact">
-              Schedule a Conversation
-            </Link>
+          <div className="mx-auto max-w-2xl">
+            <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11.5px] font-extrabold tracking-[0.16em] text-peach-light uppercase">
+              Begin With Clarity
+            </span>
+            <h2 className="mt-3 text-[clamp(2.1rem,4.2vw,3.3rem)] leading-[1.08] font-bold text-white">
+              Your Financial Journey Deserves{' '}
+              <span className="font-serif font-medium text-peach-light italic">
+                a Clearer Plan.
+              </span>
+            </h2>
+            <p className="mx-auto mt-4 mb-7 max-w-[52ch] text-[15.5px] leading-relaxed text-white/80">
+              Whether you are starting your first SIP, opening a Demat account, or reviewing an
+              existing family portfolio, move your cursor or click anywhere — and let&apos;s begin
+              with a calm conversation.
+            </p>
+            <div className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
+              <Link
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-brand-hover sm:w-auto sm:px-6.5 sm:py-4 sm:text-[15.5px]"
+                href="/start-your-sip"
+              >
+                Start Your SIP &rarr;
+              </Link>
+              <Link
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-[1.5px] border-white/35 bg-white/5 px-6 py-3.5 text-[15px] font-bold text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white/15 sm:w-auto sm:px-6.5 sm:py-4 sm:text-[15.5px]"
+                href="/contact"
+              >
+                Schedule a Conversation
+              </Link>
+            </div>
           </div>
-        </div>
+        </KineticGrid>
       </div>
     </section>
   );

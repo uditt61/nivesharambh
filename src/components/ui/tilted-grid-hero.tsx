@@ -2,14 +2,6 @@
 
 import * as React from 'react';
 import { cn } from '@/lib/utils';
-import './tilted-grid-hero.css';
-
-/* ── the curved row ──────────────────────────────────────────────
- * Scroll Tilted Grid turned on its side, with the tilt drawn as a curve.
- * One row of images streams from right to left around the inside of a
- * cylinder. The centre faces you flat, the ends bend toward you so each
- * end image curves along its length, and the ends fade into the page.
- * ─────────────────────────────────────────────────────────────── */
 
 const SLICES = 16;
 const CAMERA = 1.6;
@@ -132,7 +124,7 @@ export function TiltedGridHero({
   return (
     <div
       ref={ref}
-      className={cn('tgh-root', className)}
+      className={cn('relative overflow-hidden', className)}
       {...props}
       style={{ containerType: 'size', ...props.style }}
     >
@@ -140,7 +132,7 @@ export function TiltedGridHero({
 
       <div
         aria-hidden
-        className="tgh-band"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
           opacity: layout ? 1 : 0,
           perspective: `${+(r * CAMERA).toFixed(3)}cqw`,
@@ -155,7 +147,7 @@ export function TiltedGridHero({
           return (
             <div
               key={t}
-              className={cn(tile, 'tgh-tile')}
+              className={cn(tile, 'absolute')}
               style={{
                 left: `calc(50% - ${u(aspectRatio / 2)})`,
                 top: `calc(${axis}% - ${u(0.5)})`,
@@ -176,9 +168,9 @@ export function TiltedGridHero({
                 <div
                   key={k}
                   className={cn(
-                    'tgh-slice',
-                    k === 0 && 'tgh-slice--start',
-                    k === SLICES - 1 && 'tgh-slice--end'
+                    'absolute top-0 overflow-hidden bg-muted',
+                    k === 0 && 'rounded-l-lg',
+                    k === SLICES - 1 && 'rounded-r-lg'
                   )}
                   style={{
                     left: u((aspectRatio - share) / 2),
@@ -192,7 +184,7 @@ export function TiltedGridHero({
                       src={img.src}
                       alt={k === 0 ? (img.alt ?? '') : ''}
                       draggable={false}
-                      className="tgh-slice-img"
+                      className="absolute top-0 block max-w-none object-cover"
                       style={{
                         left: u(-k * share),
                         width: u(aspectRatio),

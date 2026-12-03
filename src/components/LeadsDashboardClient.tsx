@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { LeadRecord } from '@/lib/leads-store';
+import { cn } from '@/lib/utils';
 
 const FILTER_TYPES = [
   { id: 'all', label: 'All Enquiries' },
@@ -37,96 +38,69 @@ export function LeadsDashboardClient({ initialLeads }: { initialLeads: LeadRecor
 
   return (
     <div>
-      <div className="article-toolbar">
-        <div className="filter-pills" role="group" aria-label="Filter leads by form type">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter leads by form type">
           {FILTER_TYPES.map((t) => (
             <button
               key={t.id}
               type="button"
-              className={filter === t.id ? 'active' : ''}
+              className={cn(
+                'min-h-[42px] rounded-full border px-4 text-[12.5px] font-bold transition-all',
+                filter === t.id
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-border bg-white text-muted-ink hover:border-brand hover:text-ink'
+              )}
               onClick={() => setFilter(t.id)}
             >
               {t.label}
             </button>
           ))}
         </div>
-        <button type="button" className="btn btn-secondary" onClick={refresh} disabled={loading}>
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-border bg-white px-5 py-3 text-[14px] font-bold text-ink transition-colors hover:border-brand hover:text-brand"
+          onClick={refresh}
+          disabled={loading}
+        >
           {loading ? 'Refreshing...' : `Refresh (${visibleLeads.length})`}
         </button>
       </div>
 
-      <div
-        style={{
-          overflowX: 'auto',
-          border: '1px solid var(--border)',
-          borderRadius: '20px',
-          background: '#fff',
-          boxShadow: 'var(--shadow-sm)',
-        }}
-      >
-        <table
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: '13.5px',
-            minWidth: '760px',
-          }}
-        >
+      <div className="overflow-x-auto rounded-[20px] border border-border bg-white shadow-xs">
+        <table className="w-full min-w-[760px] border-collapse text-[13.5px]">
           <thead>
-            <tr
-              style={{
-                background: 'var(--soft-sage)',
-                color: 'var(--deep-green)',
-                textAlign: 'left',
-                borderBottom: '1px solid var(--border)',
-              }}
-            >
-              <th style={{ padding: '14px 16px' }}>Type</th>
-              <th style={{ padding: '14px 16px' }}>Name</th>
-              <th style={{ padding: '14px 16px' }}>Mobile</th>
-              <th style={{ padding: '14px 16px' }}>Email</th>
-              <th style={{ padding: '14px 16px' }}>City</th>
-              <th style={{ padding: '14px 16px' }}>Topic / Goal</th>
-              <th style={{ padding: '14px 16px' }}>Submitted</th>
+            <tr className="border-b border-border bg-soft-orange text-left text-ink">
+              <th className="px-4 py-3.5">Type</th>
+              <th className="px-4 py-3.5">Name</th>
+              <th className="px-4 py-3.5">Mobile</th>
+              <th className="px-4 py-3.5">Email</th>
+              <th className="px-4 py-3.5">City</th>
+              <th className="px-4 py-3.5">Topic / Goal</th>
+              <th className="px-4 py-3.5">Submitted</th>
             </tr>
           </thead>
           <tbody>
             {visibleLeads.length === 0 ? (
               <tr>
-                <td colSpan={7} style={{ padding: '36px 16px', textAlign: 'center', color: 'var(--muted)' }}>
+                <td colSpan={7} className="px-4 py-9 text-center text-muted-ink">
                   No enquiries recorded yet for this filter. Submit any form on the site to see it
                   persisted here.
                 </td>
               </tr>
             ) : (
               visibleLeads.map((lead) => (
-                <tr key={lead.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                  <td style={{ padding: '14px 16px' }}>
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        padding: '4px 10px',
-                        borderRadius: '999px',
-                        background: 'var(--soft-sage)',
-                        color: 'var(--brand-green)',
-                        fontSize: '11px',
-                        fontWeight: 800,
-                        textTransform: 'uppercase',
-                      }}
-                    >
+                <tr key={lead.id} className="border-b border-border last:border-b-0">
+                  <td className="px-4 py-3.5">
+                    <span className="inline-block rounded-full bg-soft-orange px-2.5 py-1 text-[11px] font-extrabold text-brand uppercase">
                       {lead.formType}
                     </span>
                   </td>
-                  <td style={{ padding: '14px 16px', fontWeight: 700, color: 'var(--deep-green)' }}>
-                    {lead.fullName}
-                  </td>
-                  <td style={{ padding: '14px 16px' }}>{lead.mobile || '—'}</td>
-                  <td style={{ padding: '14px 16px' }}>{lead.email || '—'}</td>
-                  <td style={{ padding: '14px 16px' }}>{lead.city || '—'}</td>
-                  <td style={{ padding: '14px 16px', color: 'var(--muted)' }}>
-                    {lead.subject || '—'}
-                  </td>
-                  <td style={{ padding: '14px 16px', color: 'var(--muted)', whiteSpace: 'nowrap' }}>
+                  <td className="px-4 py-3.5 font-bold text-ink">{lead.fullName}</td>
+                  <td className="px-4 py-3.5">{lead.mobile || '\u2014'}</td>
+                  <td className="px-4 py-3.5">{lead.email || '\u2014'}</td>
+                  <td className="px-4 py-3.5">{lead.city || '\u2014'}</td>
+                  <td className="px-4 py-3.5 text-muted-ink">{lead.subject || '\u2014'}</td>
+                  <td className="px-4 py-3.5 whitespace-nowrap text-muted-ink">
                     {new Date(lead.createdAt).toLocaleString('en-IN', {
                       dateStyle: 'medium',
                       timeStyle: 'short',

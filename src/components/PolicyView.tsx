@@ -1,89 +1,121 @@
 import Link from 'next/link';
 import { POLICY_PAGES } from '@/data/content';
 import { SITE_CONFIG } from '@/data/site';
+import { cn } from '@/lib/utils';
+import { getCachedSiteSettings } from '@/lib/site-settings-store';
 
-export function PolicyView({ slug }: { slug: string }) {
+export async function PolicyView({ slug }: { slug: string }) {
+  const settings = await getCachedSiteSettings();
   const current = POLICY_PAGES.find((p) => p.slug === slug) ?? POLICY_PAGES[0];
 
   return (
-    <main id="main" className="inner-main policy-page">
-      <section className="page-hero policy-hero">
-        <div className="container">
-          <Link className="policy-back" href="/">
+    <main id="main" className="overflow-hidden bg-ivory text-ink">
+      <section className="relative bg-[radial-gradient(circle_at_82%_16%,rgba(255,122,47,0.16),transparent_28%),linear-gradient(180deg,#F8F7F3_0%,#FFF4EC_100%)] pt-[148px] pb-[58px]">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+          <Link
+            className="mb-6 inline-block text-[13px] font-semibold text-muted-ink hover:text-brand"
+            href="/"
+          >
             &larr; Back to Home
           </Link>
-          <span className="page-kicker">Governance &amp; Disclosures</span>
-          <h1>{current.title}</h1>
-          <div className="policy-updated">
-            Last updated: <time dateTime="2026-11-01">November 2026</time>
+          <span className="block text-[12px] font-extrabold tracking-[0.16em] text-brand uppercase">
+            Governance &amp; Disclosures
+          </span>
+          <h1 className="mt-4 mb-4.5 text-[clamp(2.6rem,5vw,4.8rem)] leading-[1.05] font-bold tracking-[-0.04em] text-ink">
+            {current.title}
+          </h1>
+          <div className="mt-5 text-[12.5px] text-muted-ink">
+            Last updated:{' '}
+            <time dateTime="2026-11-01" className="ml-2 font-bold text-ink">
+              November 2026
+            </time>
           </div>
         </div>
       </section>
 
-      <section className="inner-section">
-        <div className="container">
-          <div className="policy-layout">
-            <aside className="policy-sidebar">
-              <nav className="policy-nav" aria-label="Policy documents">
-                {POLICY_PAGES.map((p) => (
-                  <Link
-                    key={p.slug}
-                    href={`/${p.slug}`}
-                    aria-current={current.slug === p.slug ? 'page' : undefined}
-                  >
-                    <span>{p.label}</span>
-                    <span>&rarr;</span>
-                  </Link>
-                ))}
+      <section className="py-[clamp(68px,8.5vw,118px)]">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 items-start gap-[clamp(28px,5vw,68px)] md:grid-cols-[minmax(220px,0.36fr)_minmax(0,1fr)]">
+            <aside className="md:sticky md:top-[118px]">
+              <nav className="grid gap-1.5" aria-label="Policy documents">
+                {POLICY_PAGES.map((p) => {
+                  const isCurrent = current.slug === p.slug;
+                  return (
+                    <Link
+                      key={p.slug}
+                      href={`/${p.slug}`}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={cn(
+                        'flex justify-between gap-3 rounded-xl px-4 py-3.5 text-[13px] font-semibold transition-colors',
+                        isCurrent
+                          ? 'bg-ink text-white'
+                          : 'text-muted-ink hover:bg-soft-orange hover:text-ink'
+                      )}
+                    >
+                      <span>{p.label}</span>
+                      <span>&rarr;</span>
+                    </Link>
+                  );
+                })}
               </nav>
 
-              <div className="policy-help">
-                <strong style={{ color: 'var(--deep-green)', fontSize: '14px' }}>
-                  Need clarification?
-                </strong>
-                <p>Reach out to our compliance &amp; investor grievance desk anytime.</p>
-                <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
+              <div className="mt-6 rounded-2xl bg-soft-orange p-5">
+                <strong className="text-[14px] text-ink">Need clarification?</strong>
+                <p className="my-2.5 text-[12.5px] leading-[1.65] text-muted-ink">
+                  Reach out to our compliance &amp; investor grievance desk anytime.
+                </p>
+                <a href={`mailto:${settings.email}`} className="text-[13px] font-bold text-ink">
+                  {settings.email}
+                </a>
               </div>
             </aside>
 
-            <div className="policy-document">
+            <div className="rounded-3xl border border-border bg-white p-[clamp(24px,4vw,48px)]">
               {current.slug === 'compliance' && (
                 <>
-                  <div className="policy-section">
-                    <span className="policy-number">01</span>
-                    <h2>Registration Information</h2>
-                    <dl className="policy-details">
-                      <div>
-                        <dt>Entity Name</dt>
-                        <dd>{SITE_CONFIG.legalName}</dd>
+                  <div>
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">01</span>
+                    <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                      Registration Information
+                    </h2>
+                    <dl className="divide-y divide-border">
+                      <div className="grid grid-cols-1 gap-4 py-3 sm:grid-cols-[0.75fr_1.25fr]">
+                        <dt className="text-[12.5px] text-muted-ink">Entity Name</dt>
+                        <dd className="text-[13.5px] font-semibold text-ink">{SITE_CONFIG.legalName}</dd>
                       </div>
-                      <div>
-                        <dt>AMFI Registration</dt>
-                        <dd>{SITE_CONFIG.arnNumber}</dd>
+                      <div className="grid grid-cols-1 gap-4 py-3 sm:grid-cols-[0.75fr_1.25fr]">
+                        <dt className="text-[12.5px] text-muted-ink">AMFI Registration</dt>
+                        <dd className="text-[13.5px] font-semibold text-ink">{settings.arnNumber}</dd>
                       </div>
-                      <div>
-                        <dt>Office</dt>
-                        <dd>{SITE_CONFIG.officeAddress}</dd>
+                      <div className="grid grid-cols-1 gap-4 py-3 sm:grid-cols-[0.75fr_1.25fr]">
+                        <dt className="text-[12.5px] text-muted-ink">Office</dt>
+                        <dd className="text-[13.5px] font-semibold text-ink">
+                          {settings.officeAddress}
+                        </dd>
                       </div>
-                      <div>
-                        <dt>Grievance Email</dt>
-                        <dd>{SITE_CONFIG.email}</dd>
+                      <div className="grid grid-cols-1 gap-4 py-3 sm:grid-cols-[0.75fr_1.25fr]">
+                        <dt className="text-[12.5px] text-muted-ink">Grievance Email</dt>
+                        <dd className="text-[13.5px] font-semibold text-ink">{settings.email}</dd>
                       </div>
                     </dl>
                   </div>
-                  <div className="policy-section">
-                    <span className="policy-number">02</span>
-                    <h2>Investor Information &amp; Risk Disclosure</h2>
-                    <p>
+                  <div className="mt-8 border-t border-border pt-8">
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">02</span>
+                    <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                      Investor Information &amp; Risk Disclosure
+                    </h2>
+                    <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                       Mutual fund investments are subject to market risks. Please read all scheme
                       related documents (SID, KIM, SAI) carefully before investing. Past performance
                       does not guarantee future returns.
                     </p>
                   </div>
-                  <div className="policy-section">
-                    <span className="policy-number">03</span>
-                    <h2>Code of Conduct</h2>
-                    <p>
+                  <div className="mt-8 border-t border-border pt-8">
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">03</span>
+                    <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                      Code of Conduct
+                    </h2>
+                    <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                       {SITE_CONFIG.brandName} adheres to the AMFI Code of Conduct for Intermediaries
                       of Mutual Funds, ensuring suitability assessment, transparent communication,
                       and client-first service.
@@ -94,28 +126,34 @@ export function PolicyView({ slug }: { slug: string }) {
 
               {current.slug === 'privacy-policy' && (
                 <>
-                  <div className="policy-section">
-                    <span className="policy-number">01</span>
-                    <h2>Information We Collect</h2>
-                    <p>
+                  <div>
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">01</span>
+                    <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                      Information We Collect
+                    </h2>
+                    <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                       When you submit an enquiry, SIP request, Demat onboarding form, or career
                       application on {SITE_CONFIG.brandName}, we collect only the contact and goal
                       details you voluntarily provide.
                     </p>
                   </div>
-                  <div className="policy-section">
-                    <span className="policy-number">02</span>
-                    <h2>How We Use Your Information</h2>
-                    <p>
+                  <div className="mt-8 border-t border-border pt-8">
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">02</span>
+                    <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                      How We Use Your Information
+                    </h2>
+                    <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                       Your information is used strictly to respond to your service request, assist
                       with KYC/account onboarding with your consent, and provide requested portfolio
                       updates. We never sell client personal data to third-party marketers.
                     </p>
                   </div>
-                  <div className="policy-section">
-                    <span className="policy-number">03</span>
-                    <h2>Data Retention &amp; Contact</h2>
-                    <p>
+                  <div className="mt-8 border-t border-border pt-8">
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">03</span>
+                    <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                      Data Retention &amp; Contact
+                    </h2>
+                    <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                       You may request access, correction, or deletion of your enquiry records at any
                       time by writing to {SITE_CONFIG.email}.
                     </p>
@@ -125,19 +163,23 @@ export function PolicyView({ slug }: { slug: string }) {
 
               {current.slug === 'terms-and-conditions' && (
                 <>
-                  <div className="policy-section">
-                    <span className="policy-number">01</span>
-                    <h2>Use of Website &amp; Calculators</h2>
-                    <p>
+                  <div>
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">01</span>
+                    <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                      Use of Website &amp; Calculators
+                    </h2>
+                    <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                       All tools, SIP/retirement calculators, and educational guides published on{' '}
                       {SITE_CONFIG.brandName} are intended solely for planning illustration and
                       general financial literacy.
                     </p>
                   </div>
-                  <div className="policy-section">
-                    <span className="policy-number">02</span>
-                    <h2>Execution &amp; Third-Party Portals</h2>
-                    <p>
+                  <div className="mt-8 border-t border-border pt-8">
+                    <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">02</span>
+                    <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                      Execution &amp; Third-Party Portals
+                    </h2>
+                    <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                       Account opening, KYC verification, and mutual fund transactions are subject to
                       applicable SEBI, AMFI, RBI, and exchange regulations.
                     </p>
@@ -146,10 +188,12 @@ export function PolicyView({ slug }: { slug: string }) {
               )}
 
               {current.slug === 'candidate-privacy-notice' && (
-                <div className="policy-section">
-                  <span className="policy-number">01</span>
-                  <h2>Applicant Data Usage</h2>
-                  <p>
+                <div>
+                  <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">01</span>
+                  <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                    Applicant Data Usage
+                  </h2>
+                  <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                     Details submitted via our Careers page are used exclusively to evaluate your
                     suitability for open positions at {SITE_CONFIG.brandName} and coordinate
                     interview communications.
@@ -158,16 +202,18 @@ export function PolicyView({ slug }: { slug: string }) {
               )}
 
               {current.slug === 'disclaimer' && (
-                <div className="policy-section">
-                  <span className="policy-number">01</span>
-                  <h2>General Investment Disclaimer</h2>
-                  <p>
+                <div>
+                  <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand">01</span>
+                  <h2 className="mt-2 mb-4 text-[clamp(20px,2.2vw,28px)] font-bold text-ink">
+                    General Investment Disclaimer
+                  </h2>
+                  <p className="text-[14.5px] leading-[1.8] text-muted-ink">
                     Mutual Fund investments are subject to market risks, read all scheme related
-                    documents carefully. The NAVs of the schemes may go up or down depending upon
-                    the factors and forces affecting the securities market including fluctuations in
+                    documents carefully. The NAVs of the schemes may go up or down depending upon the
+                    factors and forces affecting the securities market including fluctuations in
                     interest rates.
                   </p>
-                  <p>
+                  <p className="mt-3 text-[14.5px] leading-[1.8] text-muted-ink">
                     Content on {SITE_CONFIG.brandName} is provided for informational and educational
                     clarity and does not constitute a guarantee of returns or an offer to buy or
                     sell any security.

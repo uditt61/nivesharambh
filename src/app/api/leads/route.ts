@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connection } from 'next/server';
-import { getLeads, saveLead, type LeadFormType } from '@/lib/leads-store';
+import { deleteLead, getLeads, saveLead, type LeadFormType } from '@/lib/leads-store';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 
 const VALID_TYPES: ReadonlySet<LeadFormType> = new Set([
   'contact',
@@ -41,9 +42,26 @@ function isValidEmail(email: string): boolean {
 
 export async function GET(request: NextRequest) {
   await connection();
+  const authed = await isAdminAuthenticated();
+  if (!authed) {
+    return NextResponse.json({ success: false, message: 'Unauthorized.' }, { status: 401 });
+  }
   const type = request.nextUrl.searchParams.get('type') || 'all';
   const leads = await getLeads(type);
   return NextResponse.json({ success: true, count: leads.length, leads });
+}
+
+export async function DELETE(request: NextRequest) {
+  const authed = await isAdminAuthenticated();
+  if (!authed) {
+    return NextResponse.json({ success: false, message: 'Unauthorized.' }, { status: 401 });
+  }
+  const id = request.nextUrl.searchParams.get('id') || '';
+  if (!id) {
+    return NextResponse.json({ success: false, message: 'Missing lead id.' }, { status: 400 });
+  }
+  const deleted = await deleteLead(id);
+  return NextResponse.json({ success: deleted }, { status: deleted ? 200 : 404 });
 }
 
 export async function POST(request: NextRequest) {

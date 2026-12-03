@@ -8,12 +8,24 @@ export function ScrollReveal() {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const elements = document.querySelectorAll('.reveal, .reveal-item');
+    const elements = Array.from(document.querySelectorAll('.reveal, .reveal-item'));
 
     if (reduceMotion || !('IntersectionObserver' in window)) {
       elements.forEach((el) => el.classList.add('in'));
       return;
     }
+
+    const revealVisibleAndAbove = () => {
+      const limit = window.innerHeight * 1.05;
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= limit) {
+          el.classList.add('in');
+        }
+      });
+    };
+
+    revealVisibleAndAbove();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -24,7 +36,7 @@ export function ScrollReveal() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -5% 0px' }
+      { threshold: 0, rootMargin: '100px 0px 100px 0px' }
     );
 
     elements.forEach((el) => {
@@ -33,7 +45,14 @@ export function ScrollReveal() {
       }
     });
 
-    return () => observer.disconnect();
+    const fallbackTimer = setTimeout(() => {
+      revealVisibleAndAbove();
+    }, 600);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, [pathname]);
 
   return null;
