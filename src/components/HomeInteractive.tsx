@@ -21,20 +21,85 @@ export function computeSip(monthly: number, years: number, annualRate: number) {
   return { value, invested, gain: value - invested };
 }
 
+interface MarketIndexItem {
+  id: string;
+  exchange: 'NSE' | 'BSE';
+  symbol: string;
+  label: string;
+  ltp: number | null;
+  change: number | null;
+  changePercent: number | null;
+}
+
+const DEFAULT_MARKET_ITEMS: MarketIndexItem[] = [
+  { id: 'nifty50', exchange: 'NSE', symbol: 'NIFTY 50', label: 'National Stock Exchange', ltp: null, change: null, changePercent: null },
+  { id: 'sensex', exchange: 'BSE', symbol: 'SENSEX', label: 'Bombay Stock Exchange', ltp: null, change: null, changePercent: null },
+  { id: 'banknifty', exchange: 'NSE', symbol: 'BANK NIFTY', label: 'Banking Sector Index', ltp: null, change: null, changePercent: null },
+  { id: 'finnifty', exchange: 'NSE', symbol: 'FINNIFTY', label: 'Financial Services Index', ltp: null, change: null, changePercent: null },
+];
+
 export function TrustBar() {
-  const cells = [
-    { val: 'NSE', lbl: 'National Stock Exchange' },
-    { val: 'BSE', lbl: 'Bombay Stock Exchange' },
-    { val: 'SEBI', lbl: 'Regulated Market Framework' },
-    { val: 'NIFTY', lbl: 'NIFTY 50 Benchmark Index' },
-    { val: 'BANKNIFTY', lbl: 'Banking Sector Index' },
+  const [indices, setIndices] = useState<MarketIndexItem[]>(DEFAULT_MARKET_ITEMS);
+  const [isLive, setIsLive] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadIndices = async () => {
+      try {
+        const res = await fetch('/api/market-indices', { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          live?: boolean;
+          indices?: MarketIndexItem[];
+        };
+        if (!active || !Array.isArray(json.indices) || json.indices.length === 0) return;
+        setIndices(json.indices);
+        setIsLive(Boolean(json.live));
+      } catch {
+        // Keep last displayed values on transient network errors
+      }
+    };
+
+    void loadIndices();
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void loadIndices();
+      }
+    }, 20000);
+
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  const cards = [
+    ...indices.map((item) => ({
+      key: item.id,
+      badge: item.exchange,
+      val: item.symbol,
+      lbl: item.label,
+      ltp: item.ltp,
+      change: item.change,
+      changePercent: item.changePercent,
+    })),
+    {
+      key: 'sebi',
+      badge: 'REGULATOR',
+      val: 'SEBI',
+      lbl: 'Regulated Market Framework',
+      ltp: null as number | null,
+      change: null as number | null,
+      changePercent: null as number | null,
+    },
   ];
 
   return (
     <section
       className="na-trust-marquee-wrap relative overflow-hidden border-y border-border bg-white"
       id="na-trust-bar"
-      aria-label="Indian stock market exchanges and indices"
+      aria-label="Live Indian stock market indices and exchanges"
     >
       <div
         aria-hidden="true"
@@ -52,20 +117,73 @@ export function TrustBar() {
             aria-hidden={dupIndex === 1 || undefined}
             className={cn('flex shrink-0 items-stretch', dupIndex === 1 && 'na-trust-marquee-dup')}
           >
-            {cells.map((cell) => (
-              <div
-                key={`${dupIndex}-${cell.val}`}
-                className="flex min-w-[215px] shrink-0 flex-col justify-center border-r border-border px-6 py-6 transition-colors hover:bg-soft-orange sm:min-w-[270px] sm:px-8 sm:py-8 lg:min-w-[320px]"
-              >
-                <div className="flex items-center gap-2.5 text-[clamp(1.65rem,2.7vw,2.35rem)] leading-none font-extrabold tracking-[-0.03em] text-ink">
-                  <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
-                  <span>{cell.val}</span>
+            {cards.map((card) => {
+              const hasQuote = card.ltp !== null;
+              const isUp = (card.change ?? 0) >= 0;
+
+              return (
+                <div
+                  key={`${dupIndex}-${card.key}`}
+                  className="flex min-w-[235px] shrink-0 flex-col justify-center border-r border-border px-6 py-5.5 transition-colors hover:bg-soft-orange sm:min-w-[285px] sm:px-8 sm:py-7 lg:min-w-[330px]"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-extrabold tracking-[0.12em] text-muted-ink uppercase">
+                      <span
+                        className={cn(
+                          'h-2 w-2 rounded-full',
+                          hasQuote && isLive ? 'bg-emerald-500' : 'bg-brand'
+                        )}
+                        aria-hidden="true"
+                      />
+                      {card.badge}
+                    </span>
+
+                    {hasQuote && card.changePercent !== null && (
+                      <span
+                        className={cn(
+                          'rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums',
+                          isUp
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-rose-50 text-rose-700'
+                        )}
+                      >
+                        {isUp ? '+' : ''}
+                        {card.changePercent.toFixed(2)}%
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-1.5 flex items-baseline justify-between gap-3">
+                    <div className="text-[clamp(1.35rem,2.1vw,1.8rem)] leading-none font-extrabold tracking-[-0.03em] text-ink">
+                      {card.val}
+                    </div>
+                    {hasQuote && (
+                      <div className="text-[clamp(1.05rem,1.45vw,1.3rem)] font-bold text-ink tabular-nums">
+                        {card.ltp!.toLocaleString('en-IN', {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[12.5px] font-semibold text-muted-ink">
+                    <span>{card.lbl}</span>
+                    {hasQuote && card.change !== null && (
+                      <span
+                        className={cn(
+                          'text-[11.5px] font-bold tabular-nums',
+                          isUp ? 'text-emerald-700' : 'text-rose-700'
+                        )}
+                      >
+                        {isUp ? '+' : ''}
+                        {card.change.toFixed(2)}
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <div className="mt-2 text-[13px] font-semibold text-muted-ink sm:text-[13.5px]">
-                  {cell.lbl}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ))}
       </div>
