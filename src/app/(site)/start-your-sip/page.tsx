@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import { SipGoalForm } from '@/components/SipGoalForm';
 import { SipProjectionWidget } from '@/components/CalculatorsSuite';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Start Your SIP',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Start Your SIP Online | Mutual Funds & Goal Investing in Indore',
   description:
-    'Begin a goal-aligned Systematic Investment Plan (SIP) with Nivesh Arambh across 40+ mutual fund houses in India.',
-};
+    'Begin a goal-aligned Systematic Investment Plan (SIP) across 40+ mutual funds in India with Nivesh Arambh Indore—long-term equity, hybrid, and NPS wealth planning.',
+  path: '/start-your-sip',
+  keywords: ['mutual funds', 'start SIP online', 'SIP Indore', 'stock investment', 'nps'],
+});
 
 export default function StartYourSipPage() {
   return (

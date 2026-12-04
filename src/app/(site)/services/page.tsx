@@ -5,12 +5,21 @@ import { NaIcon } from '@/components/Icons';
 import BentoCard from '@/components/ui/bento-card';
 import KineticGrid from '@/components/ui/kinetic-grid';
 import { cn } from '@/lib/utils';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Investment & Financial Services',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Financial Services in Indore | Mutual Funds, Demat & Stock Market',
   description:
-    'Explore all 10 integrated financial services from Nivesh Arambh: Mutual Funds & SIP, Demat & Trading, Financial Planning, Insurance, Loans, NRI Services, and more.',
-};
+    'Explore all 10 integrated financial services in Indore from Nivesh Arambh: Share Market & Demat Trading, Mutual Funds & SIP, Top Shares Research, Insurance, Loans, and NRI Wealth Services.',
+  path: '/services',
+  keywords: [
+    'financial services in Indore',
+    'stock market in Indore',
+    'share market services Indore',
+    'open demat account online',
+    'mutual funds & SIP Indore',
+  ],
+});
 
 export default function ServicesHubPage() {
   return (

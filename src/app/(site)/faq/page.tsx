@@ -1,16 +1,50 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { FAQS } from '@/data/content';
+import { JsonLd } from '@/components/StructuredData';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Financial Services FAQs',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Share Market, Demat Account & Mutual Fund FAQs | Indore',
   description:
-    'Straightforward answers about starting SIPs, opening Demat accounts, portfolio reviews, NRI investing, and how Nivesh Arambh works.',
-};
+    'Straightforward answers about opening a Demat account online, starting SIPs, stock market investing in Indore, NRI investing, and how Nivesh Arambh works.',
+  path: '/faq',
+  keywords: [
+    'open demat account online FAQ',
+    'share market FAQ Indore',
+    'mutual fund SIP questions',
+    'Nivesh Arambh Indore FAQ',
+  ],
+});
 
 export default function FaqPage() {
+  const siteUrl = getSiteUrl();
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'FAQs', item: `${siteUrl}/faq` },
+    ],
+  };
+
   return (
     <main id="main" className="overflow-hidden bg-ivory text-ink">
+      <JsonLd data={[faqSchema, breadcrumbSchema]} />
       <section className="relative flex min-h-[420px] items-center bg-[radial-gradient(circle_at_82%_16%,rgba(255,122,47,0.16),transparent_28%),linear-gradient(180deg,#F8F7F3_0%,#FFF4EC_100%)] pt-[110px] pb-[56px] sm:min-h-[480px] sm:pt-[136px] sm:pb-[72px] md:min-h-[540px] md:pt-[154px] md:pb-[84px]">
         <div
           aria-hidden="true"

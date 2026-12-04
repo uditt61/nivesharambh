@@ -2,12 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/data/site';
 import { LeadForm } from '@/components/LeadForm';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Refer & Earn',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Refer & Earn | Mutual Funds & Demat Partner Programme',
   description:
     'Join the Nivesh Arambh Refer & Earn partner programme—introduce friends, colleagues, or family to structured mutual fund & Demat investing.',
-};
+  path: '/refer-and-earn',
+  keywords: ['refer and earn demat', 'mutual funds referral', 'stock broker referral Indore'],
+});
 
 const fieldClass =
   'min-h-[46px] w-full rounded-[10px] border border-hairline bg-white px-3.5 py-2.5 text-[14px] text-ink focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none';

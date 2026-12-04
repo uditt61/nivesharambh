@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import { PartnerView } from '@/components/PartnerView';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Mutual Fund Partner Desk',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Mutual Fund Partner & Demat Sub-Broker Desk in Indore',
   description:
-    'Explore the Mutual Fund Partner Desk at Nivesh Arambh for aspiring distributors and financial advisors.',
-};
+    'Explore the Mutual Fund & Demat Partner Desk at Nivesh Arambh Indore for aspiring MFDs and Authorised Persons.',
+  path: '/angel-one-mf',
+  keywords: ['mutual funds partner Indore', 'Angel One Authorised Person Indore', 'demat services'],
+});
 
 export default function AngelOneMfAliasPage() {
   return <PartnerView />;

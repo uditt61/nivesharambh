@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   phoneRaw: '+919811045678',
   whatsapp: 'https://wa.me/919811045678',
   email: 'hello@nivesharambh.com',
-  officeAddress: 'Connaught Place, New Delhi – 110001, India',
+  officeAddress: 'Vijay Nagar, Indore, Madhya Pradesh – 452010, India',
   founderName: 'Rajesh Sharma',
   founderRole: 'Founder & Principal Wealth Advisor',
   aumStat: 200,

@@ -1,11 +1,19 @@
 import type { Metadata } from 'next';
 import { BlogArchiveClient } from '@/components/BlogArchiveClient';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Learn & Insights',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Share Market & Mutual Fund Insights | Nivesh Arambh Blog',
   description:
-    'Plain-English guides on mutual funds, SIP discipline, retirement income, portfolio strategy, and NRI investing across India.',
-};
+    'Plain-English guides on Indian share market investing, opening a Demat account online, top shares evaluation, SIP discipline, and retirement planning from Indore.',
+  path: '/blog',
+  keywords: [
+    'share market blog India',
+    'stock market guides Indore',
+    'mutual fund SIP articles',
+    'top shares analysis guide',
+  ],
+});
 
 export default function BlogArchivePage() {
   return (

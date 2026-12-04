@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CalculatorsSuite } from '@/components/CalculatorsSuite';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Financial Calculators',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Financial Calculators | SIP, Mutual Funds, NPS & Retirement Planner',
   description:
-    '6-in-1 interactive Indian financial calculators: SIP, Lump Sum, Retirement Need, Goal Planning, Loan EMI, and SWP calculators.',
-};
+    'Free 6-in-1 interactive Indian financial calculators for SIP, lump sum stock investment returns, retirement corpus & NPS planning, goal targets, Loan EMI, and SWP.',
+  path: '/calculators',
+  keywords: ['mutual funds calculator', 'SIP calculator India', 'nps', 'stock investment calculator'],
+});
 
 export default function CalculatorsPage() {
   return (

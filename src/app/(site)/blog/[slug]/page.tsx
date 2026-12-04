@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { BLOG_ARTICLES, getArticleBySlug } from '@/data/blog';
 import { SITE_CONFIG } from '@/data/site';
 import { BlogReadingProgress, BlogToolActions } from '@/components/BlogArticleClient';
+import { JsonLd } from '@/components/StructuredData';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
 export function generateStaticParams() {
   return BLOG_ARTICLES.map((article) => ({ slug: article.slug }));
@@ -17,12 +19,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) {
-    return { title: 'Article Not Found' };
+    return { title: 'Article Not Found', robots: { index: false, follow: false } };
   }
-  return {
+  return buildPageMetadata({
     title: article.title,
     description: article.excerpt,
-  };
+    path: `/blog/${article.slug}`,
+    type: 'article',
+    image: article.image,
+    keywords: [article.categoryName, 'share market India', 'Nivesh Arambh Indore'],
+  });
 }
 
 export default async function BlogArticlePage({
@@ -37,8 +43,43 @@ export default async function BlogArticlePage({
     notFound();
   }
 
+  const siteUrl = getSiteUrl();
+  const articleUrl = `${siteUrl}/blog/${article.slug}`;
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.excerpt,
+    image: article.image.startsWith('http') ? article.image : `${siteUrl}${article.image}`,
+    mainEntityOfPage: articleUrl,
+    author: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.brandName,
+      url: siteUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.legalName,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}/images/nivesh-arambh-logo.png`,
+      },
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Insights', item: `${siteUrl}/blog` },
+      { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={[articleSchema, breadcrumbSchema]} />
       <BlogReadingProgress />
 
       <main id="main" className="overflow-hidden bg-ivory text-ink">

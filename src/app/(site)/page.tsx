@@ -3,7 +3,24 @@ import { Onest } from 'next/font/google';
 import { SERVICES, getServiceBySlug } from '@/data/services';
 import { BLOG_ARTICLES } from '@/data/blog';
 import { SITE_CONFIG } from '@/data/site';
+import { buildPageMetadata } from '@/lib/seo';
 import { getCachedSiteSettings } from '@/lib/site-settings-store';
+
+export const metadata = buildPageMetadata({
+  title: 'Stock Broker in Indore | Open Demat Account Online & Financial Services',
+  absoluteTitle:
+    'Nivesh Arambh | Stock Broker in Indore, Open Demat Account Online & Share Market Services',
+  description:
+    'Trusted stock broker in Indore (Angel One Authorised Partner) & AMFI wealth desk. Open a Demat account online in minutes, explore top shares research, mutual funds & SIPs, and financial services in Indore.',
+  path: '/',
+  keywords: [
+    'stock broker in Indore',
+    'best stock broker in Indore',
+    'share broker in Indore',
+    'stock market in Indore',
+    'open demat account online',
+  ],
+});
 import { NaIcon } from '@/components/Icons';
 import SyntraHero from '@/components/SyntraHero';
 import {
@@ -268,7 +285,6 @@ export default async function HomePage() {
                 </Link>
               ))}
             </div>
-
             <QuickSipEstimator />
           </div>
         </div>
@@ -442,6 +458,67 @@ export default async function HomePage() {
                 <b className="block text-[16px] text-ink">{settings.founderName}</b>
                 <span className="text-[13px] text-muted-ink">{settings.founderRole}</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. INDORE LOCAL STOCK MARKET & FINANCIAL DESK */}
+      <section className="border-t border-border bg-ivory py-[clamp(56px,7vw,92px)]" id="indore-desk">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-[26px] border border-border bg-white p-6 shadow-xs sm:p-9 lg:grid-cols-[1.2fr_0.8fr]">
+            <div>
+              <span className="mb-3 inline-flex items-center gap-2 text-[11.5px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-[2px] before:w-5.5 before:rounded-sm before:bg-brand">
+                Indore &amp; PAN India Stock Market Desk
+              </span>
+              <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.12] font-bold tracking-[-0.03em] text-ink">
+                Stock Broker, Share Market &amp; Financial Services in{' '}
+                <span className="font-serif font-medium text-brand italic">Indore.</span>
+              </h2>
+              <p className="mt-3 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted-ink">
+                Access online stock trading, share trading, and disciplined stock investment on a
+                reliable stock trading platform in Indore. From paperless demat services and top
+                shares research to mutual funds, NPS, and Sovereign Gold Bonds (SGB), our Vijay
+                Nagar desk supports families locally and across India.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href="/stock-broker-in-indore"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-5 py-3 text-[13.5px] font-bold text-white transition-colors hover:bg-brand"
+                >
+                  Stock Broker in Indore &rarr;
+                </Link>
+                <Link
+                  href="/stock-market-indore"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-ivory px-5 py-3 text-[13.5px] font-bold text-ink transition-colors hover:border-brand hover:text-brand"
+                >
+                  Share Market Services Indore
+                </Link>
+                <Link
+                  href="/open-demat-account"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-ivory px-5 py-3 text-[13.5px] font-bold text-ink transition-colors hover:border-brand hover:text-brand"
+                >
+                  Open Demat Account Online
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3.5 text-[13px]">
+              {[
+                { title: 'Online Demat KYC', sub: '100% digital Aadhaar eSign setup', href: '/open-demat-account' },
+                { title: 'Equity & Top Shares', sub: 'Research-backed market perspectives', href: '/market-insights-research' },
+                { title: 'Mutual Funds & SIP', sub: '40+ AMCs & goal-mapped portfolios', href: '/mutual-funds-sip' },
+                { title: 'Indore Consultation', sub: 'In-person & video portfolio reviews', href: '/contact' },
+              ].map((item) => (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className="rounded-2xl border border-border bg-soft-orange/60 p-4 transition-colors hover:border-brand/50 hover:bg-soft-orange"
+                >
+                  <b className="block text-[14px] text-ink">{item.title}</b>
+                  <span className="mt-1 block text-[12px] leading-snug text-muted-ink">{item.sub}</span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>

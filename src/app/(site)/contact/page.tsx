@@ -2,12 +2,20 @@ import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/data/site';
 import { LeadForm } from '@/components/LeadForm';
 import { getCachedSiteSettings } from '@/lib/site-settings-store';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Contact Nivesh Arambh',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Contact Nivesh Arambh Indore | Share Market & Financial Services',
   description:
-    'Speak with the Nivesh Arambh advisory desk regarding SIPs, Demat onboarding, portfolio reviews, or NRI wealth services.',
-};
+    'Visit or call the Nivesh Arambh Indore desk for opening a Demat account online, SIP & Mutual Fund guidance, portfolio reviews, and NRI wealth services.',
+  path: '/contact',
+  keywords: [
+    'Nivesh Arambh Indore contact',
+    'financial services in Indore contact',
+    'stock market advisor Indore phone',
+    'Vijay Nagar Indore financial advisor',
+  ],
+});
 
 const fieldClass =
   'min-h-[46px] w-full rounded-[10px] border border-hairline bg-white px-3.5 py-2.5 text-[14px] text-ink focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none';

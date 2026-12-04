@@ -54,7 +54,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   phone: '+91 98110 45678',
   phoneRaw: '+919811045678',
   email: 'hello@nivesharambh.com',
-  officeAddress: 'Connaught Place, New Delhi – 110001, India',
+  officeAddress: 'Vijay Nagar, Indore, Madhya Pradesh – 452010, India',
   officeHours: 'Mon – Sat • 10:00 AM – 6:30 PM IST',
   founderName: 'Rajesh Sharma',
   founderRole: 'Founder & Principal Wealth Advisor',

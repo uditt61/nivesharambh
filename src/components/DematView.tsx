@@ -19,11 +19,18 @@ export function DematView() {
                 A new way to <em className="font-serif font-normal italic">begin investing.</em>
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
-                Open your paperless Demat &amp; Trading account with {SITE_CONFIG.brandName}&mdash;backed
-                by guided Aadhaar eSign KYC and real human assistance whenever you need it.
+                Open your paperless Demat &amp; Trading account with {SITE_CONFIG.brandName} for
+                online stock trading, long-term stock investment, mutual funds, NPS, and Sovereign
+                Gold Bonds (SGB)&mdash;backed by guided Aadhaar eSign KYC and responsive demat
+                services in Indore &amp; across India.
               </p>
               <div className="mb-7 flex flex-wrap gap-2.5">
-                {['100% Digital KYC', 'Equities, ETFs, IPOs & SGBs', 'Dedicated Support Desk'].map(
+                {[
+                  '100% Digital Demat Services',
+                  'Online Stock Trading Platform',
+                  'Equities, ETFs, IPOs & SGBs',
+                  'Mutual Funds & NPS Access',
+                ].map(
                   (pill) => (
                     <span
                       key={pill}
