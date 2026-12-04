@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { SITE_CONFIG } from '@/data/site';
 import { cn } from '@/lib/utils';
 import KineticGrid from '@/components/ui/kinetic-grid';
 
@@ -23,70 +22,52 @@ export function computeSip(monthly: number, years: number, annualRate: number) {
 }
 
 export function TrustBar() {
-  const [aum, setAum] = useState<number>(SITE_CONFIG.aumStat);
-  const [years, setYears] = useState<number>(SITE_CONFIG.yearsStat);
-  const [clients, setClients] = useState<number>(SITE_CONFIG.clientsStat);
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const el = document.getElementById('na-trust-bar');
-    if (reduceMotion || !el || !('IntersectionObserver' in window)) return;
-
-    let animated = false;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting && !animated) {
-          animated = true;
-          io.disconnect();
-          const duration = 1100;
-          const start = performance.now();
-          const tick = (now: number) => {
-            const p = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            setAum(Math.round(SITE_CONFIG.aumStat * eased));
-            setYears(Math.round(SITE_CONFIG.yearsStat * eased));
-            setClients(Math.round(SITE_CONFIG.clientsStat * eased));
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   const cells = [
-    { val: `\u20B9${aum.toLocaleString('en-IN')}Cr+`, lbl: 'Assets Under Guidance' },
-    { val: 'PAN India', lbl: 'Domestic & NRI Reach' },
-    { val: `${years}+ Yrs`, lbl: 'Capital Market Experience' },
-    { val: `${clients.toLocaleString('en-IN')}+`, lbl: 'Families & Investors Served' },
+    { val: 'NSE', lbl: 'National Stock Exchange' },
+    { val: 'BSE', lbl: 'Bombay Stock Exchange' },
+    { val: 'SEBI', lbl: 'Regulated Market Framework' },
+    { val: 'NIFTY', lbl: 'NIFTY 50 Benchmark Index' },
+    { val: 'BANKNIFTY', lbl: 'Banking Sector Index' },
   ];
 
   return (
     <section
-      className="border-y border-border bg-white"
+      className="na-trust-marquee-wrap relative overflow-hidden border-y border-border bg-white"
       id="na-trust-bar"
-      aria-label="Track record"
+      aria-label="Indian stock market exchanges and indices"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-          {cells.map((cell, i) => (
-            <div
-              key={cell.lbl}
-              className={cn(
-                'px-5 py-7 transition-colors hover:bg-soft-orange sm:px-7 sm:py-9',
-                i % 2 === 1 && 'sm:border-l sm:border-border lg:border-l'
-              )}
-            >
-              <div className="text-[clamp(1.9rem,3.1vw,2.65rem)] leading-none font-extrabold tracking-[-0.03em] text-ink">
-                {cell.val}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-linear-to-r from-white to-transparent sm:w-20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-linear-to-l from-white to-transparent sm:w-20"
+      />
+
+      <div className="na-trust-marquee-track">
+        {[0, 1].map((dupIndex) => (
+          <div
+            key={dupIndex}
+            aria-hidden={dupIndex === 1 || undefined}
+            className={cn('flex shrink-0 items-stretch', dupIndex === 1 && 'na-trust-marquee-dup')}
+          >
+            {cells.map((cell) => (
+              <div
+                key={`${dupIndex}-${cell.val}`}
+                className="flex min-w-[215px] shrink-0 flex-col justify-center border-r border-border px-6 py-6 transition-colors hover:bg-soft-orange sm:min-w-[270px] sm:px-8 sm:py-8 lg:min-w-[320px]"
+              >
+                <div className="flex items-center gap-2.5 text-[clamp(1.65rem,2.7vw,2.35rem)] leading-none font-extrabold tracking-[-0.03em] text-ink">
+                  <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
+                  <span>{cell.val}</span>
+                </div>
+                <div className="mt-2 text-[13px] font-semibold text-muted-ink sm:text-[13.5px]">
+                  {cell.lbl}
+                </div>
               </div>
-              <div className="mt-2 text-[13.5px] font-semibold text-muted-ink">{cell.lbl}</div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
   );
