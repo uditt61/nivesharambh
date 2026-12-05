@@ -3,10 +3,40 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { IconName } from '@/data/services';
 import { SERVICES } from '@/data/services';
 import { SITE_CONFIG } from '@/data/site';
 import { NaIcon } from '@/components/Icons';
 import { cn } from '@/lib/utils';
+
+interface LoginMenuLink {
+  label: string;
+  href: string;
+  icon: IconName;
+  external?: boolean;
+}
+
+const ANGEL_LOGIN_LINKS: LoginMenuLink[] = [
+  { label: 'NXT Login', href: 'https://nxt.angelone.in/auth/authorised-partner', icon: 'compass', external: true },
+  { label: 'DIY MIS Report', href: 'https://nxt.angelone.in/auth/authorised-partner', icon: 'chart', external: true },
+  { label: 'Angel One Web Client', href: 'https://www.angelone.in/login/', icon: 'trending', external: true },
+  { label: 'Nova SingleInterface', href: 'https://nova.singleinterface.ai/Login', icon: 'globe', external: true },
+  { label: 'Angel One Mutual Fund', href: 'https://www.angelone.in/mutual-funds', icon: 'layers', external: true },
+  { label: 'NXT CRM Performance', href: 'https://nxt.angelone.in/auth/authorised-partner', icon: 'clipboard', external: true },
+  { label: 'Insurance Login', href: 'https://nxt-insurance.riskcovry.com/partner/signin', icon: 'shield', external: true },
+  { label: 'KYC Status', href: 'https://www.camsonline.com/Investors/Transactions/KYC/KYC-Status', icon: 'check', external: true },
+];
+
+const EMP_LOGIN_LINKS: LoginMenuLink[] = [
+  { label: 'MF Sub Broker Login', href: 'https://wealthelite.in/broker-login', icon: 'users', external: true },
+  { label: 'MF Corporate Login', href: 'https://wealthelite.in/arn-login', icon: 'bank', external: true },
+  { label: 'Bytepaper CRM', href: 'https://cloud.bytepaper.com/', icon: 'clipboard', external: true },
+  { label: 'ICICI Lombard', href: 'https://nysa.icicilombard.com/#/login', icon: 'shield', external: true },
+  { label: 'ETime Office Login', href: 'https://www.etimeoffice.com/Login/Logout', icon: 'clock', external: true },
+  { label: 'Web Email', href: 'https://mail.hostinger.com/', icon: 'globe', external: true },
+  { label: 'Google Sheets Login', href: 'https://docs.google.com/spreadsheets/', icon: 'layers', external: true },
+  { label: 'NSE MF Member Desk', href: 'https://www.nseinvest.com/nsemfdesk/login.htm', icon: 'trending', external: true },
+];
 
 export function Header() {
   const pathname = usePathname();
@@ -15,10 +45,11 @@ export function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [loginLocked, setLoginLocked] = useState(false);
-  const [subOpen, setSubOpen] = useState(false);
+  const [activeSub, setActiveSub] = useState<'angel' | 'emp' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileLoginOpen, setMobileLoginOpen] = useState(false);
+  const [mobileSubOpen, setMobileSubOpen] = useState<'angel' | 'emp' | null>(null);
   const [megaLeft, setMegaLeft] = useState<number>(0);
 
   const megaRef = useRef<HTMLDivElement>(null);
@@ -78,7 +109,7 @@ export function Header() {
       if (target && !target.closest('[data-login-wrap]')) {
         setLoginOpen(false);
         setLoginLocked(false);
-        setSubOpen(false);
+        setActiveSub(null);
       }
     };
 
@@ -87,7 +118,7 @@ export function Header() {
         setMegaOpen(false);
         setLoginOpen(false);
         setLoginLocked(false);
-        setSubOpen(false);
+        setActiveSub(null);
         setMobileOpen(false);
       }
     };
@@ -348,7 +379,7 @@ export function Header() {
                   if (isDesktop() && !loginLocked) {
                     loginTimer.current = setTimeout(() => {
                       setLoginOpen(false);
-                      setSubOpen(false);
+                      setActiveSub(null);
                     }, 160);
                   }
                 }}
@@ -364,7 +395,7 @@ export function Header() {
                     if (loginOpen) {
                       setLoginOpen(false);
                       setLoginLocked(false);
-                      setSubOpen(false);
+                      setActiveSub(null);
                     } else {
                       setLoginOpen(true);
                       setLoginLocked(true);
@@ -390,42 +421,124 @@ export function Header() {
                   )}
                 >
                   <div className="rounded-2xl border border-border bg-white p-2.5 shadow-[0_30px_70px_-25px_rgba(23,23,23,0.24)]">
-                    <Link
+                    {/* Nested Submenu 1: Angel Login */}
+                    <div
+                      className={cn(
+                        'relative flex w-full cursor-pointer items-center gap-3 rounded-[11px] px-3 py-2.5 text-left transition-colors',
+                        activeSub === 'angel' ? 'bg-soft-orange' : 'hover:bg-soft-orange'
+                      )}
+                      onMouseEnter={() => {
+                        if (isDesktop()) setActiveSub('angel');
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setLoginLocked(true);
+                        setActiveSub((prev) => (prev === 'angel' ? null : 'angel'));
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={activeSub === 'angel'}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveSub((prev) => (prev === 'angel' ? null : 'angel'));
+                        }
+                      }}
+                    >
+                      <span className="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-[9px] bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
+                        <NaIcon name="trending" />
+                      </span>
+                      <span className="text-[14px] font-semibold text-ink">
+                        Angel Login
+                        <span className="mt-0.5 block text-[11px] font-medium text-muted-ink">
+                          NXT, Web Client, MF &amp; KYC
+                        </span>
+                      </span>
+                      <span className="ml-auto opacity-50">&lsaquo;</span>
+
+                      <div
+                        className={cn(
+                          'absolute top-0 right-[calc(100%+10px)] z-[1201] w-[270px] transition-all duration-200 before:absolute before:inset-y-0 before:-right-3 before:w-3',
+                          activeSub === 'angel'
+                            ? 'visible translate-x-0 opacity-100'
+                            : 'invisible translate-x-2 opacity-0'
+                        )}
+                      >
+                        <div className="max-h-[75vh] overflow-y-auto rounded-2xl border border-border bg-white p-2.5 shadow-[0_30px_70px_-25px_rgba(23,23,23,0.24)]">
+                          <div className="px-3 pt-1.5 pb-1.5 text-[11px] font-bold tracking-[0.13em] text-muted-ink uppercase">
+                            Angel One &amp; Partner Portals
+                          </div>
+                          {ANGEL_LOGIN_LINKS.map((item) => (
+                            <a
+                              key={item.label}
+                              className="flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-soft-orange"
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setLoginOpen(false);
+                                setActiveSub(null);
+                              }}
+                            >
+                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
+                                <NaIcon name={item.icon} />
+                              </span>
+                              <span className="text-[13.5px] font-semibold text-ink">
+                                {item.label}
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Direct Link: Client Login */}
+                    <a
                       className="flex w-full items-center gap-3 rounded-[11px] px-3 py-2.5 text-left transition-colors hover:bg-soft-orange"
-                      href="/start-your-sip"
-                      onClick={() => setLoginOpen(false)}
+                      href="https://wealthelite.in/client-login"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => {
+                        if (isDesktop()) setActiveSub(null);
+                      }}
+                      onClick={() => {
+                        setLoginOpen(false);
+                        setActiveSub(null);
+                      }}
                     >
                       <span className="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-[9px] bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
                         <NaIcon name="user" />
                       </span>
                       <span className="text-[14px] font-semibold text-ink">
-                        Client Portfolio Desk
+                        Client Login
                         <span className="mt-0.5 block text-[11px] font-medium text-muted-ink">
-                          Mutual Funds &amp; SIP Access
+                          Mutual Funds &amp; Wealth Portfolio
                         </span>
                       </span>
-                    </Link>
+                    </a>
 
+                    {/* Nested Submenu 2: Emp Login */}
                     <div
                       className={cn(
-                        'relative flex w-full cursor-pointer flex-wrap items-center gap-3 rounded-[11px] px-3 py-2.5 text-left transition-colors min-[1151px]:flex-nowrap',
-                        subOpen ? 'bg-soft-orange' : 'hover:bg-soft-orange'
+                        'relative flex w-full cursor-pointer items-center gap-3 rounded-[11px] px-3 py-2.5 text-left transition-colors',
+                        activeSub === 'emp' ? 'bg-soft-orange' : 'hover:bg-soft-orange'
                       )}
                       onMouseEnter={() => {
-                        if (isDesktop()) setSubOpen(true);
+                        if (isDesktop()) setActiveSub('emp');
                       }}
                       onClick={(e) => {
                         e.stopPropagation();
                         setLoginLocked(true);
-                        setSubOpen((prev) => !prev);
+                        setActiveSub((prev) => (prev === 'emp' ? null : 'emp'));
                       }}
                       role="button"
                       tabIndex={0}
-                      aria-expanded={subOpen}
+                      aria-expanded={activeSub === 'emp'}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setSubOpen((prev) => !prev);
+                          setActiveSub((prev) => (prev === 'emp' ? null : 'emp'));
                         }
                       }}
                     >
@@ -433,83 +546,61 @@ export function Header() {
                         <NaIcon name="chart" />
                       </span>
                       <span className="text-[14px] font-semibold text-ink">
-                        Trading &amp; Partner
+                        Emp Login
                         <span className="mt-0.5 block text-[11px] font-medium text-muted-ink">
-                          Demat, MFD &amp; KYC Portals
+                          Broker, CRM, Mail &amp; NSE Desk
                         </span>
                       </span>
                       <span className="ml-auto opacity-50">&lsaquo;</span>
 
                       <div
                         className={cn(
-                          'w-full pt-1.5 transition-all duration-200 min-[1151px]:absolute min-[1151px]:top-0 min-[1151px]:right-[calc(100%+10px)] min-[1151px]:z-[1201] min-[1151px]:w-[280px] min-[1151px]:pt-0 min-[1151px]:before:absolute min-[1151px]:before:inset-y-0 min-[1151px]:before:-right-3 min-[1151px]:before:w-3',
-                          subOpen
-                            ? 'block translate-x-0 opacity-100 min-[1151px]:visible'
-                            : 'hidden min-[1151px]:invisible min-[1151px]:block min-[1151px]:translate-x-2 min-[1151px]:opacity-0'
+                          'absolute top-0 right-[calc(100%+10px)] z-[1201] w-[270px] transition-all duration-200 before:absolute before:inset-y-0 before:-right-3 before:w-3',
+                          activeSub === 'emp'
+                            ? 'visible translate-x-0 opacity-100'
+                            : 'invisible translate-x-2 opacity-0'
                         )}
                       >
-                        <div className="rounded-2xl border border-border bg-white p-2.5 shadow-[0_30px_70px_-25px_rgba(23,23,23,0.24)]">
-                          <div className="px-3 pt-2 pb-1.5 text-[11px] font-bold tracking-[0.13em] text-muted-ink uppercase">
-                            Trading &amp; KYC Tools
+                        <div className="max-h-[75vh] overflow-y-auto rounded-2xl border border-border bg-white p-2.5 shadow-[0_30px_70px_-25px_rgba(23,23,23,0.24)]">
+                          <div className="px-3 pt-1.5 pb-1.5 text-[11px] font-bold tracking-[0.13em] text-muted-ink uppercase">
+                            Employee &amp; Operations
                           </div>
-                          <Link
-                            className="flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-soft-orange"
-                            href="/open-demat-account"
-                            onClick={() => setLoginOpen(false)}
-                          >
-                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
-                              <NaIcon name="trending" />
-                            </span>
-                            <span className="text-[13.5px] font-semibold text-ink">
-                              Demat Account Access
-                            </span>
-                          </Link>
-                          <a
-                            className="flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-soft-orange"
-                            href="https://www.camsonline.com/Investors/Transactions/KYC/KYC-Status"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setLoginOpen(false)}
-                          >
-                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
-                              <NaIcon name="check" />
-                            </span>
-                            <span className="text-[13.5px] font-semibold text-ink">
-                              Check KYC Status
-                            </span>
-                          </a>
-                          <Link
-                            className="flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-soft-orange"
-                            href="/become-mutual-fund-distributor"
-                            onClick={() => setLoginOpen(false)}
-                          >
-                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
-                              <NaIcon name="users" />
-                            </span>
-                            <span className="text-[13.5px] font-semibold text-ink">
-                              MFD Partner Desk
-                            </span>
-                          </Link>
-                          <Link
-                            className="flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-soft-orange"
-                            href="/angel-one-authorised-person"
-                            onClick={() => setLoginOpen(false)}
-                          >
-                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
-                              <NaIcon name="compass" />
-                            </span>
-                            <span className="text-[13.5px] font-semibold text-ink">
-                              Angel One Authorised Person
-                            </span>
-                          </Link>
+                          {EMP_LOGIN_LINKS.map((item) => (
+                            <a
+                              key={item.label}
+                              className="flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-soft-orange"
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setLoginOpen(false);
+                                setActiveSub(null);
+                              }}
+                            >
+                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
+                                <NaIcon name={item.icon} />
+                              </span>
+                              <span className="text-[13.5px] font-semibold text-ink">
+                                {item.label}
+                              </span>
+                            </a>
+                          ))}
                         </div>
                       </div>
                     </div>
 
+                    {/* Direct Link: Internal Nivesh Arambh Admin */}
                     <Link
                       className="flex w-full items-center gap-3 rounded-[11px] px-3 py-2.5 text-left transition-colors hover:bg-soft-orange"
                       href="/admin"
-                      onClick={() => setLoginOpen(false)}
+                      onMouseEnter={() => {
+                        if (isDesktop()) setActiveSub(null);
+                      }}
+                      onClick={() => {
+                        setLoginOpen(false);
+                        setActiveSub(null);
+                      }}
                     >
                       <span className="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-[9px] bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
                         <NaIcon name="compass" />
@@ -517,7 +608,7 @@ export function Header() {
                       <span className="text-[14px] font-semibold text-ink">
                         Team &amp; Admin
                         <span className="mt-0.5 block text-[11px] font-medium text-muted-ink">
-                          Enquiries &amp; Leads Desk
+                          Enquiries &amp; Site Settings
                         </span>
                       </span>
                     </Link>
@@ -711,52 +802,92 @@ export function Header() {
                 aria-expanded={mobileLoginOpen}
                 onClick={() => setMobileLoginOpen((prev) => !prev)}
               >
-                Portals &amp; Partners{' '}
+                Login &amp; Portals{' '}
                 <NaIcon
                   name="chevron"
                   className={cn('transition-transform duration-200', mobileLoginOpen && 'rotate-180')}
                 />
               </button>
               {mobileLoginOpen && (
-                <div className="grid gap-1 pb-3 pl-3">
-                  <Link
-                    className="rounded-lg px-3 py-2 text-[14px] font-medium text-muted-ink hover:bg-soft-orange hover:text-ink"
-                    href="/start-your-sip"
-                    onClick={() => setMobileOpen(false)}
+                <div className="grid gap-1 pb-3 pl-2">
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[14px] font-semibold text-ink hover:bg-soft-orange [&>svg]:h-3.5 [&>svg]:w-3.5"
+                    aria-expanded={mobileSubOpen === 'angel'}
+                    onClick={() =>
+                      setMobileSubOpen((prev) => (prev === 'angel' ? null : 'angel'))
+                    }
                   >
-                    Client Portfolio Desk
-                  </Link>
-                  <Link
-                    className="rounded-lg px-3 py-2 text-[14px] font-medium text-muted-ink hover:bg-soft-orange hover:text-ink"
-                    href="/open-demat-account"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    Demat Account Access
-                  </Link>
+                    Angel Login
+                    <NaIcon
+                      name="chevron"
+                      className={cn(
+                        'transition-transform duration-200',
+                        mobileSubOpen === 'angel' && 'rotate-180'
+                      )}
+                    />
+                  </button>
+                  {mobileSubOpen === 'angel' && (
+                    <div className="grid gap-0.5 pl-3">
+                      {ANGEL_LOGIN_LINKS.map((item) => (
+                        <a
+                          key={item.label}
+                          className="rounded-lg px-3 py-1.5 text-[13.5px] font-medium text-muted-ink hover:bg-soft-orange hover:text-ink"
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
                   <a
-                    className="rounded-lg px-3 py-2 text-[14px] font-medium text-muted-ink hover:bg-soft-orange hover:text-ink"
-                    href="https://www.camsonline.com/Investors/Transactions/KYC/KYC-Status"
+                    className="rounded-lg px-3 py-2 text-[14px] font-semibold text-ink hover:bg-soft-orange"
+                    href="https://wealthelite.in/client-login"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
                   >
-                    Check KYC Status
+                    Client Login
                   </a>
-                  <Link
-                    className="rounded-lg px-3 py-2 text-[14px] font-medium text-muted-ink hover:bg-soft-orange hover:text-ink"
-                    href="/become-mutual-fund-distributor"
-                    onClick={() => setMobileOpen(false)}
+
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[14px] font-semibold text-ink hover:bg-soft-orange [&>svg]:h-3.5 [&>svg]:w-3.5"
+                    aria-expanded={mobileSubOpen === 'emp'}
+                    onClick={() => setMobileSubOpen((prev) => (prev === 'emp' ? null : 'emp'))}
                   >
-                    MFD Partner Desk
-                  </Link>
+                    Emp Login
+                    <NaIcon
+                      name="chevron"
+                      className={cn(
+                        'transition-transform duration-200',
+                        mobileSubOpen === 'emp' && 'rotate-180'
+                      )}
+                    />
+                  </button>
+                  {mobileSubOpen === 'emp' && (
+                    <div className="grid gap-0.5 pl-3">
+                      {EMP_LOGIN_LINKS.map((item) => (
+                        <a
+                          key={item.label}
+                          className="rounded-lg px-3 py-1.5 text-[13.5px] font-medium text-muted-ink hover:bg-soft-orange hover:text-ink"
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
                   <Link
-                    className="rounded-lg px-3 py-2 text-[14px] font-medium text-muted-ink hover:bg-soft-orange hover:text-ink"
-                    href="/angel-one-authorised-person"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    Angel One Authorised Person
-                  </Link>
-                  <Link
-                    className="rounded-lg px-3 py-2 text-[14px] font-medium text-muted-ink hover:bg-soft-orange hover:text-ink"
+                    className="rounded-lg px-3 py-2 text-[14px] font-semibold text-ink hover:bg-soft-orange"
                     href="/admin"
                     onClick={() => setMobileOpen(false)}
                   >
