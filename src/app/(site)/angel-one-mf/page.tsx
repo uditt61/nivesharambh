@@ -6,7 +6,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: 'Mutual Fund Partner & Demat Sub-Broker Desk in Indore',
   description:
     'Explore the Mutual Fund & Demat Partner Desk at Nivesh Arambh Indore for aspiring MFDs and Authorised Persons.',
-  path: '/angel-one-mf',
+  path: '/become-mutual-fund-distributor',
   keywords: ['mutual funds partner Indore', 'Angel One Authorised Person Indore', 'demat services'],
 });
 

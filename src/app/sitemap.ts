@@ -16,8 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/start-your-sip', priority: 0.9, changeFrequency: 'weekly' as const },
     { path: '/calculators', priority: 0.85, changeFrequency: 'monthly' as const },
     { path: '/angel-one-authorised-person', priority: 0.85, changeFrequency: 'monthly' as const },
-    { path: '/angel-one-open-demat-account', priority: 0.85, changeFrequency: 'monthly' as const },
-    { path: '/angel-one-mf', priority: 0.85, changeFrequency: 'monthly' as const },
     { path: '/become-mutual-fund-distributor', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/refer-and-earn', priority: 0.75, changeFrequency: 'monthly' as const },
     { path: '/about-nivesh-arambh', priority: 0.8, changeFrequency: 'monthly' as const },
