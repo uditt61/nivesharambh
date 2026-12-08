@@ -137,7 +137,7 @@ export function CareersView({
             <LeadForm
               formType="career"
               className="rounded-3xl border border-border bg-[#FFFBF7] p-[clamp(24px,5vw,46px)] shadow-[0_28px_75px_rgba(23,23,23,0.08)]"
-              submitLabel="Submit Application \u2192"
+              submitLabel="Submit Application"
             >
               <h2 className="text-[28px] font-bold text-ink">Submit Your Application</h2>
               <p className="mt-2 mb-6.5 text-[13.5px] text-muted-ink">

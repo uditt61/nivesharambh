@@ -50,7 +50,7 @@ export default function ReferAndEarnPage() {
             <LeadForm
               formType="refer"
               className="rounded-3xl border border-border bg-white p-[clamp(24px,4vw,38px)] shadow-[0_28px_70px_rgba(23,23,23,0.1)]"
-              submitLabel="Register for Refer & Earn \u2192"
+              submitLabel="Register for Refer & Earn"
             >
               <h2 className="mb-1.5 text-[26px] font-bold text-ink">Join Refer &amp; Earn</h2>
               <p className="mb-5.5 text-[13.5px] text-muted-ink">

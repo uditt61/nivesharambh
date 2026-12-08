@@ -123,7 +123,7 @@ export default async function ContactPage() {
             <LeadForm
               formType="contact"
               className="rounded-3xl border border-border bg-[#FFFBF7] p-[clamp(24px,5vw,46px)] shadow-[0_28px_75px_rgba(23,23,23,0.08)]"
-              submitLabel="Request Callback \u2192"
+              submitLabel="Request Callback"
             >
               <h2 className="text-[28px] font-bold text-ink">Send an Enquiry</h2>
               <p className="mt-2 mb-6.5 text-[13.5px] text-muted-ink">

@@ -23,7 +23,7 @@ export function SipGoalForm() {
     <LeadForm
       formType="sip"
       className="rounded-3xl border border-ink/10 bg-white p-[clamp(24px,4vw,38px)] shadow-[0_26px_70px_rgba(23,23,23,0.08)]"
-      submitLabel="Request SIP Plan \u2192"
+      submitLabel="Request SIP Plan"
     >
       <h2 className="mb-1.5 text-[24px] font-bold text-ink">Let&rsquo;s get acquainted.</h2>
       <p className="mb-5 text-[13.5px] leading-[1.6] text-muted-ink">

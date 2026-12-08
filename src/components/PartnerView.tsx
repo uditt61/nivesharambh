@@ -40,7 +40,7 @@ export function PartnerView() {
             <LeadForm
               formType="partner"
               className="rounded-3xl border border-border bg-white p-[clamp(24px,4vw,38px)] shadow-[0_28px_70px_rgba(23,23,23,0.1)]"
-              submitLabel="Request Partner Callback \u2192"
+              submitLabel="Request Partner Callback"
             >
               <h2 className="mb-1.5 text-[26px] font-bold text-ink">Start a Partner Conversation</h2>
               <p className="mb-5.5 text-[13.5px] text-muted-ink">

@@ -204,7 +204,7 @@ const ARCH_DATA = {
       'Separate buckets for short, medium, and long horizons',
       'Clear asset-allocation split across equity, debt & gold',
     ],
-    cta: 'Explore Financial Planning \u2192',
+    cta: 'Explore Financial Planning',
     href: '/financial-planning',
   },
   grow: {
@@ -219,7 +219,7 @@ const ARCH_DATA = {
       'Core-and-satellite portfolio construction',
       'Periodic overlap & category-drift checks',
     ],
-    cta: 'Explore Mutual Funds & SIP \u2192',
+    cta: 'Explore Mutual Funds & SIP',
     href: '/mutual-funds-sip',
   },
   protect: {
@@ -234,7 +234,7 @@ const ARCH_DATA = {
       'Zero hidden room-rent or co-pay surprises',
       'Separate personal cover beyond employer policies',
     ],
-    cta: 'Explore Insurance Solutions \u2192',
+    cta: 'Explore Insurance Solutions',
     href: '/insurance',
   },
   access: {
@@ -249,7 +249,7 @@ const ARCH_DATA = {
       'Unlock liquidity without breaking long-term mutual funds',
       'FEMA-aligned NRE/NRO support for global Indians',
     ],
-    cta: 'Explore Demat & Access \u2192',
+    cta: 'Explore Demat & Access',
     href: '/demat-trading',
   },
 } as const;
