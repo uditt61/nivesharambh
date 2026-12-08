@@ -35,13 +35,6 @@ const INDEX_DEFINITIONS: Array<{
     instrumentKey: 'NSE_INDEX|Nifty 50',
   },
   {
-    id: 'sensex',
-    exchange: 'BSE',
-    symbol: 'SENSEX',
-    label: 'BSE Benchmark Index',
-    instrumentKey: 'BSE_INDEX|Sensex',
-  },
-  {
     id: 'banknifty',
     exchange: 'NSE',
     symbol: 'BANK NIFTY',

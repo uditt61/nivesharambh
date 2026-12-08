@@ -32,8 +32,7 @@ interface MarketIndexItem {
 }
 
 const DEFAULT_MARKET_ITEMS: MarketIndexItem[] = [
-  { id: 'nifty50', exchange: 'NSE', symbol: 'NIFTY 50', label: 'National Stock Exchange', ltp: null, change: null, changePercent: null },
-  { id: 'sensex', exchange: 'BSE', symbol: 'SENSEX', label: 'Bombay Stock Exchange', ltp: null, change: null, changePercent: null },
+  { id: 'nifty50', exchange: 'NSE', symbol: 'NIFTY 50', label: 'NSE Benchmark Index', ltp: null, change: null, changePercent: null },
   { id: 'banknifty', exchange: 'NSE', symbol: 'BANK NIFTY', label: 'Banking Sector Index', ltp: null, change: null, changePercent: null },
   { id: 'finnifty', exchange: 'NSE', symbol: 'FINNIFTY', label: 'Financial Services Index', ltp: null, change: null, changePercent: null },
 ];
@@ -74,25 +73,19 @@ export function TrustBar() {
     };
   }, []);
 
+  const baseCards = indices.map((item) => ({
+    key: item.id,
+    badge: item.exchange,
+    val: item.symbol,
+    lbl: item.label,
+    ltp: item.ltp,
+    change: item.change,
+    changePercent: item.changePercent,
+  }));
+  // Repeat twice inside each marquee half so even ultra-wide screens loop with zero gaps
   const cards = [
-    ...indices.map((item) => ({
-      key: item.id,
-      badge: item.exchange,
-      val: item.symbol,
-      lbl: item.label,
-      ltp: item.ltp,
-      change: item.change,
-      changePercent: item.changePercent,
-    })),
-    {
-      key: 'sebi',
-      badge: 'REGULATOR',
-      val: 'SEBI',
-      lbl: 'Regulated Market Framework',
-      ltp: null as number | null,
-      change: null as number | null,
-      changePercent: null as number | null,
-    },
+    ...baseCards.map((c) => ({ ...c, key: `a-${c.key}` })),
+    ...baseCards.map((c) => ({ ...c, key: `b-${c.key}` })),
   ];
 
   return (
