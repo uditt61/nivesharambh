@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
-  brandName: 'Nivesh Arambh',
-  legalName: 'Nivesh Arambh Financial Services',
+  brandName: 'Nivesharambh',
+  legalName: 'Nivesharambh Financial Services',
   tagline: 'PLAN • INVEST • GROW',
   arnNumber: 'ARN-XXXXXX (AMFI Registered)',
   phone: '+91 98110 45678',

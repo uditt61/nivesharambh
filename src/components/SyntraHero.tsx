@@ -367,7 +367,7 @@ const SyntraCoreObject = (props: SVGProps<SVGSVGElement>) => {
   const [logoX, logoY] = [CX, CAP.top];
 
   return (
-    <svg viewBox="0 0 1000 1000" role="img" aria-label="Nivesh Arambh Wealth Architecture Core" {...props}>
+    <svg viewBox="0 0 1000 1000" role="img" aria-label="Nivesharambh Wealth Architecture Core" {...props}>
       <CoreDefs />
 
       <SlabBody slab={BASE} />
@@ -469,14 +469,14 @@ const SyntraDepthBackdrop = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-// ───── Nivesh Arambh Adapted Copy & Stages ─────
+// ───── Nivesharambh Adapted Copy & Stages ─────
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const COPY = {
   eyebrow: 'Research-led wealth advisory',
   headline: ['Build, protect', 'and compound your', 'family wealth with'],
   accentWord: 'Clarity.',
-  body: 'Nivesh Arambh helps Indian families, professionals, and NRIs structure mutual funds, SIPs, Demat accounts, protection, and retirement income in one calm system.',
+  body: 'Nivesharambh helps Indian families, professionals, and NRIs structure mutual funds, SIPs, Demat accounts, protection, and retirement income in one calm system.',
   primaryCta: 'Start Your SIP',
   secondaryCta: 'Try Calculators',
 };
@@ -1158,7 +1158,7 @@ const StageCards = ({
   onHover: (index: number | null) => void;
 }) => (
   <ul
-    aria-label="How Nivesh Arambh wealth architecture works"
+    aria-label="How Nivesharambh wealth architecture works"
     aria-hidden={!open}
     className="pointer-events-none absolute inset-0 m-0 hidden list-none p-0 text-[clamp(10px,1.7cqw,15px)] md:block"
   >
@@ -1304,7 +1304,7 @@ const StageList = ({ reduce }: { reduce: boolean }) => (
     initial={reduce ? false : { opacity: 0, y: 12 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-    aria-label="How Nivesh Arambh wealth architecture works"
+    aria-label="How Nivesharambh wealth architecture works"
     className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 text-[13px] sm:grid-cols-2 md:hidden"
   >
     {STAGES.map((stage, i) => (
@@ -1519,7 +1519,7 @@ const CoreVisual = () => {
           <button
             type="button"
             aria-expanded={open}
-            aria-label="Show how Nivesh Arambh wealth architecture works"
+            aria-label="Show how Nivesharambh wealth architecture works"
             onPointerDown={handleCorePointerDown}
             onPointerEnter={handleCorePointerEnter}
             onClick={handleCoreClick}

@@ -42,7 +42,7 @@ export interface SiteSettings {
 }
 
 export const DEFAULT_ABOUT_GALLERY: GalleryImage[] = [
-  { src: '/images/office-lounge.jpg', alt: 'Nivesh Arambh Advisory Lounge' },
+  { src: '/images/office-lounge.jpg', alt: 'Nivesharambh Advisory Lounge' },
   { src: '/images/insight-feature.jpg', alt: 'Research & Planning Desk' },
   { src: '/images/hero-slide-1.jpg', alt: 'Advisory Workspace' },
   { src: '/images/hero-slide-2.jpg', alt: 'Client Meeting Desk' },
@@ -68,8 +68,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   },
   aboutGallery: DEFAULT_ABOUT_GALLERY,
   angelOneAp: {
-    companyName: 'NIVESH ARAMBH',
-    displayName: 'Nivesh Arambh',
+    companyName: 'NIVESHARAMBH',
+    displayName: 'Nivesharambh',
     nseCode: 'AP-NSE-XXXXXX',
     bseCode: 'AP-BSE-XXXXXXXXX',
     mcxCode: 'MCX/AP/XXXXXX',
@@ -77,7 +77,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     heroTitlePrefix: 'Build Your Stock Broking Business',
     heroTitleHighlight: 'with Angel One.',
     heroSubtitle:
-      'Explore the Authorised Person opportunity with Nivesh Arambh. Understand eligibility, the partnership process and how to take the next step.',
+      'Explore the Authorised Person opportunity with Nivesharambh. Understand eligibility, the partnership process and how to take the next step.',
     connectHeadline: 'Interested to partner with Angel One?',
     connectSubtext: 'Be part of our 11000+ strong business partners community.',
     partnerDisclosure:

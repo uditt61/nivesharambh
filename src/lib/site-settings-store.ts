@@ -81,7 +81,7 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
       .slice(0, 18)
       .map((item) => ({
         src: item.src.trim().slice(0, 500),
-        alt: typeof item.alt === 'string' && item.alt.trim() ? item.alt.trim().slice(0, 140) : 'Nivesh Arambh Advisory Space',
+        alt: typeof item.alt === 'string' && item.alt.trim() ? item.alt.trim().slice(0, 140) : 'Nivesharambh Advisory Space',
       }));
     if (valid.length > 0) aboutGallery = valid;
   }

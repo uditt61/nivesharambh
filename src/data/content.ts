@@ -7,13 +7,13 @@ export interface FaqEntry {
 export const FAQS: FaqEntry[] = [
   {
     category: 'Advisory & Services',
-    question: 'What services does Nivesh Arambh provide?',
+    question: 'What services does Nivesharambh provide?',
     answer:
-      'Nivesh Arambh offers structured mutual fund & SIP distribution, Demat & trading onboarding, goal-based financial planning, life & health insurance guidance, loans & credit support, NRI investment services, and ongoing portfolio reviews.',
+      'Nivesharambh offers structured mutual fund & SIP distribution, Demat & trading onboarding, goal-based financial planning, life & health insurance guidance, loans & credit support, NRI investment services, and ongoing portfolio reviews.',
   },
   {
     category: 'SIP & Mutual Funds',
-    question: 'How do I start a SIP with Nivesh Arambh?',
+    question: 'How do I start a SIP with Nivesharambh?',
     answer:
       'You can visit our Start Your SIP page, choose your goal and monthly amount, and submit your details. Our desk guides you through quick paperless KYC and e-mandate setup.',
   },
@@ -25,7 +25,7 @@ export const FAQS: FaqEntry[] = [
   },
   {
     category: 'NRI Desk',
-    question: 'Can NRIs invest in Indian mutual funds through Nivesh Arambh?',
+    question: 'Can NRIs invest in Indian mutual funds through Nivesharambh?',
     answer:
       'Yes. We assist NRIs across global jurisdictions with NRI KYC updates, FATCA formalities, NRE/NRO bank linking, and compliant mutual fund & Demat onboarding.',
   },
@@ -39,7 +39,7 @@ export const FAQS: FaqEntry[] = [
     category: 'Advisory & Services',
     question: 'Is there a fee for an introductory conversation?',
     answer:
-      'No. Your initial discovery call to understand how Nivesh Arambh works and discuss your broad financial priorities carries no obligation.',
+      'No. Your initial discovery call to understand how Nivesharambh works and discuss your broad financial priorities carries no obligation.',
   },
   {
     category: 'Risk & Compliance',

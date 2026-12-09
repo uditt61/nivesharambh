@@ -9,7 +9,7 @@ import { getCachedSiteSettings } from '@/lib/site-settings-store';
 export const metadata = buildPageMetadata({
   title: 'Stock Broker in Indore | Open Demat Account Online & Financial Services',
   absoluteTitle:
-    'Nivesh Arambh | Stock Broker in Indore, Open Demat Account Online & Share Market Services',
+    'Nivesharambh | Stock Broker in Indore, Open Demat Account Online & Share Market Services',
   description:
     'Trusted stock broker in Indore (Angel One Authorised Partner) & AMFI wealth desk. Open a Demat account online in minutes, explore top shares research, mutual funds & SIPs, and financial services in Indore.',
   path: '/',
@@ -49,7 +49,7 @@ export default async function HomePage() {
 
   return (
     <main id="main" className="bg-ivory">
-      {/* 1. HERO (21st.dev @clevision/syntra-hero adapted for Nivesh Arambh) */}
+      {/* 1. HERO (21st.dev @clevision/syntra-hero adapted for Nivesharambh) */}
       <SyntraHero className={onest.variable} />
 
       {/* 2. ARCHITECTURAL 4-COLUMN TRUST BAR */}
@@ -290,12 +290,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 8. WHY NIVESH ARAMBH */}
+      {/* 8. WHY NIVESHARAMBH */}
       <section className="py-[clamp(64px,8.5vw,112px)]" id="why">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="reveal mb-[clamp(36px,4.5vw,54px)] max-w-[720px]">
             <span className="mb-4 inline-flex items-center gap-2.5 text-[11.5px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-[2px] before:w-5.5 before:rounded-sm before:bg-brand">
-              Why Nivesh Arambh
+              Why Nivesharambh
             </span>
             <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
               Built Around{' '}

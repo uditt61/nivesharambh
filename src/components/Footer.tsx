@@ -90,7 +90,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
                 href="/about-nivesh-arambh"
                 className="text-[13px] transition-colors hover:text-white"
               >
-                About Nivesh Arambh &rarr;
+                About Nivesharambh &rarr;
               </Link>
               <Link
                 href="/stock-broker-in-indore"
@@ -263,7 +263,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
                 &#x1F4CD;
               </span>
               <div>
-                <strong className="text-[16px] text-white">Visit Nivesh Arambh</strong>
+                <strong className="text-[16px] text-white">Visit Nivesharambh</strong>
                 <p className="my-2 text-[13px]">{settings.officeAddress}</p>
                 <Link href="/contact" className="text-[13px] font-semibold text-peach-light">
                   Schedule an Office Visit &rarr;

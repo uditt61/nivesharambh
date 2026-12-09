@@ -10,7 +10,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Financial Services in Indore | Mutual Funds, Demat & Stock Market',
   description:
-    'Explore all 10 integrated financial services in Indore from Nivesh Arambh: Share Market & Demat Trading, Mutual Funds & SIP, Top Shares Research, Insurance, Loans, and NRI Wealth Services.',
+    'Explore all 10 integrated financial services in Indore from Nivesharambh: Share Market & Demat Trading, Mutual Funds & SIP, Top Shares Research, Insurance, Loans, and NRI Wealth Services.',
   path: '/services',
   keywords: [
     'financial services in Indore',
@@ -189,7 +189,7 @@ export default function ServicesHubPage() {
                 <em className="font-serif font-normal italic">Coordinated Workspace.</em>
               </h2>
               <p className="max-w-[52ch] leading-[1.75] text-muted-ink">
-                Instead of fragmented apps and isolated advice, Nivesh Arambh organizes your
+                Instead of fragmented apps and isolated advice, Nivesharambh organizes your
                 mutual funds, Demat trades, protection policies, and tax statements into a single
                 structured review workflow.
               </p>
@@ -337,7 +337,7 @@ export default function ServicesHubPage() {
               className="inline-flex items-center gap-2 rounded-xl bg-white px-6.5 py-4 text-[15.5px] font-bold text-ink transition-colors hover:bg-peach"
               href="/contact"
             >
-              Speak With Nivesh Arambh &rarr;
+              Speak With Nivesharambh &rarr;
             </Link>
           </div>
         </div>

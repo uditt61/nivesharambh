@@ -590,7 +590,7 @@ export function Header() {
                       </div>
                     </div>
 
-                    {/* Direct Link: Internal Nivesh Arambh Admin */}
+                    {/* Direct Link: Internal Nivesharambh Admin */}
                     <Link
                       className="flex w-full items-center gap-3 rounded-[11px] px-3 py-2.5 text-left transition-colors hover:bg-soft-orange"
                       href="/admin"

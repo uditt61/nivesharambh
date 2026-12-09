@@ -3,7 +3,7 @@ import { BlogArchiveClient } from '@/components/BlogArchiveClient';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Share Market & Mutual Fund Insights | Nivesh Arambh Blog',
+  title: 'Share Market & Mutual Fund Insights | Nivesharambh Blog',
   description:
     'Plain-English guides on Indian share market investing, opening a Demat account online, top shares evaluation, SIP discipline, and retirement planning from Indore.',
   path: '/blog',
@@ -49,7 +49,7 @@ export default function BlogArchivePage() {
               </blockquote>
               <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
                 <span>Educational Guides</span>
-                <span>Nivesh Arambh Desk</span>
+                <span>Nivesharambh Desk</span>
               </div>
             </div>
           </div>

@@ -3,9 +3,9 @@ import { CareersView } from '@/components/CareersView';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Open Opportunities | Nivesh Arambh Indore',
+  title: 'Open Opportunities | Nivesharambh Indore',
   description:
-    'Current job openings at Nivesh Arambh across Mutual Fund Advisory, Operations & KYC, Research, and Partner Growth in Indore.',
+    'Current job openings at Nivesharambh across Mutual Fund Advisory, Operations & KYC, Research, and Partner Growth in Indore.',
   path: '/careers/opportunities',
 });
 

@@ -8,13 +8,13 @@ import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Share Market, Demat Account & Mutual Fund FAQs | Indore',
   description:
-    'Straightforward answers about opening a Demat account online, starting SIPs, stock market investing in Indore, NRI investing, and how Nivesh Arambh works.',
+    'Straightforward answers about opening a Demat account online, starting SIPs, stock market investing in Indore, NRI investing, and how Nivesharambh works.',
   path: '/faq',
   keywords: [
     'open demat account online FAQ',
     'share market FAQ Indore',
     'mutual fund SIP questions',
-    'Nivesh Arambh Indore FAQ',
+    'Nivesharambh Indore FAQ',
   ],
 });
 
@@ -77,7 +77,7 @@ export default function FaqPage() {
               </blockquote>
               <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
                 <span>Searchable FAQs</span>
-                <span>Nivesh Arambh</span>
+                <span>Nivesharambh</span>
               </div>
             </div>
           </div>

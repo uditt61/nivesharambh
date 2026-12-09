@@ -15,7 +15,7 @@ export function getSiteUrl(): string {
 }
 
 export const CORE_SEO_KEYWORDS: string[] = [
-  'Nivesh Arambh',
+  'Nivesharambh',
   'stock broker in Indore',
   'best stock broker in Indore',
   'share broker in Indore',

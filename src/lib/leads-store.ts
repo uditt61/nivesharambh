@@ -239,9 +239,9 @@ async function dispatchLeadNotifications(lead: LeadRecord): Promise<void> {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: process.env.RESEND_FROM_EMAIL || 'Nivesh Arambh <onboarding@resend.dev>',
+          from: process.env.RESEND_FROM_EMAIL || 'Nivesharambh <onboarding@resend.dev>',
           to: [notifyEmail],
-          subject: `[Nivesh Arambh] New ${lead.formType.toUpperCase()} submission from ${lead.fullName}`,
+          subject: `[Nivesharambh] New ${lead.formType.toUpperCase()} submission from ${lead.fullName}`,
           text: [
             `Form Type: ${lead.formType}`,
             `Name: ${lead.fullName}`,

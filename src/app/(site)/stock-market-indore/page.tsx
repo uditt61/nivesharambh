@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/StructuredData';
 export const metadata = buildPageMetadata({
   title: 'Stock Market & Stock Broker in Indore | Open Demat Account Online',
   absoluteTitle:
-    'Stock Market & Stock Broker in Indore | Open Demat Account & Financial Services | Nivesh Arambh',
+    'Stock Market & Stock Broker in Indore | Open Demat Account & Financial Services | Nivesharambh',
   description:
     'Trusted stock broker and financial services desk in Indore. Open a paperless Demat account online, explore research-backed top shares & equity insights, mutual funds, SIPs, and personal wealth planning.',
   path: '/stock-market-indore',
@@ -26,19 +26,19 @@ export const metadata = buildPageMetadata({
 
 const INDORE_FAQS = [
   {
-    q: 'How can I open a Demat account online in Indore with Nivesh Arambh?',
+    q: 'How can I open a Demat account online in Indore with Nivesharambh?',
     a: 'You can open a 100% paperless Demat and Trading account online in under 10 minutes using your PAN, Aadhaar eSign, and active bank details. Our Indore advisory desk guides you step by step both in person and over video call.',
   },
   {
     q: 'Which share market and financial services do you offer in Indore?',
-    a: 'Nivesh Arambh offers guided stockbroking & Demat onboarding, top shares and sector research insights, mutual funds & goal-based SIPs across 40+ AMCs, term & health insurance, loans against mutual funds, and NRI wealth services.',
+    a: 'Nivesharambh offers guided stockbroking & Demat onboarding, top shares and sector research insights, mutual funds & goal-based SIPs across 40+ AMCs, term & health insurance, loans against mutual funds, and NRI wealth services.',
   },
   {
     q: 'How do you evaluate top shares and equity opportunities?',
     a: 'Instead of speculative tips, our equity & market insights focus on cash-flow durability, earnings consistency, balance-sheet leverage, valuation discipline, and long-term portfolio allocation.',
   },
   {
-    q: 'Can I visit the Nivesh Arambh office in Indore for a portfolio review?',
+    q: 'Can I visit the Nivesharambh office in Indore for a portfolio review?',
     a: 'Yes. Investors across Vijay Nagar, Palasia, AB Road, Sapna Sangeeta, and all parts of Indore can book a 1-on-1 office consultation or request an online video portfolio review.',
   },
 ];

@@ -5,12 +5,12 @@ import { getCachedSiteSettings } from '@/lib/site-settings-store';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact Nivesh Arambh Indore | Share Market & Financial Services',
+  title: 'Contact Nivesharambh Indore | Share Market & Financial Services',
   description:
-    'Visit or call the Nivesh Arambh Indore desk for opening a Demat account online, SIP & Mutual Fund guidance, portfolio reviews, and NRI wealth services.',
+    'Visit or call the Nivesharambh Indore desk for opening a Demat account online, SIP & Mutual Fund guidance, portfolio reviews, and NRI wealth services.',
   path: '/contact',
   keywords: [
-    'Nivesh Arambh Indore contact',
+    'Nivesharambh Indore contact',
     'financial services in Indore contact',
     'stock market advisor Indore phone',
     'Vijay Nagar Indore financial advisor',

@@ -12,7 +12,7 @@ export function PartnerView() {
           <div className="grid grid-cols-1 items-start gap-[clamp(30px,5vw,64px)] md:grid-cols-[1.05fr_0.95fr]">
             <div>
               <span className="inline-flex items-center gap-2 text-[12px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-px before:w-7 before:bg-current">
-                Partner With Nivesh Arambh
+                Partner With Nivesharambh
               </span>
               <h1 className="mt-4.5 mb-5 text-[clamp(2.6rem,4.8vw,4.4rem)] leading-none font-bold tracking-[-0.04em] text-ink">
                 Build Your Financial Services Practice{' '}
@@ -44,7 +44,7 @@ export function PartnerView() {
             >
               <h2 className="mb-1.5 text-[26px] font-bold text-ink">Start a Partner Conversation</h2>
               <p className="mb-5.5 text-[13.5px] text-muted-ink">
-                Interested in becoming a Nivesh Arambh Mutual Fund / Authorised Partner? Share your
+                Interested in becoming a Nivesharambh Mutual Fund / Authorised Partner? Share your
                 details below.
               </p>
               <input

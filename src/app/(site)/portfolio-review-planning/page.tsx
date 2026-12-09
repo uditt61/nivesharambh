@@ -8,7 +8,7 @@ const srv = getServiceBySlug(SLUG);
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Portfolio Review & Stock Investment Audit in Indore',
-  description: `${srv.bentoSummary} Audit your equity shares, mutual funds, NPS, and Sovereign Gold Bonds (SGB) holdings with Nivesh Arambh Indore.`,
+  description: `${srv.bentoSummary} Audit your equity shares, mutual funds, NPS, and Sovereign Gold Bonds (SGB) holdings with Nivesharambh Indore.`,
   path: `/${SLUG}`,
   keywords: ['portfolio review Indore', 'stock investment', 'mutual funds', 'sovereign gold bonds', 'share market'],
 });

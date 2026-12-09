@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Start Your SIP Online | Mutual Funds & Goal Investing in Indore',
   description:
-    'Begin a goal-aligned Systematic Investment Plan (SIP) across 40+ mutual funds in India with Nivesh Arambh Indore—long-term equity, hybrid, and NPS wealth planning.',
+    'Begin a goal-aligned Systematic Investment Plan (SIP) across 40+ mutual funds in India with Nivesharambh Indore—long-term equity, hybrid, and NPS wealth planning.',
   path: '/start-your-sip',
   keywords: ['mutual funds', 'start SIP online', 'SIP Indore', 'stock investment', 'nps'],
 });

@@ -21,11 +21,11 @@ const CONFIRMATION_MESSAGES: Record<LeadFormType, (name: string) => string> = {
   demat: (name) =>
     `Thank you, ${name}! Your Demat onboarding request has been received. Our team will assist you with KYC.`,
   refer: (name) =>
-    `Thank you, ${name}! You are enrolled in the Nivesh Arambh Refer & Earn partner programme.`,
+    `Thank you, ${name}! You are enrolled in the Nivesharambh Refer & Earn partner programme.`,
   partner: (name) =>
     `Thank you, ${name}! Our MFD & Partner onboarding desk will contact you shortly.`,
   career: (name) =>
-    `Thank you, ${name}! Your application has been received by the Nivesh Arambh people team.`,
+    `Thank you, ${name}! Your application has been received by the Nivesharambh people team.`,
   'angel-one-ap': (name) =>
     `Thank you, ${name}! Your Angel One Authorised Person enquiry has been received by our partner desk.`,
 };

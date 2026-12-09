@@ -142,7 +142,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     faqs: [
       [
-        'How much do I need to start a SIP with Nivesh Arambh?',
+        'How much do I need to start a SIP with Nivesharambh?',
         'You can begin a Systematic Investment Plan with as little as ₹500 per month in many schemes, and step it up annually as your income grows.',
       ],
       [
@@ -214,7 +214,7 @@ export const SERVICES: ServiceItem[] = [
       [
         '04',
         'Responsive Support',
-        'Reach a real person at Nivesh Arambh whenever you have platform or account questions.',
+        'Reach a real person at Nivesharambh whenever you have platform or account questions.',
       ],
     ],
     process: [
@@ -581,7 +581,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     introTitle: 'Stay connected across borders.',
     introCopy:
-      'Living abroad often makes Indian KYC, bank mandates, and tax compliance feel overwhelming. Nivesh Arambh provides a single, responsive desk for NRIs.',
+      'Living abroad often makes Indian KYC, bank mandates, and tax compliance feel overwhelming. Nivesharambh provides a single, responsive desk for NRIs.',
     values: [
       [
         '01',
@@ -818,7 +818,7 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       [
         'Do you provide daily stock tips or intraday calls?',
-        'No. Nivesh Arambh focuses on structured, research-led wealth creation and long-term asset allocation rather than speculative tips.',
+        'No. Nivesharambh focuses on structured, research-led wealth creation and long-term asset allocation rather than speculative tips.',
       ],
     ],
     related: ['investment-education', 'portfolio-review-planning', 'mutual-funds-sip'],
@@ -977,7 +977,7 @@ export const SERVICES: ServiceItem[] = [
     process: [
       ['Explore the Journal', 'Read structured guides on the Learn page.'],
       ['Run Your Numbers', 'Use our 6 financial calculators to test timelines and amounts.'],
-      ['Discuss Your Questions', 'Book a conversation with Nivesh Arambh whenever you are ready.'],
+      ['Discuss Your Questions', 'Book a conversation with Nivesharambh whenever you are ready.'],
     ],
     fitFor: [
       'First-time earners starting their investment journey',

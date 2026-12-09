@@ -204,7 +204,7 @@ export function AdminDashboardClient({
         const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
         uploadedItems.push({
           src: url,
-          alt: cleanName || 'Nivesh Arambh Advisory Space',
+          alt: cleanName || 'Nivesharambh Advisory Space',
         });
       }
       const next = {
@@ -881,7 +881,7 @@ export function AdminDashboardClient({
                         angelOneAp: { ...settings.angelOneAp, companyName: e.target.value },
                       })
                     }
-                    placeholder="NIVESH ARAMBH"
+                    placeholder="NIVESHARAMBH"
                     className={inputClass}
                     required
                   />
@@ -900,7 +900,7 @@ export function AdminDashboardClient({
                         angelOneAp: { ...settings.angelOneAp, displayName: e.target.value },
                       })
                     }
-                    placeholder="Nivesh Arambh"
+                    placeholder="Nivesharambh"
                     className={inputClass}
                     required
                   />

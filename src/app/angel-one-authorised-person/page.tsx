@@ -7,7 +7,7 @@ import './angel-one-ap.css';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Angel One Authorised Person in Indore | Stock Broker Partnership',
   description:
-    'Explore the Angel One Authorised Person stockbroking partnership opportunity with Nivesh Arambh in Indore—eligibility, benefits, onboarding process, and disclosures.',
+    'Explore the Angel One Authorised Person stockbroking partnership opportunity with Nivesharambh in Indore—eligibility, benefits, onboarding process, and disclosures.',
   path: '/angel-one-authorised-person',
   keywords: [
     'Angel One Authorised Person',

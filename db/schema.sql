@@ -1,4 +1,4 @@
--- Nivesh Arambh PostgreSQL Schema (Compatible with Neon, Supabase, and Vercel Postgres)
+-- Nivesharambh PostgreSQL Schema (Compatible with Neon, Supabase, and Vercel Postgres)
 -- Note: The application also runs CREATE TABLE IF NOT EXISTS automatically on first query.
 
 CREATE TABLE IF NOT EXISTS na_leads (

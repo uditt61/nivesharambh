@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Compliance & AMFI Disclosures',
   description:
-    'AMFI registration details, investor risk disclosure, and code of conduct for Nivesh Arambh Financial Services.',
+    'AMFI registration details, investor risk disclosure, and code of conduct for Nivesharambh Financial Services.',
   path: '/compliance',
 });
 

@@ -157,7 +157,7 @@ export async function AboutView() {
           <div className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-between px-6 py-[clamp(24px,4vw,44px)] text-center">
             <div className="max-w-[34rem]">
               <span className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-ivory/85 px-3.5 py-1 text-[11px] font-extrabold tracking-[0.14em] text-brand uppercase backdrop-blur-md">
-                Inside Nivesh Arambh
+                Inside Nivesharambh
               </span>
               <h3 className="text-[clamp(1.65rem,3.1vw,2.55rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance text-ink">
                 Every frame,{' '}
@@ -236,7 +236,7 @@ export async function AboutView() {
               <span className="font-serif font-medium italic">clearer.</span>
             </h2>
             <p className="mx-auto mb-6.5 max-w-[52ch] text-white/80">
-              Schedule an introductory conversation with Nivesh Arambh to review your goals or
+              Schedule an introductory conversation with Nivesharambh to review your goals or
               existing portfolio.
             </p>
             <Link

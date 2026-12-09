@@ -8,7 +8,7 @@ const srv = getServiceBySlug(SLUG);
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Mutual Funds & SIP Advisory in Indore | Financial Services Indore',
-  description: `${srv.bentoSummary} Goal-based SIP planning and mutual fund distribution in Indore with AMFI-registered Nivesh Arambh.`,
+  description: `${srv.bentoSummary} Goal-based SIP planning and mutual fund distribution in Indore with AMFI-registered Nivesharambh.`,
   path: `/${SLUG}`,
   keywords: [
     'mutual funds Indore',

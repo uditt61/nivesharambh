@@ -7,9 +7,9 @@ import { JsonLd } from '@/components/StructuredData';
 export const metadata = buildPageMetadata({
   title: 'Stock Broker in Indore | Open Demat Account & Share Market Desk',
   absoluteTitle:
-    'Stock Broker in Indore | Share Broker, Demat & Equity Trading | Nivesh Arambh',
+    'Stock Broker in Indore | Share Broker, Demat & Equity Trading | Nivesharambh',
   description:
-    'Looking for a trusted stock broker in Indore? Nivesh Arambh (Angel One Authorised Partner) offers paperless online Demat account opening, NSE/BSE share trading, IPOs, ETFs, and dedicated Vijay Nagar, Indore support.',
+    'Looking for a trusted stock broker in Indore? Nivesharambh (Angel One Authorised Partner) offers paperless online Demat account opening, NSE/BSE share trading, IPOs, ETFs, and dedicated Vijay Nagar, Indore support.',
   path: '/stock-broker-in-indore',
   keywords: [
     'stock broker in Indore',
@@ -25,8 +25,8 @@ export const metadata = buildPageMetadata({
 
 const BROKER_FAQS = [
   {
-    q: 'Why choose Nivesh Arambh as your stock broker in Indore?',
-    a: 'Nivesh Arambh combines NSE/BSE share market execution as an Authorised Person with Angel One, fast 100% paperless Demat account opening, transparent brokerage clarity, and an experienced Indore advisory desk you can call or visit in Vijay Nagar.',
+    q: 'Why choose Nivesharambh as your stock broker in Indore?',
+    a: 'Nivesharambh combines NSE/BSE share market execution as an Authorised Person with Angel One, fast 100% paperless Demat account opening, transparent brokerage clarity, and an experienced Indore advisory desk you can call or visit in Vijay Nagar.',
   },
   {
     q: 'Can I open a Demat & trading account online with an Indore stock broker?',
@@ -157,7 +157,7 @@ export default async function StockBrokerIndorePage() {
           <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
             <div className="mb-10 max-w-[760px]">
               <span className="mb-3 inline-flex items-center gap-2.5 text-[11.5px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-[2px] before:w-5.5 before:rounded-sm before:bg-brand">
-                Why Nivesh Arambh Indore
+                Why Nivesharambh Indore
               </span>
               <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
                 Full-Service Care With Modern{' '}

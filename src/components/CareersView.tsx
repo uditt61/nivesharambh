@@ -25,7 +25,7 @@ export function CareersView({
                   ? 'Open Opportunities'
                   : defaultFocus === 'apply'
                     ? 'Apply Online'
-                    : 'Careers at Nivesh Arambh'}
+                    : 'Careers at Nivesharambh'}
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
                 Your Journey <span className="font-serif font-normal italic">Starts Here.</span>
@@ -62,7 +62,7 @@ export function CareersView({
               </blockquote>
               <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
                 <span>NISM Learning Support</span>
-                <span>Nivesh Arambh Team</span>
+                <span>Nivesharambh Team</span>
               </div>
             </div>
           </div>
@@ -256,7 +256,7 @@ export function CareersView({
                   className="mt-0.5 accent-brand"
                 />
                 <span>
-                  I have read the Candidate Privacy Notice and consent to Nivesh Arambh reviewing my
+                  I have read the Candidate Privacy Notice and consent to Nivesharambh reviewing my
                   application.
                 </span>
               </label>

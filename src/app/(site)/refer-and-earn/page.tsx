@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Refer & Earn | Mutual Funds & Demat Partner Programme',
   description:
-    'Join the Nivesh Arambh Refer & Earn partner programme—introduce friends, colleagues, or family to structured mutual fund & Demat investing.',
+    'Join the Nivesharambh Refer & Earn partner programme—introduce friends, colleagues, or family to structured mutual fund & Demat investing.',
   path: '/refer-and-earn',
   keywords: ['refer and earn demat', 'mutual funds referral', 'stock broker referral Indore'],
 });

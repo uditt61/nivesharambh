@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Terms & Conditions',
   description:
-    'Terms of use for Nivesh Arambh educational guides, financial calculators, and onboarding portals.',
+    'Terms of use for Nivesharambh educational guides, financial calculators, and onboarding portals.',
   path: '/terms-and-conditions',
 });
 

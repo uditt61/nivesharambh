@@ -27,7 +27,7 @@ export async function generateMetadata({
     path: `/blog/${article.slug}`,
     type: 'article',
     image: article.image,
-    keywords: [article.categoryName, 'share market India', 'Nivesh Arambh Indore'],
+    keywords: [article.categoryName, 'share market India', 'Nivesharambh Indore'],
   });
 }
 

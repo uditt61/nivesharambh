@@ -66,8 +66,8 @@ export default function CalculatorsPage() {
               Turn the estimate <span className="font-serif font-medium italic">into a plan.</span>
             </h2>
             <p className="mx-auto mb-6.5 max-w-[52ch] text-white/80">
-              Discuss your target corpus, asset allocation, and monthly SIP capacity with the Nivesh
-              Arambh team.
+              Discuss your target corpus, asset allocation, and monthly SIP capacity with the Nivesharambh
+              team.
             </p>
             <Link
               className="inline-flex items-center gap-2 rounded-xl bg-white px-6.5 py-4 text-[15.5px] font-bold text-ink transition-colors hover:bg-peach"

@@ -264,7 +264,7 @@ export function EcosystemSwitcher() {
             Four Disciplines, <span className="font-serif font-medium italic">One Coordinated Plan.</span>
           </h2>
           <p className="mt-4 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
-            Select each stage below to see how Nivesh Arambh integrates planning, compounding,
+            Select each stage below to see how Nivesharambh integrates planning, compounding,
             protection, and credit into a single household framework.
           </p>
         </div>

@@ -358,7 +358,7 @@ export function Component({
                   transition={{ delay: 0.3 }}
                   className="text-sm text-white/60"
                 >
-                  Sign in to continue to Nivesh Arambh Desk
+                  Sign in to continue to Nivesharambh Desk
                 </motion.p>
               </div>
 
