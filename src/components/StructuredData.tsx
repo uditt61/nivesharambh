@@ -19,6 +19,7 @@ export function SiteStructuredData({
   const baseUrl = getSiteUrl();
   const sameAs = [
     settings.social.whatsapp,
+    settings.social.facebook,
     settings.social.linkedin,
     settings.social.instagram,
     settings.social.youtube,

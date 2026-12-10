@@ -404,6 +404,7 @@ export function HowItWorks() {
       const p = Math.max(0, Math.min(1, (focusPoint - rect.top) / Math.max(rect.height, 1)));
       setProgress(p);
     };
+    
 
     updateHow();
     window.addEventListener('scroll', updateHow, { passive: true });
