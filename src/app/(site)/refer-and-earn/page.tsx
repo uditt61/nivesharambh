@@ -26,7 +26,7 @@ export default function ReferAndEarnPage() {
                 Referral Partner Programme
               </span>
               <h1 className="mt-4.5 mb-5 text-[clamp(2.6rem,4.8vw,4.4rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                Grow Together. <em className="font-serif font-normal italic">Earn Together.</em>
+                Grow Together. Earn Together.
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
                 Introduce friends, colleagues, business owners, or family members to structured
@@ -150,7 +150,7 @@ export default function ReferAndEarnPage() {
                 How It Works
               </span>
               <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                Three Simple Steps. <em className="font-serif font-normal italic">One Great Opportunity.</em>
+                Three Simple Steps. One Great Opportunity.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
@@ -160,7 +160,7 @@ export default function ReferAndEarnPage() {
           </div>
           <div className="grid grid-cols-1 gap-4.5 md:grid-cols-3">
             <div className="rounded-[22px] border border-border bg-white p-7.5">
-              <b className="mb-3.5 inline-block font-serif text-[42px] leading-none text-brand italic">
+              <b className="mb-3.5 inline-block text-[36px] leading-none font-extrabold text-brand">
                 01
               </b>
               <h3 className="mb-2 text-[20px] font-bold text-ink">Register Your Interest</h3>
@@ -170,7 +170,7 @@ export default function ReferAndEarnPage() {
               </p>
             </div>
             <div className="rounded-[22px] border border-border bg-white p-7.5">
-              <b className="mb-3.5 inline-block font-serif text-[42px] leading-none text-brand italic">
+              <b className="mb-3.5 inline-block text-[36px] leading-none font-extrabold text-brand">
                 02
               </b>
               <h3 className="mb-2 text-[20px] font-bold text-ink">Introduce Your Network</h3>
@@ -180,7 +180,7 @@ export default function ReferAndEarnPage() {
               </p>
             </div>
             <div className="rounded-[22px] border border-border bg-white p-7.5">
-              <b className="mb-3.5 inline-block font-serif text-[42px] leading-none text-brand italic">
+              <b className="mb-3.5 inline-block text-[36px] leading-none font-extrabold text-brand">
                 03
               </b>
               <h3 className="mb-2 text-[20px] font-bold text-ink">Track &amp; Earn Rewards</h3>
@@ -197,8 +197,7 @@ export default function ReferAndEarnPage() {
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="relative overflow-hidden rounded-[28px] bg-linear-to-br from-ink to-ink-soft p-[clamp(46px,7vw,76px)] text-center text-white">
             <h2 className="mx-auto mb-4 max-w-[16ch] text-[clamp(2rem,3.8vw,3.6rem)] leading-[1.04] font-bold text-white">
-              Grow Together. Explore{' '}
-              <span className="font-serif font-medium italic">Opportunities Together.</span>
+              Grow Together. Explore Opportunities Together.
             </h2>
             <p className="mx-auto mb-6.5 max-w-[52ch] text-white/80">
               Want to build a full-fledged financial services practice? Explore our Mutual Fund

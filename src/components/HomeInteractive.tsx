@@ -261,7 +261,7 @@ export function EcosystemSwitcher() {
             Connected Architecture
           </span>
           <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-            Four Disciplines, <span className="font-serif font-medium italic">One Coordinated Plan.</span>
+            Four Disciplines, One Coordinated Plan.
           </h2>
           <p className="mt-4 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
             Select each stage below to see how Nivesharambh integrates planning, compounding,
@@ -423,7 +423,7 @@ export function HowItWorks() {
             Advisory Rhythm
           </span>
           <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-            A Calm, Repeatable <span className="font-serif font-medium italic">4-Step Process.</span>
+            A Calm, Repeatable 4-Step Process.
           </h2>
         </div>
 
@@ -585,7 +585,7 @@ export function SpotlightCta() {
             </span>
             <h2 className="mt-3 text-[clamp(2.1rem,4.2vw,3.3rem)] leading-[1.08] font-bold text-white">
               Your Financial Journey Deserves{' '}
-              <span className="font-serif font-medium text-peach-light italic">
+              <span className="text-peach-light">
                 a Clearer Plan.
               </span>
             </h2>

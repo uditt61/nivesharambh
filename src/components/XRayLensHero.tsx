@@ -91,7 +91,7 @@ function LensHeadline({ title, hiddenTitle }: { title: string; hiddenTitle: stri
       <motion.p
         aria-hidden
         style={{ maskImage: lensMask, WebkitMaskImage: lensMask }}
-        className="col-start-1 row-start-1 flex items-center justify-center rounded-3xl bg-brand px-4 py-8 font-serif text-5xl leading-[1.04] font-normal tracking-[-0.025em] text-balance text-white italic sm:text-7xl lg:text-8xl"
+        className="col-start-1 row-start-1 flex items-center justify-center rounded-3xl bg-brand px-4 py-8 text-5xl leading-[1.04] font-bold tracking-[-0.05em] text-balance text-white sm:text-7xl lg:text-8xl"
       >
         {hiddenTitle}
       </motion.p>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Manrope, Playfair_Display } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 import { CORE_SEO_KEYWORDS, getSiteUrl } from '@/lib/seo';
 import './globals.css';
 
@@ -7,14 +7,6 @@ const manrope = Manrope({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-manrope',
-  display: 'swap',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-playfair',
   display: 'swap',
 });
 
@@ -75,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${playfair.variable}`}>
+    <html lang="en-IN" className={manrope.variable}>
       <body>{children}</body>
     </html>
   );

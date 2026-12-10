@@ -20,10 +20,7 @@ export async function AboutView() {
                 Our Story &amp; Approach
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-                About {SITE_CONFIG.brandName}.{' '}
-                <span className="font-serif font-normal tracking-[-0.02em] italic">
-                  Built for the Long Term.
-                </span>
+                About {SITE_CONFIG.brandName}. Built for the Long Term.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
                 We combine over 25 years of Indian capital-market experience with a calm,
@@ -55,9 +52,9 @@ export async function AboutView() {
                 <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
                   Since 2005
                 </span>
-                <span className="font-serif text-[50px] leading-none text-peach-light">25+</span>
+                <span className="text-[42px] leading-none font-bold text-peach-light">25+</span>
               </div>
-              <blockquote className="relative z-10 my-5.5 max-w-[15ch] font-serif text-[30px] leading-[1.12] italic">
+              <blockquote className="relative z-10 my-5.5 max-w-[16ch] text-[26px] leading-[1.2] font-semibold">
                 Clarity before capital. Protection before acceleration. Discipline over decades.
               </blockquote>
               <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
@@ -80,7 +77,7 @@ export async function AboutView() {
               />
               <div className="absolute inset-0 bg-linear-to-t from-ink/65 via-transparent to-transparent" />
               <div className="absolute right-6 bottom-6 left-6 z-10 text-white">
-                <strong className="block font-serif text-[28px] font-normal italic">
+                <strong className="block text-[24px] font-bold">
                   {settings.founderName}
                 </strong>
                 <span>{settings.founderRole}</span>
@@ -105,7 +102,7 @@ export async function AboutView() {
                 execution.
               </p>
               <div className="rounded-r-[14px] border-l-[3px] border-l-brand bg-brand/7 px-5 py-5.5 sm:px-7.5 sm:py-7">
-                <p className="m-0 font-serif text-[21px] leading-[1.35] text-ink italic sm:text-[26px] sm:leading-[1.3]">
+                <p className="m-0 text-[19px] leading-[1.45] font-semibold text-ink sm:text-[22px] sm:leading-[1.4]">
                   &ldquo;Wealth is rarely built by predicting next quarter&rsquo;s market&mdash;it
                   is built by staying disciplined through every cycle.&rdquo;
                 </p>
@@ -137,7 +134,7 @@ export async function AboutView() {
                 Our Workspace
               </span>
               <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                A closer look <em className="font-serif font-normal italic">inside.</em>
+                A closer look inside.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
@@ -160,8 +157,7 @@ export async function AboutView() {
                 Inside Nivesharambh
               </span>
               <h3 className="text-[clamp(1.65rem,3.1vw,2.55rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance text-ink">
-                Every frame,{' '}
-                <em className="font-serif font-medium text-brand italic">brought into focus.</em>
+                Every frame, <span className="text-brand">brought into focus.</span>
               </h3>
             </div>
             <p className="max-w-[30rem] rounded-full border border-ink/8 bg-ivory/80 px-4 py-2 text-[13.5px] leading-[1.6] text-balance text-muted-ink backdrop-blur-md">
@@ -179,7 +175,7 @@ export async function AboutView() {
                 Guiding Principles
               </span>
               <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                Principles that stay <em className="font-serif font-normal italic">constant.</em>
+                Principles that stay constant.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
@@ -232,8 +228,7 @@ export async function AboutView() {
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="relative overflow-hidden rounded-[28px] bg-linear-to-br from-ink to-ink-soft p-[clamp(46px,7vw,76px)] text-center text-white">
             <h2 className="mx-auto mb-4 max-w-[16ch] text-[clamp(2rem,3.8vw,3.6rem)] leading-[1.04] font-bold text-white">
-              Let&rsquo;s make your next decision{' '}
-              <span className="font-serif font-medium italic">clearer.</span>
+              Let&rsquo;s make your next decision clearer.
             </h2>
             <p className="mx-auto mb-6.5 max-w-[52ch] text-white/80">
               Schedule an introductory conversation with Nivesharambh to review your goals or

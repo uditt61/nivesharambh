@@ -96,7 +96,7 @@ export function SipProjectionWidget() {
         <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
           Projected Corpus
         </span>
-        <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+        <div className="my-5 text-[clamp(2.6rem,4.5vw,4.2rem)] leading-none font-extrabold tracking-[-0.03em]">
           {formatINR(value)}
         </div>
         <div className="grid gap-3 border-t border-white/15 pt-5">
@@ -275,7 +275,7 @@ export function CalculatorsSuite() {
             <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
               Projected Corpus
             </span>
-            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+            <div className="my-5 text-[clamp(2.6rem,4.5vw,4.2rem)] leading-none font-extrabold tracking-[-0.03em]">
               {formatINR(sipRes.value)}
             </div>
             <div className="grid gap-3 border-t border-white/15 pt-5">
@@ -351,7 +351,7 @@ export function CalculatorsSuite() {
             <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
               Projected Future Value
             </span>
-            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+            <div className="my-5 text-[clamp(2.6rem,4.5vw,4.2rem)] leading-none font-extrabold tracking-[-0.03em]">
               {formatINR(lumpValue)}
             </div>
             <div className="grid gap-3 border-t border-white/15 pt-5">
@@ -427,7 +427,7 @@ export function CalculatorsSuite() {
             <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
               Illustrative Retirement Corpus
             </span>
-            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+            <div className="my-5 text-[clamp(2.6rem,4.5vw,4.2rem)] leading-none font-extrabold tracking-[-0.03em]">
               {formatINR(retCorpus)}
             </div>
             <div className="grid gap-3 border-t border-white/15 pt-5">
@@ -503,7 +503,7 @@ export function CalculatorsSuite() {
             <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
               Required Monthly SIP
             </span>
-            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+            <div className="my-5 text-[clamp(2.6rem,4.5vw,4.2rem)] leading-none font-extrabold tracking-[-0.03em]">
               {formatINR(goalRequiredSip)}
             </div>
             <div className="grid gap-3 border-t border-white/15 pt-5">
@@ -579,7 +579,7 @@ export function CalculatorsSuite() {
             <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
               Monthly EMI
             </span>
-            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+            <div className="my-5 text-[clamp(2.6rem,4.5vw,4.2rem)] leading-none font-extrabold tracking-[-0.03em]">
               {formatINR(emiPayment)}
             </div>
             <div className="grid gap-3 border-t border-white/15 pt-5">
@@ -670,7 +670,7 @@ export function CalculatorsSuite() {
             <span className="text-[11px] font-bold tracking-[0.12em] text-peach-light uppercase">
               Estimated Balance After Period
             </span>
-            <div className="my-5 font-serif text-[clamp(2.8rem,4.8vw,4.6rem)] leading-none italic">
+            <div className="my-5 text-[clamp(2.6rem,4.5vw,4.2rem)] leading-none font-extrabold tracking-[-0.03em]">
               {swpRemaining > 0 ? formatINR(swpRemaining) : '\u20B90'}
             </div>
             <div className="grid gap-3 border-t border-white/15 pt-5">

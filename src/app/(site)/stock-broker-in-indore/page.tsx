@@ -107,7 +107,7 @@ export default async function StockBrokerIndorePage() {
                   Authorized Stock Broker Desk • Indore, MP
                 </span>
                 <h1 className="mt-4.5 mb-5.5 max-w-[16ch] text-[clamp(2.4rem,5vw,4.8rem)] leading-[0.98] font-bold tracking-[-0.045em] text-ink">
-                  Trusted <span className="font-serif font-normal text-brand italic">Stock Broker</span>{' '}
+                  Trusted <span className="text-brand">Stock Broker</span>{' '}
                   in Indore.
                 </h1>
                 <p className="max-w-[60ch] text-[clamp(15.5px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
@@ -138,10 +138,10 @@ export default async function StockBrokerIndorePage() {
                   <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
                     Indore Stockbroking Partner
                   </span>
-                  <span className="font-serif text-[40px] leading-none text-peach-light">NSE / BSE</span>
+                  <span className="text-[32px] leading-none font-bold text-peach-light">NSE / BSE</span>
                 </div>
                 <div className="my-5 space-y-2.5 text-[14.5px] leading-relaxed text-white/85">
-                  <p className="font-serif text-[25px] leading-[1.2] text-white italic">
+                  <p className="text-[22px] leading-[1.3] font-semibold text-white">
                     &ldquo;Modern digital execution paired with accountable, face-to-face support
                     right here in Indore.&rdquo;
                   </p>
@@ -163,8 +163,7 @@ export default async function StockBrokerIndorePage() {
                 Why Nivesharambh Indore
               </span>
               <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-                Full-Service Care With Modern{' '}
-                <span className="font-serif font-medium italic">Brokerage Speed.</span>
+                Full-Service Care With Modern Brokerage Speed.
               </h2>
             </div>
 

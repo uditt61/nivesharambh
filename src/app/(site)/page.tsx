@@ -67,8 +67,7 @@ export default async function HomePage() {
                 Our Solutions
               </span>
               <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-                Financial Services Built for{' '}
-                <span className="font-serif font-medium italic">Long-Term Clarity.</span>
+                Financial Services Built for Long-Term Clarity.
               </h2>
             </div>
             <Link
@@ -168,8 +167,7 @@ export default async function HomePage() {
               Goal-Based Investing
             </span>
             <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-              Every Rupee Tied to a{' '}
-              <span className="font-serif font-medium italic">Clear Purpose.</span>
+              Every Rupee Tied to a Clear Purpose.
             </h2>
           </div>
 
@@ -251,8 +249,7 @@ export default async function HomePage() {
               Planning Tools
             </span>
             <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-              Plan With Numbers.{' '}
-              <span className="font-serif font-medium italic">Not Guesswork.</span>
+              Plan With Numbers. Not Guesswork.
             </h2>
             <p className="mt-4 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
               Model monthly contributions, time horizons, and retirement corpuses before committing
@@ -298,8 +295,7 @@ export default async function HomePage() {
               Why Nivesharambh
             </span>
             <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-              Built Around{' '}
-              <span className="font-serif font-medium italic">Principled Decisions.</span>
+              Built Around Principled Decisions.
             </h2>
           </div>
 
@@ -356,8 +352,7 @@ export default async function HomePage() {
                 Learn &amp; Research
               </span>
               <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-                Insights Without{' '}
-                <span className="font-serif font-medium italic">the Noise.</span>
+                Insights Without the Noise.
               </h2>
             </div>
             <Link
@@ -414,8 +409,7 @@ export default async function HomePage() {
                 Our Philosophy
               </span>
               <h2 className="mb-5 text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-                Built on Experience.{' '}
-                <span className="font-serif font-medium italic">Guided by Discipline.</span>
+                Built on Experience. Guided by Discipline.
               </h2>
               <p className="mb-4 max-w-[52ch] text-muted-ink">
                 At {SITE_CONFIG.brandName}, personal finance works best when it is calm,
@@ -473,7 +467,7 @@ export default async function HomePage() {
               </span>
               <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.12] font-bold tracking-[-0.03em] text-ink">
                 Stock Broker, Share Market &amp; Financial Services in{' '}
-                <span className="font-serif font-medium text-brand italic">Indore.</span>
+                <span className="text-brand">Indore.</span>
               </h2>
               <p className="mt-3 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted-ink">
                 Access online stock trading, share trading, and disciplined stock investment on a

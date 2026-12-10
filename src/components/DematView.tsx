@@ -16,8 +16,7 @@ export function DematView() {
                 Demat &amp; Trading Onboarding
               </span>
               <h1 className="mt-4.5 mb-5 text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[1.02] font-bold tracking-[-0.04em] text-ink">
-                Open a Demat Account{' '}
-                <em className="font-serif font-normal italic">Online in Indore.</em>
+                Open a Demat Account Online in Indore.
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
                 Open your paperless Demat &amp; Trading account with {SITE_CONFIG.brandName} for
@@ -131,7 +130,7 @@ export function DematView() {
                 Choose Your Path
               </span>
               <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                Two paths. <em className="font-serif font-normal italic">One confident beginning.</em>
+                Two paths. One confident beginning.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">

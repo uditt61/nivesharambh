@@ -104,7 +104,7 @@ export default async function BlogArticlePage({
                 {article.excerpt}
               </p>
               <div className="mt-6 flex items-center gap-3">
-                <span className="grid h-10.5 w-10.5 place-items-center rounded-full bg-ink font-serif text-[22px] text-white italic">
+                <span className="grid h-10.5 w-10.5 place-items-center rounded-full bg-ink text-[20px] font-bold text-white">
                   N
                 </span>
                 <div>

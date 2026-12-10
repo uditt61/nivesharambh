@@ -22,7 +22,7 @@ export default function StartYourSipPage() {
                 Systematic Investment Plan
               </span>
               <h1 className="mt-4.5 mb-5 text-[clamp(2.6rem,4.8vw,4.4rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                Start Your SIP with <em className="font-serif font-normal italic">discipline &amp; clarity.</em>
+                Start Your SIP with discipline &amp; clarity.
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
                 Build long-term wealth one month at a time. Select your primary goal, test your SIP
@@ -54,7 +54,7 @@ export default function StartYourSipPage() {
                 Interactive Preview
               </span>
               <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                See what your SIP <em className="font-serif font-normal italic">could grow into.</em>
+                See what your SIP could grow into.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">

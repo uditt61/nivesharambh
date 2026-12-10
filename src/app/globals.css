@@ -38,7 +38,6 @@
   --color-footer-bottom: #0d0c0b;
 
   --font-sans: var(--font-manrope), 'Inter', system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
 
   --shadow-soft: 0 12px 30px -12px rgba(23, 23, 23, 0.14);
   --shadow-elevated: 0 30px 70px -25px rgba(23, 23, 23, 0.2);
@@ -131,10 +130,9 @@
   float: left;
   margin: 0.12em 0.14em 0 0;
   color: #ff7a2f;
-  font-family: var(--font-serif);
-  font-size: 4.2em;
-  line-height: 0.72;
-  font-style: italic;
+  font-weight: 800;
+  font-size: 3.6em;
+  line-height: 0.78;
 }
 
 /* Keyframes used by SyntraHero isometric core & marquee */

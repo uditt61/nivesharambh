@@ -38,8 +38,7 @@ export default async function ContactPage() {
                 Start a Conversation
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-                Contact {SITE_CONFIG.brandName} about{' '}
-                <span className="font-serif font-normal italic">what you&rsquo;re working toward.</span>
+                Contact {SITE_CONFIG.brandName} about what you&rsquo;re working toward.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
                 Whether you are planning a SIP, opening a Demat account, reviewing an existing
@@ -53,9 +52,9 @@ export default async function ContactPage() {
                 <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
                   Advisory Desk
                 </span>
-                <span className="font-serif text-[50px] leading-none text-peach-light">1:1</span>
+                <span className="text-[42px] leading-none font-bold text-peach-light">1:1</span>
               </div>
-              <blockquote className="relative z-10 my-5.5 max-w-[15ch] font-serif text-[30px] leading-[1.12] italic">
+              <blockquote className="relative z-10 my-5.5 max-w-[16ch] text-[26px] leading-[1.2] font-semibold">
                 No pushy sales scripts&mdash;just a structured conversation around your timeline.
               </blockquote>
               <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
@@ -246,7 +245,7 @@ export default async function ContactPage() {
                 What Happens Next
               </span>
               <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                What happens after <em className="font-serif font-normal italic">you contact us.</em>
+                What happens after you contact us.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">

@@ -13,7 +13,7 @@ export default function NotFound() {
               404 &bull; Page Not Found
             </span>
             <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-              We couldn&rsquo;t find <span className="font-serif font-normal italic">that page.</span>
+              We couldn&rsquo;t find that page.
             </h1>
             <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
               Let&rsquo;s guide you back to our services, financial calculators, or homepage.

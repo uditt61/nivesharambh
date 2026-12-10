@@ -30,7 +30,7 @@ export default function BlogArchivePage() {
                 Learn &amp; Insights
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-                Financial clarity, <span className="font-serif font-normal italic">without the noise.</span>
+                Financial clarity, without the noise.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
                 Plain-English guides on mutual funds, SIP discipline, retirement income, tax
@@ -42,9 +42,9 @@ export default function BlogArchivePage() {
                 <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
                   Research Journal
                 </span>
-                <span className="font-serif text-[50px] leading-none text-peach-light">NA</span>
+                <span className="text-[42px] leading-none font-bold text-peach-light">NA</span>
               </div>
-              <blockquote className="relative z-10 my-5.5 max-w-[15ch] font-serif text-[30px] leading-[1.12] italic">
+              <blockquote className="relative z-10 my-5.5 max-w-[16ch] text-[26px] leading-[1.2] font-semibold">
                 Good investing rewards patience, structure, and context over daily noise.
               </blockquote>
               <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">

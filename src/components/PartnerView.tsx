@@ -15,8 +15,7 @@ export function PartnerView() {
                 Partner With Nivesharambh
               </span>
               <h1 className="mt-4.5 mb-5 text-[clamp(2.6rem,4.8vw,4.4rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                Build Your Financial Services Practice{' '}
-                <em className="font-serif font-normal italic">with Structure.</em>
+                Build Your Financial Services Practice with Structure.
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
                 Built for aspiring Mutual Fund Distributors (NISM V-A), Chartered Accountants,
@@ -158,7 +157,7 @@ export function PartnerView() {
                 Platform Advantage
               </span>
               <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                More Than Access. <em className="font-serif font-normal italic">A Platform to Build On.</em>
+                More Than Access. A Platform to Build On.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">

@@ -36,8 +36,7 @@ export default function ServicesHubPage() {
                 Connected Financial Solutions
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-                Investment and Financial Services for{' '}
-                <span className="font-serif font-normal italic">every financial priority.</span>
+                Investment and Financial Services for every financial priority.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
                 Explore mutual funds, Demat &amp; trading accounts, financial planning, insurance,
@@ -64,9 +63,9 @@ export default function ServicesHubPage() {
                 <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
                   10 Integrated Services
                 </span>
-                <span className="font-serif text-[50px] leading-none text-peach-light">10</span>
+                <span className="text-[42px] leading-none font-bold text-peach-light">10</span>
               </div>
-              <blockquote className="relative z-10 my-5.5 max-w-[15ch] font-serif text-[30px] leading-[1.12] italic">
+              <blockquote className="relative z-10 my-5.5 max-w-[16ch] text-[26px] leading-[1.2] font-semibold">
                 Everything from your first SIP to multi-decade retirement clarity, coordinated
                 cleanly.
               </blockquote>
@@ -113,9 +112,9 @@ export default function ServicesHubPage() {
                   className="mt-4 max-w-[20ch] text-[clamp(2rem,3.8vw,3.4rem)] leading-[1.04] font-bold tracking-[-0.035em] text-white"
                 >
                   All Ten Financial Services in{' '}
-                  <em className="font-serif font-normal text-peach-light italic">
+                  <span className="text-peach-light">
                     One Kinetic Matrix.
-                  </em>
+                  </span>
                 </h2>
               </div>
               <p className="max-w-[46ch] text-[14.5px] leading-[1.7] text-white/75">
@@ -185,8 +184,7 @@ export default function ServicesHubPage() {
                 Inside Your Advisory Desk
               </span>
               <h2 className="mt-3.5 mb-4.5 text-[clamp(2rem,3.6vw,3.3rem)] leading-[1.04] font-bold tracking-[-0.035em] text-ink">
-                Ten Services. One{' '}
-                <em className="font-serif font-normal italic">Coordinated Workspace.</em>
+                Ten Services. One Coordinated Workspace.
               </h2>
               <p className="max-w-[52ch] leading-[1.75] text-muted-ink">
                 Instead of fragmented apps and isolated advice, Nivesharambh organizes your
@@ -326,8 +324,7 @@ export default function ServicesHubPage() {
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="relative overflow-hidden rounded-[28px] bg-linear-to-br from-ink to-ink-soft p-[clamp(46px,7vw,76px)] text-center text-white">
             <h2 className="mx-auto mb-4 max-w-[16ch] text-[clamp(2rem,3.8vw,3.6rem)] leading-[1.04] font-bold text-white">
-              Not sure where to begin?{' '}
-              <span className="font-serif font-medium italic">Let&rsquo;s map it together.</span>
+              Not sure where to begin? Let&rsquo;s map it together.
             </h2>
             <p className="mx-auto mb-6.5 max-w-[52ch] text-white/80">
               Share what you are planning for and our team will suggest a clear, step-by-step

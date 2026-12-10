@@ -26,8 +26,7 @@ export default function CalculatorsPage() {
                 Financial Calculators
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-                Financial Calculators in India for{' '}
-                <span className="font-serif font-normal italic">better planning.</span>
+                Financial Calculators in India for better planning.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
                 Explore SIP growth, lump-sum compounding, retirement corpus, goal targets, loan
@@ -39,9 +38,9 @@ export default function CalculatorsPage() {
                 <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
                   6 Planning Tools
                 </span>
-                <span className="font-serif text-[50px] leading-none text-peach-light">06</span>
+                <span className="text-[42px] leading-none font-bold text-peach-light">06</span>
               </div>
-              <blockquote className="relative z-10 my-5.5 max-w-[15ch] font-serif text-[30px] leading-[1.12] italic">
+              <blockquote className="relative z-10 my-5.5 max-w-[16ch] text-[26px] leading-[1.2] font-semibold">
                 Numbers do not replace advice, but they turn vague wishes into concrete targets.
               </blockquote>
               <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
@@ -63,7 +62,7 @@ export default function CalculatorsPage() {
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="relative overflow-hidden rounded-[28px] bg-linear-to-br from-ink to-ink-soft p-[clamp(46px,7vw,76px)] text-center text-white">
             <h2 className="mx-auto mb-4 max-w-[16ch] text-[clamp(2rem,3.8vw,3.6rem)] leading-[1.04] font-bold text-white">
-              Turn the estimate <span className="font-serif font-medium italic">into a plan.</span>
+              Turn the estimate into a plan.
             </h2>
             <p className="mx-auto mb-6.5 max-w-[52ch] text-white/80">
               Discuss your target corpus, asset allocation, and monthly SIP capacity with the Nivesharambh

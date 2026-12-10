@@ -32,8 +32,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
                 {srv.heroKicker}
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[13ch] text-[clamp(2.8rem,5.2vw,5.2rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-                {srv.heroTitlePlain}{' '}
-                <em className="font-serif font-normal italic">{srv.heroTitleEm}</em>
+                {srv.heroTitlePlain} {srv.heroTitleEm}
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.4vw,18.5px)] leading-[1.75] text-[#57534E]">
                 {srv.heroLede}
@@ -53,7 +52,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
                 </Link>
               </div>
               <p className="mt-4.5 flex max-w-[58ch] items-start gap-2.5 text-[11.5px] leading-[1.55] text-muted-ink">
-                <span className="grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border border-ink/20 font-serif text-[11px] text-ink">
+                <span className="grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border border-ink/20 text-[11px] font-bold text-ink">
                   i
                 </span>
                 <span>{srv.heroNote}</span>
@@ -71,7 +70,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
                 <span className="text-[10px] font-extrabold tracking-[0.14em] text-peach-pale uppercase">
                   {srv.visualTag}
                 </span>
-                <strong className="mt-2.5 block max-w-[16ch] font-serif text-[30px] leading-[1.1] font-normal italic">
+                <strong className="mt-2.5 block max-w-[16ch] text-[26px] leading-[1.2] font-bold">
                   {srv.visualQuote}
                 </strong>
               </div>
@@ -135,8 +134,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
                 How It Works
               </span>
               <h2 className="max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-white">
-                Three clear steps{' '}
-                <em className="font-serif font-normal italic">from discovery to execution.</em>
+                Three clear steps from discovery to execution.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-white/75">
@@ -150,7 +148,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
                 key={title}
                 className="flex min-h-[250px] flex-col rounded-[21px] border border-white/14 bg-white/5 p-7"
               >
-                <span className="font-serif text-[38px] text-peach-light italic">
+                <span className="text-[32px] font-extrabold text-peach-light">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-auto mb-2.5 text-[20px] font-bold text-white">{title}</h3>
@@ -205,7 +203,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
                   Common Questions
                 </span>
                 <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                  Questions before <em className="font-serif font-normal italic">you decide.</em>
+                  Questions before you decide.
                 </h2>
               </div>
               <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
@@ -242,7 +240,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
                 Related Services
               </span>
               <h2 className="mt-3 max-w-[15ch] text-[clamp(2.1rem,4vw,3.8rem)] leading-none font-bold tracking-[-0.04em] text-ink">
-                Explore connected <em className="font-serif font-normal italic">solutions.</em>
+                Explore connected solutions.
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">

@@ -82,7 +82,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
                 height={44}
               />
             </Link>
-            <h3 className="mt-4 font-serif text-[20px] font-medium text-white">
+            <h3 className="mt-4 text-[18px] font-bold text-white">
               {SITE_CONFIG.legalName}
             </h3>
             <div className="mt-1 mb-4 text-[11px] font-bold tracking-widest text-peach-light uppercase">
