@@ -18,9 +18,24 @@ const FALLBACK_UPLOAD_DIR = path.join('/tmp', 'nivesharambh-uploads');
 
 let memorySettings: SiteSettings | null = null;
 
+function normalizeBrandName(text: string): string {
+  return text
+    .replace(/\bNIVESH\s+ARAMBH\b/g, 'NIVESHARAMBH')
+    .replace(/\bNivesh\s+[Aa]rambh\b/g, 'Nivesharambh')
+    .replace(/\bnivesh\s+arambh\b/gi, 'Nivesharambh');
+}
+
+function normalizeOfficeAddress(val: unknown): string {
+  const cleaned = cleanText(val, DEFAULT_SITE_SETTINGS.officeAddress, 300);
+  if (/vijay nagar|301,\s*yeshwant niwas|452010|452003/i.test(cleaned)) {
+    return DEFAULT_SITE_SETTINGS.officeAddress;
+  }
+  return cleaned;
+}
+
 function cleanText(val: unknown, fallback: string, maxLen = 300): string {
   if (typeof val !== 'string') return fallback;
-  const trimmed = val.trim().slice(0, maxLen);
+  const trimmed = normalizeBrandName(val.trim()).slice(0, maxLen);
   return trimmed || fallback;
 }
 
@@ -81,7 +96,7 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
       .slice(0, 18)
       .map((item) => ({
         src: item.src.trim().slice(0, 500),
-        alt: typeof item.alt === 'string' && item.alt.trim() ? item.alt.trim().slice(0, 140) : 'Nivesharambh Advisory Space',
+        alt: cleanText(item.alt, 'Nivesharambh Advisory Space', 140),
       }));
     if (valid.length > 0) aboutGallery = valid;
   }
@@ -138,7 +153,7 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
     phone,
     phoneRaw,
     email: cleanText(input.email, DEFAULT_SITE_SETTINGS.email, 150),
-    officeAddress: cleanText(input.officeAddress, DEFAULT_SITE_SETTINGS.officeAddress, 300),
+    officeAddress: normalizeOfficeAddress(input.officeAddress),
     officeHours: cleanText(input.officeHours, DEFAULT_SITE_SETTINGS.officeHours, 120),
     founderName: cleanText(input.founderName, DEFAULT_SITE_SETTINGS.founderName, 100),
     founderRole: cleanText(input.founderRole, DEFAULT_SITE_SETTINGS.founderRole, 120),

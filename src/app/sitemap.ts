@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const highPriorityRoutes = [
     { path: '/', priority: 1.0, changeFrequency: 'weekly' as const },
     { path: '/stock-broker-in-indore', priority: 0.98, changeFrequency: 'weekly' as const },
-    { path: '/stock-market-indore', priority: 0.95, changeFrequency: 'weekly' as const },
     { path: '/open-demat-account', priority: 0.95, changeFrequency: 'weekly' as const },
     { path: '/services', priority: 0.9, changeFrequency: 'weekly' as const },
     { path: '/start-your-sip', priority: 0.9, changeFrequency: 'weekly' as const },

@@ -13,7 +13,8 @@ export const metadata: Metadata = buildPageMetadata({
     'Nivesharambh Indore contact',
     'financial services in Indore contact',
     'stock market advisor Indore phone',
-    'Vijay Nagar Indore financial advisor',
+    'Lead Colony Indore financial advisor',
+    '504 The View Building Indore',
   ],
 });
 

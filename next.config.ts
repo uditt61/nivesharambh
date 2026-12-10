@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
   ],
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    return [
+      {
+        source: '/stock-market-indore',
+        destination: '/stock-broker-in-indore',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

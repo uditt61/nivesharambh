@@ -478,8 +478,9 @@ export default async function HomePage() {
               <p className="mt-3 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted-ink">
                 Access online stock trading, share trading, and disciplined stock investment on a
                 reliable stock trading platform in Indore. From paperless demat services and top
-                shares research to mutual funds, NPS, and Sovereign Gold Bonds (SGB), our Vijay
-                Nagar desk supports families locally and across India.
+                shares research to mutual funds, NPS, and Sovereign Gold Bonds (SGB), our Lead
+                Colony, Indore desk (504 The View Building, Near Vishal Megha Mart) supports
+                families locally and across India.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
@@ -489,10 +490,10 @@ export default async function HomePage() {
                   Stock Broker in Indore &rarr;
                 </Link>
                 <Link
-                  href="/stock-market-indore"
+                  href="/services"
                   className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-ivory px-5 py-3 text-[13.5px] font-bold text-ink transition-colors hover:border-brand hover:text-brand"
                 >
-                  Share Market Services Indore
+                  Advisory &amp; Financial Services
                 </Link>
                 <Link
                   href="/open-demat-account"

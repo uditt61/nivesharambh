@@ -99,10 +99,10 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
                 Stock Broker in Indore &rarr;
               </Link>
               <Link
-                href="/stock-market-indore"
+                href="/open-demat-account"
                 className="text-[13px] transition-colors hover:text-white"
               >
-                Stock Market &amp; Services in Indore &rarr;
+                Open Demat Account Online &rarr;
               </Link>
               <Link
                 href="/become-mutual-fund-distributor"

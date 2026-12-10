@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   phoneRaw: '+919811045678',
   whatsapp: 'https://wa.me/919811045678',
   email: 'hello@nivesharambh.com',
-  officeAddress: 'Vijay Nagar, Indore, Madhya Pradesh – 452010, India',
+  officeAddress: '504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, Madhya Pradesh 452001, India',
   founderName: 'Rajesh Sharma',
   founderRole: 'Founder & Principal Wealth Advisor',
   aumStat: 200,

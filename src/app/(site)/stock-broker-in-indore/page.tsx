@@ -7,9 +7,9 @@ import { JsonLd } from '@/components/StructuredData';
 export const metadata = buildPageMetadata({
   title: 'Stock Broker in Indore | Open Demat Account & Share Market Desk',
   absoluteTitle:
-    'Stock Broker in Indore | Share Broker, Demat & Equity Trading | Nivesharambh',
+    'Stock Broker in Indore | Share Market, Open Demat Account & Financial Services | Nivesharambh',
   description:
-    'Looking for a trusted stock broker in Indore? Nivesharambh (Angel One Authorised Partner) offers paperless online Demat account opening, NSE/BSE share trading, IPOs, ETFs, and dedicated Vijay Nagar, Indore support.',
+    'Looking for a trusted stock broker in Indore? Nivesharambh (Angel One Authorised Partner) offers paperless online Demat account opening, NSE/BSE share trading, top shares insights, mutual funds & SIPs from 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore 452001.',
   path: '/stock-broker-in-indore',
   keywords: [
     'stock broker in Indore',
@@ -20,13 +20,15 @@ export const metadata = buildPageMetadata({
     'online share broker Indore',
     'open demat account Indore',
     'stock market in Indore',
+    'share market in Indore',
+    'financial services in Indore',
   ],
 });
 
 const BROKER_FAQS = [
   {
     q: 'Why choose Nivesharambh as your stock broker in Indore?',
-    a: 'Nivesharambh combines NSE/BSE share market execution as an Authorised Person with Angel One, fast 100% paperless Demat account opening, transparent brokerage clarity, and an experienced Indore advisory desk you can call or visit in Vijay Nagar.',
+    a: 'Nivesharambh combines NSE/BSE share market execution as an Authorised Person with Angel One, fast 100% paperless Demat account opening, transparent brokerage clarity, and an experienced Indore advisory desk you can call or visit at 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, Madhya Pradesh 452001.',
   },
   {
     q: 'Can I open a Demat & trading account online with an Indore stock broker?',
@@ -112,7 +114,8 @@ export default async function StockBrokerIndorePage() {
                   {SITE_CONFIG.brandName} gives Indore investors an integrated stock trading
                   platform for online stock trading, disciplined stock investment, share trading,
                   complete demat services, mutual funds, NPS, and Sovereign Gold Bonds (SGB)&mdash;backed
-                  by local human support in Vijay Nagar &amp; across Madhya Pradesh.
+                  by local human support at 504 The View Building, 01 Lead Colony, Near Vishal Megha
+                  Mart, Indore &amp; across Madhya Pradesh.
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Link
@@ -183,10 +186,10 @@ export default async function StockBrokerIndorePage() {
                 },
                 {
                   num: '03',
-                  title: 'Local Indore Portfolio Reviews',
-                  desc: 'Sit across the table in Vijay Nagar or connect on video from Palasia, Rau, Dewas, Ujjain, or anywhere in MP for structured reviews.',
-                  href: '/stock-market-indore',
-                  cta: 'Explore Indore Services',
+                  title: 'Local Indore Portfolio & Wealth Advisory',
+                  desc: 'Meet us at 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, or connect on video from Palasia, Rajwada, Rau, Dewas, Ujjain, or anywhere in MP for mutual funds, SIPs & portfolio reviews.',
+                  href: '/services',
+                  cta: 'Explore All 10 Services',
                 },
               ].map((card) => (
                 <Link
@@ -237,7 +240,8 @@ export default async function StockBrokerIndorePage() {
                   Need a reliable stock broker in Indore today?
                 </h3>
                 <p className="mt-1 text-[14px] text-white/75">
-                  Serving Vijay Nagar, Palasia, AB Road, Sapna Sangeeta, Rajwada &amp; PAN India.
+                  504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore 452001 &bull;
+                  Serving Indore &amp; PAN India.
                 </p>
               </div>
               <Link
