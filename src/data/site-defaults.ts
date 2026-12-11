@@ -31,6 +31,7 @@ export interface SiteSettings {
   phoneRaw: string;
   email: string;
   officeAddress: string;
+  googleMapsUrl: string;
   officeHours: string;
   founderName: string;
   founderRole: string;
@@ -56,6 +57,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   phoneRaw: '+919811045678',
   email: 'hello@nivesharambh.com',
   officeAddress: '504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, Madhya Pradesh 452001, India',
+  googleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Nivesharambh%2C+504+The+View+Building%2C+01+Lead+Colony%2C+Near+Vishal+Megha+Mart%2C+Indore%2C+Madhya+Pradesh+452001',
   officeHours: 'Mon – Sat • 10:00 AM – 6:30 PM IST',
   founderName: 'Rajesh Sharma',
   founderRole: 'Founder & Principal Wealth Advisor',

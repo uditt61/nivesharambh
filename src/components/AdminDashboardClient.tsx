@@ -547,6 +547,20 @@ export function AdminDashboardClient({
                 />
               </div>
 
+              <div className="grid gap-1.5">
+                <label htmlFor="set-maps-url" className="text-[12.5px] font-bold text-ink">
+                  Google Maps Business Profile URL
+                </label>
+                <input
+                  id="set-maps-url"
+                  type="url"
+                  value={settings.googleMapsUrl}
+                  onChange={(e) => setSettings({ ...settings, googleMapsUrl: e.target.value })}
+                  placeholder="https://maps.app.goo.gl/..."
+                  className={inputClass}
+                />
+              </div>
+
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <label htmlFor="set-phone" className="text-[12.5px] font-bold text-ink">
@@ -761,6 +775,7 @@ export function AdminDashboardClient({
                     phoneRaw: DEFAULT_SITE_SETTINGS.phoneRaw,
                     email: DEFAULT_SITE_SETTINGS.email,
                     officeAddress: DEFAULT_SITE_SETTINGS.officeAddress,
+                    googleMapsUrl: DEFAULT_SITE_SETTINGS.googleMapsUrl,
                     officeHours: DEFAULT_SITE_SETTINGS.officeHours,
                     social: DEFAULT_SITE_SETTINGS.social,
                   })

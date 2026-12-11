@@ -54,6 +54,7 @@ export function SiteStructuredData({
         ],
         telephone: settings.phone,
         email: settings.email,
+        hasMap: settings.googleMapsUrl || DEFAULT_SITE_SETTINGS.googleMapsUrl,
         priceRange: '$$',
         address: {
           '@type': 'PostalAddress',

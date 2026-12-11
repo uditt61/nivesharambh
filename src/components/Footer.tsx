@@ -263,15 +263,26 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
         <div className="grid grid-cols-1 gap-5 border-t border-white/10 pt-9 pb-10.5 md:grid-cols-[1.35fr_1fr]">
           <div className="grid grid-cols-1 items-stretch gap-5 rounded-[14px] bg-white/6 p-6 sm:grid-cols-[minmax(210px,0.8fr)_minmax(240px,1.2fr)]">
             <div className="flex items-start gap-3.5">
-              <span
-                className="grid h-9.5 w-9.5 shrink-0 place-items-center rounded-full bg-white text-lg text-brand"
-                aria-hidden="true"
+              <a
+                href={settings.googleMapsUrl || DEFAULT_SITE_SETTINGS.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Nivesharambh on Google Maps"
+                className="grid h-9.5 w-9.5 shrink-0 place-items-center rounded-full bg-white text-lg text-brand transition-transform hover:scale-105"
               >
                 &#x1F4CD;
-              </span>
+              </a>
               <div>
                 <strong className="text-[16px] text-white">Visit Nivesharambh</strong>
-                <p className="my-2 text-[13px]">{settings.officeAddress}</p>
+                <a
+                  href={settings.googleMapsUrl || DEFAULT_SITE_SETTINGS.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open Nivesharambh Google Business Profile on Google Maps"
+                  className="my-2 block text-[13px] text-white/80 underline-offset-4 transition-colors hover:text-peach-light hover:underline"
+                >
+                  {settings.officeAddress}
+                </a>
                 <Link href="/contact" className="text-[13px] font-semibold text-peach-light">
                   Schedule an Office Visit &rarr;
                 </Link>

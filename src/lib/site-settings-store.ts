@@ -158,6 +158,11 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
     phoneRaw,
     email: cleanText(input.email, DEFAULT_SITE_SETTINGS.email, 150),
     officeAddress: normalizeOfficeAddress(input.officeAddress),
+    googleMapsUrl:
+      typeof input.googleMapsUrl === 'string' && input.googleMapsUrl.trim()
+        ? cleanUrl(input.googleMapsUrl, DEFAULT_SITE_SETTINGS.googleMapsUrl) ||
+          DEFAULT_SITE_SETTINGS.googleMapsUrl
+        : DEFAULT_SITE_SETTINGS.googleMapsUrl,
     officeHours: cleanText(input.officeHours, DEFAULT_SITE_SETTINGS.officeHours, 120),
     founderName: cleanText(input.founderName, DEFAULT_SITE_SETTINGS.founderName, 100),
     founderRole: cleanText(input.founderRole, DEFAULT_SITE_SETTINGS.founderRole, 120),
