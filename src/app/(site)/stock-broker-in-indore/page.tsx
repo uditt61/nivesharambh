@@ -5,20 +5,21 @@ import { getCachedSiteSettings } from '@/lib/site-settings-store';
 import { JsonLd } from '@/components/StructuredData';
 
 export const metadata = buildPageMetadata({
-  title: 'Stock Broker in Indore | Open Demat Account & Share Market Desk',
+  title: 'Stock Broker in Indore | Financial Advisory & Open Demat Account',
   absoluteTitle:
-    'Stock Broker in Indore | Share Market, Open Demat Account & Financial Services | Nivesharambh',
+    'Stock Broker in Indore | Financial Advisory Services & Open Demat Account | Nivesharambh',
   description:
-    'Looking for a trusted stock broker in Indore? Nivesharambh (Angel One Authorised Partner) offers paperless online Demat account opening, NSE/BSE share trading, top shares insights, mutual funds & SIPs from 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore 452001.',
+    'Looking for a trusted stock broker in Indore or financial advisory services in Indore? Open a Demat account in Indore online with Nivesharambh (Angel One Authorised Partner) from 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore 452001.',
   path: '/stock-broker-in-indore',
   keywords: [
     'stock broker in Indore',
     'best stock broker in Indore',
     'share broker in Indore',
+    'financial advisory services in Indore',
+    'open demat account in Indore',
     'Angel One stock broker Indore',
     'Angel One authorised person Indore',
     'online share broker Indore',
-    'open demat account Indore',
     'stock market in Indore',
     'share market in Indore',
     'financial services in Indore',
@@ -111,11 +112,11 @@ export default async function StockBrokerIndorePage() {
                   in Indore.
                 </h1>
                 <p className="max-w-[60ch] text-[clamp(15.5px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
-                  {SITE_CONFIG.brandName} gives Indore investors an integrated stock trading
-                  platform for online stock trading, disciplined stock investment, share trading,
-                  complete demat services, mutual funds, NPS, and Sovereign Gold Bonds (SGB)&mdash;backed
-                  by local human support at 504 The View Building, 01 Lead Colony, Near Vishal Megha
-                  Mart, Indore &amp; across Madhya Pradesh.
+                  {SITE_CONFIG.brandName} gives Indore investors an integrated stockbroking and
+                  financial advisory desk in Indore&mdash;covering paperless online Demat account
+                  opening, NSE/BSE share trading, mutual funds, NPS, and Sovereign Gold Bonds
+                  (SGB) with human support at 504 The View Building, 01 Lead Colony, Near Vishal
+                  Megha Mart, Indore &amp; across Madhya Pradesh.
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Link

@@ -19,10 +19,10 @@ export function DematView() {
                 Open a Demat Account Online in Indore.
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
-                Open your paperless Demat &amp; Trading account with {SITE_CONFIG.brandName} for
-                online stock trading, long-term stock investment, mutual funds, NPS, and Sovereign
-                Gold Bonds (SGB)&mdash;backed by guided Aadhaar eSign KYC and responsive demat
-                services in Indore &amp; across India.
+                Open a Demat account in Indore online in minutes with {SITE_CONFIG.brandName} for
+                NSE/BSE stock trading, long-term equity investing, IPOs, mutual funds, NPS, and
+                Sovereign Gold Bonds (SGB)&mdash;backed by guided Aadhaar eSign KYC and local support
+                from our Lead Colony, Indore desk.
               </p>
               <div className="mb-7 flex flex-wrap gap-2.5">
                 {[

@@ -21,9 +21,11 @@ export interface BlogArticle {
   excerpt: string;
   lead: string;
   sections: ArticleSection[];
+  relatedLinks?: { label: string; href: string }[];
 }
 
 export const BLOG_CATEGORIES: BlogCategory[] = [
+  { slug: 'indore-investing', name: 'Indore Investing' },
   { slug: 'retirement-planning', name: 'Retirement Planning' },
   { slug: 'mutual-funds-sip', name: 'Mutual Funds & SIP' },
   { slug: 'portfolio-strategy', name: 'Portfolio Strategy' },
@@ -31,6 +33,163 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
 ];
 
 export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    slug: 'how-to-choose-a-stock-broker-in-indore',
+    title: 'How to Choose a Stock Broker in Indore: Registration, Fees & Support Checklist',
+    categorySlug: 'indore-investing',
+    categoryName: 'Indore Investing',
+    date: 'December 8, 2026',
+    readTime: '5 min read',
+    image: '/images/office-lounge.jpg',
+    excerpt:
+      'What Indore investors should verify before choosing a stock broker—SEBI/exchange AP registration, brokerage transparency, digital KYC, and local advisory support.',
+    lead: 'Whether you are buying your first NIFTY 50 ETF or managing a multi-year equity portfolio, selecting a reliable stock broker in Indore shapes your trading discipline, onboarding speed, and ongoing service experience.',
+    sections: [
+      {
+        id: 'verify-sebi-exchange-mapping',
+        heading: 'Verify SEBI & Exchange Registration First',
+        paragraphs: [
+          'Always confirm that your broker is a registered member of NSE and BSE (or operates as an Authorised Person mapped to a SEBI-registered stock broker). Transparency around partner codes and CDSL/NSDL depository links protects your securities.',
+        ],
+        bullets: [
+          'Check Authorised Person (AP) mapping with exchanges such as NSE and BSE.',
+          'Ensure shares are held directly in your own CDSL or NSDL Demat account.',
+          'Confirm clear escalation channels and physical desk availability in Indore.',
+        ],
+      },
+      {
+        id: 'evaluate-brokerage-and-platform-speed',
+        heading: 'Compare Brokerage Clarity & Platform Reliability',
+        paragraphs: [
+          'Beyond zero or low account-opening charges, review equity delivery brokerage, AMC fees, DP charges, and UPI ASBA IPO readiness. A clean mobile and web platform paired with human support prevents costly order or mandate errors.',
+        ],
+      },
+      {
+        id: 'why-local-indore-support-matters',
+        heading: 'Why Local Human Support in Indore Matters',
+        paragraphs: [
+          'Paperless KYC handles 90% of onboarding, but KYC re-verification, nominee updates, pledge/unpledge requests, and family portfolio reviews are far smoother when you can speak directly or visit an office at 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Stock Broker in Indore Desk', href: '/stock-broker-in-indore' },
+      { label: 'Open Demat Account in Indore', href: '/open-demat-account' },
+      { label: 'Regulatory Compliance', href: '/compliance' },
+    ],
+  },
+  {
+    slug: 'open-demat-account-online-in-indore-documents-kyc',
+    title: 'Open a Demat Account Online in Indore: Documents, Aadhaar eSign KYC & Charges',
+    categorySlug: 'indore-investing',
+    categoryName: 'Indore Investing',
+    date: 'December 4, 2026',
+    readTime: '4 min read',
+    image: '/images/hero-slide-1.jpg',
+    excerpt:
+      'Step-by-step checklist to open a Demat account in Indore online using PAN, Aadhaar eSign, and bank verification—without paperwork delays.',
+    lead: 'Opening a Demat and Trading account in Indore no longer requires physical forms or branch queues. With Aadhaar-linked mobile OTP and DigiLocker verification, investors can complete compliant KYC in under 10 minutes.',
+    sections: [
+      {
+        id: 'documents-needed-for-online-demat',
+        heading: 'Documents Required for Paperless Demat KYC',
+        bullets: [
+          'PAN Card (linked with Aadhaar as per regulatory guidelines).',
+          'Aadhaar Card with active mobile number for eSign OTP.',
+          'Active bank account details (account number, IFSC, or cancelled cheque/UPI validation).',
+          'Recent income proof (only if activating F&O/derivatives segments).',
+        ],
+      },
+      {
+        id: 'what-you-can-hold-in-a-demat-account',
+        heading: 'What You Can Hold in One Demat Account',
+        paragraphs: [
+          'A single Demat account lets Indore investors hold NSE/BSE listed equity shares, Exchange Traded Funds (ETFs), Sovereign Gold Bonds (SGBs), IPO allotments, and exchange-traded bonds safely in electronic form.',
+        ],
+      },
+      {
+        id: 'guided-onboarding-with-nivesharambh',
+        heading: 'Guided Demat Onboarding in Indore',
+        paragraphs: [
+          'If name mismatches, bank verification, or nominee details stall your digital application, Nivesharambh provides live phone and in-person onboarding assistance from our Indore desk.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Open Demat Account Online in Indore', href: '/open-demat-account' },
+      { label: 'Demat & Trading Services', href: '/demat-trading' },
+      { label: 'Stock Broker in Indore', href: '/stock-broker-in-indore' },
+    ],
+  },
+  {
+    slug: 'financial-advisory-services-in-indore-families-guide',
+    title: 'Financial Advisory Services in Indore: Structuring SIPs, Protection & Retirement',
+    categorySlug: 'indore-investing',
+    categoryName: 'Indore Investing',
+    date: 'November 29, 2026',
+    readTime: '5 min read',
+    image: '/images/insight-feature.jpg',
+    excerpt:
+      'How Indore salaried professionals, business owners, and families organize emergency buffers, mutual fund SIPs, insurance cover, and retirement buckets.',
+    lead: 'Most households in Indore accumulate scattered policies, fixed deposits, and random mutual funds over time without a unified plan. Structured financial advisory services bring goal timelines, liquidity, and risk management into one system.',
+    sections: [
+      {
+        id: 'four-pillars-of-household-finance',
+        heading: 'Four Pillars Before Chasing Returns',
+        bullets: [
+          'Liquidity: 6–12 months of household expenses in liquid or short-duration buffers.',
+          'Protection: Adequate term life and family floater health insurance.',
+          'Compounding: Goal-mapped equity & hybrid mutual fund SIPs across 40+ AMCs.',
+          'Review: Annual rebalancing to control overlap and align with life milestones.',
+        ],
+      },
+      {
+        id: 'separating-business-and-family-wealth',
+        heading: 'Structuring Cash Flow for Indore Business Families',
+        paragraphs: [
+          'For Indore traders, manufacturers, and professionals, separating working-capital cash from long-term family equity/NPS buckets prevents forced redemptions during business slowdowns.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Financial Advisory Services in Indore', href: '/services' },
+      { label: 'Financial Planning Desk', href: '/financial-planning' },
+      { label: 'Start Your SIP Roadmap', href: '/start-your-sip' },
+    ],
+  },
+  {
+    slug: 'mutual-funds-vs-direct-stocks-indore-investors',
+    title: 'Mutual Funds vs Direct Stocks: How Indore Investors Balance Both',
+    categorySlug: 'indore-investing',
+    categoryName: 'Indore Investing',
+    date: 'November 24, 2026',
+    readTime: '5 min read',
+    image: '/images/hero-slide-3.jpg',
+    excerpt:
+      'Deciding how much capital belongs in diversified mutual fund SIPs versus direct NSE/BSE equities based on time, conviction, and volatility tolerance.',
+    lead: 'New investors opening a Demat account in Indore frequently wonder whether they should buy individual shares directly or invest through mutual fund SIPs. In practice, disciplined investors combine both intentionally.',
+    sections: [
+      {
+        id: 'when-mutual-funds-anchor-the-core',
+        heading: 'When Mutual Funds Should Anchor Your Core Portfolio',
+        paragraphs: [
+          'If you have a full-time career or business and cannot track quarterly earnings and balance sheets regularly, diversified mutual fund SIPs deliver professional research, automatic diversification, and rupee-cost averaging.',
+        ],
+      },
+      {
+        id: 'when-direct-equities-fit',
+        heading: 'When Direct Stocks & ETFs Add Value',
+        paragraphs: [
+          'Direct equity investing via a Demat account works well for investors who understand valuation discipline, position sizing, and multi-year business moats—or who want targeted exposure through NIFTY 50 and sectoral ETFs.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Mutual Funds & SIPs', href: '/mutual-funds-sip' },
+      { label: 'Stock Broker in Indore', href: '/stock-broker-in-indore' },
+      { label: 'SIP & Wealth Calculators', href: '/calculators' },
+    ],
+  },
   {
     slug: 'swp-vs-annuity-retirement-income-india',
     title: 'Retirement Income Planning: SWP vs Annuity Explained',

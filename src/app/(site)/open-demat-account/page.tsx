@@ -3,11 +3,12 @@ import { DematView } from '@/components/DematView';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Open Demat Account Online | Stock Broker in Indore (Angel One Partner)',
+  title: 'Open Demat Account in Indore Online | Angel One Partner | Nivesharambh',
   description:
-    'Open a free paperless Demat & Trading account online with Nivesharambh — your trusted stock broker in Indore. Guided Aadhaar eSign KYC, NSE/BSE share trading.',
+    'Open a free paperless Demat & Trading account in Indore online with Nivesharambh — your trusted stock broker in Indore. Guided Aadhaar eSign KYC, NSE/BSE share trading.',
   path: '/open-demat-account',
   keywords: [
+    'open demat account in Indore',
     'open demat account online',
     'stock broker in Indore',
     'free demat account Indore',

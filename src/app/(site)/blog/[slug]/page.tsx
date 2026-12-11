@@ -162,6 +162,22 @@ export default async function BlogArticlePage({
                   educational clarity. Mutual fund investments are subject to market risks; please
                   read all scheme related documents carefully.
                 </div>
+                {article.relatedLinks && article.relatedLinks.length > 0 && (
+                  <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                    <span className="mr-1 text-[12px] font-bold tracking-[0.06em] text-muted-ink uppercase">
+                      Explore Related:
+                    </span>
+                    {article.relatedLinks.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="inline-flex items-center gap-1 rounded-full border border-border bg-white px-4 py-2 text-[12.5px] font-bold text-ink transition-colors hover:border-brand hover:text-brand"
+                      >
+                        {item.label} &rarr;
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </article>
 
               <aside className="grid gap-3.5 md:sticky md:top-[120px]">

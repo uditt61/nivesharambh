@@ -8,11 +8,12 @@ import { cn } from '@/lib/utils';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Financial Services in Indore | Mutual Funds, Demat & Stock Market',
+  title: 'Financial Advisory & Services in Indore | Mutual Funds, Demat & Stock Market',
   description:
-    'Explore all 10 integrated financial services in Indore from Nivesharambh: Share Market & Demat Trading, Mutual Funds & SIP, Top Shares Research, Insurance, Loans, and NRI Wealth Services.',
+    'Explore 10 integrated financial advisory services in Indore from Nivesharambh: Share Market & Demat Trading, Mutual Funds & SIP, Portfolio Planning, Insurance, Loans, and NRI Wealth Services.',
   path: '/services',
   keywords: [
+    'financial advisory services in Indore',
     'financial services in Indore',
     'stock market in Indore',
     'share market services Indore',
@@ -36,7 +37,7 @@ export default function ServicesHubPage() {
                 Connected Financial Solutions
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-                Investment and Financial Services for every financial priority.
+                Financial Advisory Services in Indore for every goal.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
                 Explore mutual funds, Demat &amp; trading accounts, financial planning, insurance,
