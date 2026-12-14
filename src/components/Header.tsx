@@ -493,6 +493,31 @@ export function Header() {
                       </div>
                     </div>
 
+                    {/* Direct Link: Angel Authorised Partner */}
+                    <a
+                      className="flex w-full items-center gap-3 rounded-[11px] px-3 py-2.5 text-left transition-colors hover:bg-soft-orange"
+                      href="https://stockbroker.angelone.in/angel-one-ltd-indoyn-branch-stock-broker-laad-colony-indore-480795/Contact-Us"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => {
+                        if (isDesktop()) setActiveSub(null);
+                      }}
+                      onClick={() => {
+                        setLoginOpen(false);
+                        setActiveSub(null);
+                      }}
+                    >
+                      <span className="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-[9px] bg-soft-orange text-brand [&>svg]:h-4 [&>svg]:w-4">
+                        <NaIcon name="shield" />
+                      </span>
+                      <span className="text-[14px] font-semibold text-ink">
+                        Angel Authorised Partner
+                        <span className="mt-0.5 block text-[11px] font-medium text-muted-ink">
+                          Indore YN Branch &bull; Contact Desk
+                        </span>
+                      </span>
+                    </a>
+
                     {/* Direct Link: Client Login */}
                     <a
                       className="flex w-full items-center gap-3 rounded-[11px] px-3 py-2.5 text-left transition-colors hover:bg-soft-orange"
@@ -843,6 +868,16 @@ export function Header() {
                       ))}
                     </div>
                   )}
+
+                  <a
+                    className="rounded-lg px-3 py-2 text-[14px] font-semibold text-ink hover:bg-soft-orange"
+                    href="https://stockbroker.angelone.in/angel-one-ltd-indoyn-branch-stock-broker-laad-colony-indore-480795/Contact-Us"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Angel Authorised Partner
+                  </a>
 
                   <a
                     className="rounded-lg px-3 py-2 text-[14px] font-semibold text-ink hover:bg-soft-orange"
