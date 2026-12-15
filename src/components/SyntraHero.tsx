@@ -470,7 +470,6 @@ const SyntraDepthBackdrop = (props: SVGProps<SVGSVGElement>) => (
 );
 
 // ───── Nivesharambh Adapted Copy & Stages ─────
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const COPY = {
   eyebrow: 'Research-led wealth advisory',
@@ -1299,11 +1298,8 @@ const StageConnectors = ({
   </div>
 );
 
-const StageList = ({ reduce }: { reduce: boolean }) => (
-  <m.ul
-    initial={reduce ? false : { opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
+const StageList = () => (
+  <ul
     aria-label="How Nivesharambh wealth architecture works"
     className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 text-[13px] sm:grid-cols-2 md:hidden"
   >
@@ -1315,7 +1311,7 @@ const StageList = ({ reduce }: { reduce: boolean }) => (
         <StageCardBody index={i} />
       </li>
     ))}
-  </m.ul>
+  </ul>
 );
 
 // ───── Core Visual ─────
@@ -1527,7 +1523,7 @@ const CoreVisual = () => {
             className="focus-visible:outline-brand absolute top-[30%] left-[22%] h-[44%] w-[56%] cursor-default rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4"
           />
         </div>
-        <StageList reduce={reduce} />
+        <StageList />
       </>
     </LazyMotion>
   );
@@ -1553,14 +1549,10 @@ const FlipLabel = ({
 );
 
 const ICONS = { users: Users, star: Star, shield: ShieldCheck };
-const rise = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
 const HeroCopy = () => (
   <div className="flex flex-col justify-center">
-    <p
-      {...rise(0.1)}
-      className="n3-rise flex items-center gap-3 text-[12px] font-medium tracking-[0.22em] text-muted-ink uppercase"
-    >
+    <p className="flex items-center gap-3 text-[12px] font-medium tracking-[0.22em] text-muted-ink uppercase">
       <span
         aria-hidden
         className="h-2 w-2 shrink-0 rounded-full bg-brand shadow-[0_0_0_4px_rgb(255_122_47/0.14)]"
@@ -1570,8 +1562,7 @@ const HeroCopy = () => (
 
     <h1
       id="n3-title"
-      {...rise(0.18)}
-      className="n3-rise mt-5 text-[clamp(2.25rem,1.1rem+3.6vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.035em] text-ink sm:mt-7"
+      className="mt-5 text-[clamp(2.25rem,1.1rem+3.6vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.035em] text-ink sm:mt-7"
     >
       {COPY.headline.map((line, i) => (
         <span key={line} className="block">
@@ -1583,17 +1574,11 @@ const HeroCopy = () => (
       ))}
     </h1>
 
-    <p
-      {...rise(0.3)}
-      className="n3-rise mt-5 max-w-[30rem] text-[15.5px] leading-[1.6] text-muted-ink sm:mt-7 sm:text-[17px] lg:text-[19px]"
-    >
+    <p className="mt-5 max-w-[30rem] text-[15.5px] leading-[1.6] text-muted-ink sm:mt-7 sm:text-[17px] lg:text-[19px]">
       {COPY.body}
     </p>
 
-    <div
-      {...rise(0.4)}
-      className="n3-rise mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center"
-    >
+    <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
       <Link
         href="/start-your-sip"
         className="n3-flip inline-flex h-[52px] w-full items-center justify-center rounded-full bg-brand px-6.5 text-[15.5px] font-medium text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-[56px] sm:w-auto sm:px-7 sm:text-[16px]"
@@ -1616,10 +1601,7 @@ const HeroCopy = () => (
       </Link>
     </div>
 
-    <dl
-      {...rise(0.58)}
-      className="n3-rise mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-12 sm:flex-nowrap sm:items-stretch sm:gap-0 lg:mt-20"
-    >
+    <dl className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-12 sm:flex-nowrap sm:items-stretch sm:gap-0 lg:mt-20">
       {METRICS.map(({ value, label, icon }, i) => {
         const Icon = ICONS[icon];
         return (
@@ -1725,7 +1707,7 @@ const HeroFloor = () => {
       <SyntraFloorGrid id="n3-floor-cell" className="n3-floor-mask absolute inset-0 opacity-35" />
       <div
         ref={spotRef}
-        className="absolute top-0 left-0 h-[520px] w-[520px] opacity-0 transition-opacity duration-400 will-change-[transform,opacity] [mask-image:radial-gradient(closest-side,#000_0%,transparent_100%)] group-data-[spot=on]/floor:opacity-70"
+        className="absolute top-0 left-0 h-[340px] w-[340px] opacity-0 transition-opacity duration-400 will-change-[transform,opacity] [mask-image:radial-gradient(closest-side,#000_0%,transparent_100%)] group-data-[spot=on]/floor:opacity-70"
       >
         <div ref={litRef} className="n3-floor-mask absolute top-0 left-0 will-change-transform">
           <SyntraFloorGrid
@@ -1750,7 +1732,7 @@ export default function SyntraHero({ className }: { className?: string }) {
     <div
       style={motionVars}
       className={cn(
-        'w-full bg-[radial-gradient(ellipse_60%_70%_at_74%_52%,rgb(255_255_255/0.95)_0%,rgb(255_255_255/0)_70%),radial-gradient(ellipse_40%_45%_at_78%_58%,rgb(255_122_47/0.07)_0%,rgb(255_122_47/0)_70%),radial-gradient(ellipse_50%_40%_at_100%_0%,rgb(233_230_223/0.7)_0%,rgb(233_230_223/0)_70%)] bg-ivory text-ink antialiased [font-family:var(--font-onest),ui-sans-serif,system-ui,sans-serif]',
+        'w-full bg-[radial-gradient(ellipse_60%_70%_at_74%_52%,rgb(255_255_255/0.95)_0%,rgb(255_255_255/0)_70%),radial-gradient(ellipse_40%_45%_at_78%_58%,rgb(255_122_47/0.07)_0%,rgb(255_122_47/0)_70%),radial-gradient(ellipse_50%_40%_at_100%_0%,rgb(233_230_223/0.7)_0%,rgb(233_230_223/0)_70%)] bg-ivory text-ink antialiased',
         className
       )}
     >

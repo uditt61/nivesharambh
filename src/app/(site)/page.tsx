@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Onest } from 'next/font/google';
 import { SERVICES, getServiceBySlug } from '@/data/services';
 import { BLOG_ARTICLES } from '@/data/blog';
 import { SITE_CONFIG } from '@/data/site';
@@ -31,13 +30,6 @@ import {
   TrustBar,
 } from '@/components/HomeInteractive';
 
-const onest = Onest({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-onest',
-  display: 'swap',
-});
-
 export default async function HomePage() {
   const settings = await getCachedSiteSettings();
   const mf = getServiceBySlug('mutual-funds-sip');
@@ -50,7 +42,7 @@ export default async function HomePage() {
   return (
     <main id="main" className="bg-ivory">
       {/* 1. HERO (21st.dev @clevision/syntra-hero adapted for Nivesharambh) */}
-      <SyntraHero className={onest.variable} />
+      <SyntraHero />
 
       {/* 2. ARCHITECTURAL 4-COLUMN TRUST BAR */}
       <TrustBar />
