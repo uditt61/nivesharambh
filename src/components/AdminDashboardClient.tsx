@@ -704,6 +704,25 @@ export function AdminDashboardClient({
                 </div>
 
                 <div className="grid gap-1.5">
+                  <label htmlFor="soc-x" className="text-[12.5px] font-bold text-ink">
+                    X (Twitter) Profile URL
+                  </label>
+                  <input
+                    id="soc-x"
+                    type="url"
+                    value={settings.social.x}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        social: { ...settings.social, x: e.target.value },
+                      })
+                    }
+                    placeholder="https://x.com/nivesharambh"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div className="grid gap-1.5">
                   <label htmlFor="soc-li" className="text-[12.5px] font-bold text-ink">
                     LinkedIn URL
                   </label>

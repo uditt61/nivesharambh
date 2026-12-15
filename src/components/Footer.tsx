@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { SERVICES } from '@/data/services';
 import { SITE_CONFIG } from '@/data/site';
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '@/data/site-defaults';
+import { ObfuscatedEmailLink } from '@/components/ObfuscatedEmailLink';
 
-type SocialKind = 'whatsapp' | 'facebook' | 'linkedin' | 'instagram' | 'youtube';
+type SocialKind = 'whatsapp' | 'facebook' | 'x' | 'linkedin' | 'instagram' | 'youtube';
 
 function SocialIcon({ kind }: { kind: SocialKind }) {
   switch (kind) {
@@ -19,6 +21,12 @@ function SocialIcon({ kind }: { kind: SocialKind }) {
       return (
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0Z" />
+        </svg>
+      );
+    case 'x':
+      return (
+        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       );
     case 'linkedin':
@@ -53,11 +61,18 @@ function SocialIcon({ kind }: { kind: SocialKind }) {
   }
 }
 
-export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSettings }) {
+export function Footer({
+  settings = DEFAULT_SITE_SETTINGS,
+  emailB64 = 'aGVsbG9Abml2ZXNoYXJhbWJoLmNvbQ==',
+}: {
+  settings?: SiteSettings;
+  emailB64?: string;
+}) {
   const socials: { kind: SocialKind; href: string; label: string }[] = (
     [
       { kind: 'whatsapp' as const, href: settings.social.whatsapp, label: 'WhatsApp' },
       { kind: 'facebook' as const, href: settings.social.facebook, label: 'Facebook' },
+      { kind: 'x' as const, href: settings.social.x, label: 'X' },
       { kind: 'linkedin' as const, href: settings.social.linkedin, label: 'LinkedIn' },
       { kind: 'instagram' as const, href: settings.social.instagram, label: 'Instagram' },
       { kind: 'youtube' as const, href: settings.social.youtube, label: 'YouTube' },
@@ -74,7 +89,7 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
               aria-label={SITE_CONFIG.brandName}
               className="inline-flex items-center rounded-xl bg-ivory px-3.5 py-2 shadow-xs"
             >
-              <img
+              <Image
                 src="/images/nivesh-arambh-logo.png"
                 alt={SITE_CONFIG.brandName}
                 className="block h-7.5 w-auto object-contain"
@@ -130,9 +145,9 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
           </div>
 
           <div>
-            <h5 className="mb-4.5 text-[12.5px] font-bold tracking-widest text-white uppercase">
+            <h4 className="mb-4.5 text-[12.5px] font-bold tracking-widest text-white uppercase">
               Investing &amp; Services
-            </h5>
+            </h4>
             <ul className="space-y-2.5">
               {SERVICES.slice(0, 6).map((srv) => (
                 <li key={srv.slug}>
@@ -148,9 +163,9 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
           </div>
 
           <div>
-            <h5 className="mb-4.5 text-[12.5px] font-bold tracking-widest text-white uppercase">
+            <h4 className="mb-4.5 text-[12.5px] font-bold tracking-widest text-white uppercase">
               Planning &amp; Tools
-            </h5>
+            </h4>
             <ul className="space-y-2.5">
               <li>
                 <Link
@@ -204,9 +219,9 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
           </div>
 
           <div>
-            <h5 className="mb-4.5 text-[12.5px] font-bold tracking-widest text-white uppercase">
+            <h4 className="mb-4.5 text-[12.5px] font-bold tracking-widest text-white uppercase">
               Explore &amp; Connect
-            </h5>
+            </h4>
             <ul className="space-y-2.5">
               <li>
                 <Link href="/blog" className="text-[14px] transition-colors hover:text-white">
@@ -232,12 +247,10 @@ export function Footer({ settings = DEFAULT_SITE_SETTINGS }: { settings?: SiteSe
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${settings.email}`}
+                <ObfuscatedEmailLink
+                  encodedEmail={emailB64}
                   className="text-[14px] transition-colors hover:text-white"
-                >
-                  {settings.email}
-                </a>
+                />
               </li>
             </ul>
             {socials.length > 0 && (

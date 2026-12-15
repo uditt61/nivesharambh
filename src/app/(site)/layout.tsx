@@ -10,6 +10,8 @@ export default async function SiteLayout({
   children: React.ReactNode;
 }>) {
   const settings = await getCachedSiteSettings();
+  const emailB64 = Buffer.from(settings.email).toString('base64');
+  const footerSettings = { ...settings, email: '' };
 
   return (
     <>
@@ -17,7 +19,7 @@ export default async function SiteLayout({
       <ScrollReveal />
       <Header />
       {children}
-      <Footer settings={settings} />
+      <Footer settings={footerSettings} emailB64={emailB64} />
     </>
   );
 }

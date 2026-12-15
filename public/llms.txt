@@ -1,0 +1,24 @@
+# Nivesharambh
+
+> Nivesharambh (Nivesharambh Financial Services / Nivesharambh United Private Limited) is an AMFI-registered Mutual Fund Distributor (ARN-151993) and Angel One Authorised Person stockbroking & financial advisory desk based in Indore, Madhya Pradesh, India.
+
+## Primary Location & Contact
+- Office: 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, Madhya Pradesh 452001, India
+- Phone: +91 97523 53415
+- Website: https://nivesharambh.com
+- Hours: Monday to Saturday, 10:00 AM – 6:30 PM IST
+
+## Core Pages
+- [Home](https://nivesharambh.com): Overview of wealth planning, SIPs, Demat accounts, and financial advisory services.
+- [Stock Broker in Indore](https://nivesharambh.com/stock-broker-in-indore): NSE/BSE share trading, Angel One Authorised Partner desk, and local Indore support.
+- [Open Demat Account Online](https://nivesharambh.com/open-demat-account): Paperless Aadhaar eSign KYC for equity, ETFs, IPOs, Mutual Funds, NPS, and Sovereign Gold Bonds.
+- [Financial Advisory Services](https://nivesharambh.com/services): Hub of all 10 integrated investment, protection, lending, and NRI solutions.
+- [Start Your SIP](https://nivesharambh.com/start-your-sip): Goal-based Systematic Investment Plan onboarding across 40+ AMCs.
+- [Financial Calculators](https://nivesharambh.com/calculators): Interactive SIP, Lump Sum, Retirement, Goal, EMI, and SWP calculators.
+- [Learn & Insights Blog](https://nivesharambh.com/blog): Educational investing guides for Indian families, NRIs, and Indore investors.
+- [About Nivesharambh](https://nivesharambh.com/about-nivesh-arambh): Advisory philosophy, credentials, and 25+ years of market perspective.
+- [FAQs](https://nivesharambh.com/faq): Answers on Demat setup, SIPs, NRI investing, and onboarding.
+- [Contact](https://nivesharambh.com/contact): Schedule an office visit or online consultation.
+
+## Sitemap
+- [XML Sitemap](https://nivesharambh.com/sitemap.xml)

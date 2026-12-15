@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/data/site';
 import { LeadForm } from '@/components/LeadForm';
+import { ObfuscatedEmailLink } from '@/components/ObfuscatedEmailLink';
 import { getCachedSiteSettings } from '@/lib/site-settings-store';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -24,6 +25,7 @@ const fieldClass =
 export default async function ContactPage() {
   const settings = await getCachedSiteSettings();
   const whatsappUrl = settings.social.whatsapp || SITE_CONFIG.whatsapp;
+  const emailB64 = Buffer.from(settings.email).toString('base64');
   return (
     <main id="main" className="overflow-hidden bg-ivory text-ink">
       <section className="relative flex min-h-[420px] items-center bg-[radial-gradient(circle_at_82%_16%,rgba(255,122,47,0.16),transparent_28%),linear-gradient(180deg,#F8F7F3_0%,#FFF4EC_100%)] pt-[110px] pb-[56px] sm:min-h-[480px] sm:pt-[136px] sm:pb-[72px] md:min-h-[540px] md:pt-[154px] md:pb-[84px]">
@@ -90,15 +92,15 @@ export default async function ContactPage() {
                   </span>
                   <strong className="text-[14.5px] text-ink">{settings.phone}</strong>
                 </a>
-                <a
-                  href={`mailto:${settings.email}`}
-                  className="block rounded-[14px] border border-border bg-white p-4.5 transition-colors hover:border-brand"
-                >
+                <div className="rounded-[14px] border border-border bg-white p-4.5 transition-colors hover:border-brand">
                   <span className="mb-1 block text-[10px] font-extrabold tracking-[0.12em] text-brand uppercase">
                     Email Us
                   </span>
-                  <strong className="text-[14.5px] text-ink">{settings.email}</strong>
-                </a>
+                  <ObfuscatedEmailLink
+                    encodedEmail={emailB64}
+                    className="text-[14.5px] font-bold text-ink hover:text-brand"
+                  />
+                </div>
                 <a
                   href={whatsappUrl}
                   target="_blank"

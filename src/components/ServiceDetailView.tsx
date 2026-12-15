@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { getServiceBySlug } from '@/data/services';
 
 export function ServiceDetailView({ slug }: { slug: string }) {
@@ -60,10 +61,13 @@ export function ServiceDetailView({ slug }: { slug: string }) {
             </div>
 
             <div className="relative min-h-[490px] overflow-hidden rounded-[30px] bg-ink shadow-[0_34px_86px_rgba(23,23,23,0.18)]">
-              <img
+              <Image
                 src={srv.image}
                 alt={srv.title}
-                className="absolute inset-0 h-full w-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 45vw"
+                priority
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-transparent to-transparent" />
               <div className="absolute inset-x-7 bottom-7 z-10 text-white">

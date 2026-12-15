@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import type { IconName } from '@/data/services';
 import { SERVICES } from '@/data/services';
@@ -174,7 +175,7 @@ export function Header() {
               href="/"
               aria-label={SITE_CONFIG.brandName}
             >
-              <img
+              <Image
                 className={cn(
                   'block w-auto object-contain transition-all duration-300 hover:scale-[1.02]',
                   scrolled ? 'h-7 sm:h-8.5' : 'h-7.5 sm:h-9.5 md:h-10.5'
@@ -183,6 +184,7 @@ export function Header() {
                 alt={SITE_CONFIG.brandName}
                 width={170}
                 height={53}
+                priority
               />
             </Link>
 
@@ -306,17 +308,22 @@ export function Header() {
                     </div>
 
                     <aside className="relative flex min-h-full flex-col justify-end overflow-hidden rounded-2xl bg-linear-to-br from-ink to-ink-soft p-6.5 text-white">
-                      <img
-                        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[58%] w-full object-cover opacity-40 [mask-image:linear-gradient(to_bottom,#000_0%,#000_55%,transparent_100%)]"
-                        src="/images/insight-feature.jpg"
-                        alt="Financial Roadmap"
-                      />
+                      {megaOpen && (
+                        <Image
+                          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[58%] w-full object-cover opacity-40 [mask-image:linear-gradient(to_bottom,#000_0%,#000_55%,transparent_100%)]"
+                          src="/images/insight-feature.jpg"
+                          alt="Financial Roadmap"
+                          fill
+                          sizes="300px"
+                          loading="lazy"
+                        />
+                      )}
                       <span className="relative z-10 mb-2.5 text-[11px] font-bold tracking-[0.14em] text-peach-light uppercase">
                         Featured
                       </span>
-                      <h4 className="relative z-10 mb-2.5 text-[22px] leading-[1.15] font-bold text-white">
+                      <p className="relative z-10 mb-2.5 text-[22px] leading-[1.15] font-bold text-white">
                         Build Your Financial Roadmap
-                      </h4>
+                      </p>
                       <p className="relative z-10 mb-5 text-[13px] text-white/80">
                         Explore structured solutions across investments, protection, and financial
                         planning.
@@ -697,7 +704,7 @@ export function Header() {
         >
           <div className="flex items-center justify-between border-b border-border px-5.5 py-4.5">
             <Link href="/" onClick={() => setMobileOpen(false)}>
-              <img
+              <Image
                 className="block h-8.5 w-auto object-contain"
                 src="/images/nivesh-arambh-logo.png"
                 alt={SITE_CONFIG.brandName}

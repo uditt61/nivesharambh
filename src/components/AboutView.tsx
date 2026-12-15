@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { SITE_CONFIG } from '@/data/site';
 import { TiltedGridHero } from '@/components/ui/tilted-grid-hero';
 import { getCachedSiteSettings } from '@/lib/site-settings-store';
@@ -70,10 +71,14 @@ export async function AboutView() {
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-[clamp(28px,6vw,80px)] md:grid-cols-2">
             <div className="reveal-item relative min-h-[360px] overflow-hidden rounded-[26px] shadow-elevated sm:min-h-[440px] md:min-h-[480px]">
-              <img
+              <Image
                 src={settings.founderImage}
                 alt={settings.founderName}
-                className="absolute inset-0 h-full w-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+                unoptimized={!settings.founderImage.startsWith('/images/')}
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-linear-to-t from-ink/65 via-transparent to-transparent" />
               <div className="absolute right-6 bottom-6 left-6 z-10 text-white">

@@ -1575,9 +1575,9 @@ const HeroCopy = () => (
     >
       {COPY.headline.map((line, i) => (
         <span key={line} className="block">
-          {line}
+          {line}{' '}
           {i === COPY.headline.length - 1 && (
-            <span className="text-brand"> {COPY.accentWord}</span>
+            <span className="text-brand">{COPY.accentWord}</span>
           )}
         </span>
       ))}
@@ -1725,8 +1725,7 @@ const HeroFloor = () => {
       <SyntraFloorGrid id="n3-floor-cell" className="n3-floor-mask absolute inset-0 opacity-35" />
       <div
         ref={spotRef}
-        style={{ width: SPOT, height: SPOT }}
-        className="absolute top-0 left-0 opacity-0 transition-opacity duration-400 will-change-[transform,opacity] [mask-image:radial-gradient(closest-side,#000_0%,transparent_100%)] group-data-[spot=on]/floor:opacity-70"
+        className="absolute top-0 left-0 h-[520px] w-[520px] opacity-0 transition-opacity duration-400 will-change-[transform,opacity] [mask-image:radial-gradient(closest-side,#000_0%,transparent_100%)] group-data-[spot=on]/floor:opacity-70"
       >
         <div ref={litRef} className="n3-floor-mask absolute top-0 left-0 will-change-transform">
           <SyntraFloorGrid

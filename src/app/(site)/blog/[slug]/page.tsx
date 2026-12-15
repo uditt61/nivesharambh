@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { BLOG_ARTICLES, getArticleBySlug } from '@/data/blog';
 import { SITE_CONFIG } from '@/data/site';
@@ -117,11 +118,14 @@ export default async function BlogArticlePage({
                 </div>
               </div>
             </div>
-            <div className="mt-9.5 aspect-[16/7] overflow-hidden rounded-[26px] shadow-[0_30px_80px_rgba(23,23,23,0.14)]">
-              <img
+            <div className="relative mt-9.5 aspect-[16/7] overflow-hidden rounded-[26px] shadow-[0_30px_80px_rgba(23,23,23,0.14)]">
+              <Image
                 src={article.image}
                 alt={article.title}
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                priority
+                className="object-cover"
               />
             </div>
           </div>

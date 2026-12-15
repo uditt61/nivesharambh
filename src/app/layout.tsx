@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Manrope } from 'next/font/google';
 import { CORE_SEO_KEYWORDS, getSiteUrl } from '@/lib/seo';
 import './globals.css';
@@ -13,11 +14,11 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: 'Nivesharambh | Share Market, Open Demat Account Online & Financial Services in Indore',
+    default: 'Nivesharambh | Stock Broker in Indore, SIP & Mutual Funds',
     template: '%s | Nivesharambh',
   },
   description:
-    'Nivesharambh provides share market and stock market advisory, paperless online Demat account opening, top shares research insights, mutual funds, SIPs, and comprehensive financial services in Indore and across India.',
+    'Trusted stock broker in Indore. Open a Demat account online, invest in mutual funds & SIPs, and plan retirement & protection with Nivesharambh.',
   keywords: CORE_SEO_KEYWORDS,
   authors: [{ name: 'Nivesharambh Financial Services' }],
   creator: 'Nivesharambh Financial Services',
@@ -37,9 +38,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     siteName: 'Nivesharambh',
-    title: 'Nivesharambh | Share Market, Open Demat Account Online & Financial Services in Indore',
+    title: 'Nivesharambh | Stock Broker in Indore, SIP & Mutual Funds',
     description:
-      'Open a Demat account online in minutes, access structured stock market & top shares research, and partner with Indore’s trusted financial services desk.',
+      'Trusted stock broker in Indore. Open a Demat account online, invest in mutual funds & SIPs, and plan retirement & protection with Nivesharambh.',
     images: [
       {
         url: '/images/hero-slide-1.jpg',
@@ -51,9 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nivesharambh | Share Market, Open Demat Account Online & Financial Services in Indore',
+    title: 'Nivesharambh | Stock Broker in Indore, SIP & Mutual Funds',
     description:
-      'Stock market guidance, paperless Demat account opening online, top shares insights, mutual funds & SIPs in Indore.',
+      'Trusted stock broker in Indore. Open a Demat account online, invest in mutual funds & SIPs, and plan retirement & protection with Nivesharambh.',
     images: ['/images/hero-slide-1.jpg'],
   },
   verification: {
@@ -66,9 +67,30 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
+
   return (
     <html lang="en-IN" className={manrope.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ${JSON.stringify(gaId)});`}
+            </Script>
+          </>
+        )}
+        {metaPixelId && (
+          <Script id="meta-pixel-init" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${JSON.stringify(metaPixelId)});fbq('track','PageView');`}
+          </Script>
+        )}
+      </body>
     </html>
   );
 }

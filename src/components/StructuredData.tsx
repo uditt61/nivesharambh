@@ -20,6 +20,7 @@ export function SiteStructuredData({
   const sameAs = [
     settings.social.whatsapp,
     settings.social.facebook,
+    settings.social.x,
     settings.social.linkedin,
     settings.social.instagram,
     settings.social.youtube,
@@ -53,7 +54,6 @@ export function SiteStructuredData({
           'Financial Advisory Services in Indore',
         ],
         telephone: settings.phone,
-        email: settings.email,
         hasMap: settings.googleMapsUrl || DEFAULT_SITE_SETTINGS.googleMapsUrl,
         priceRange: '$$',
         address: {

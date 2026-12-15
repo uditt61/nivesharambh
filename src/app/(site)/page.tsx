@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Onest } from 'next/font/google';
 import { SERVICES, getServiceBySlug } from '@/data/services';
 import { BLOG_ARTICLES } from '@/data/blog';
@@ -7,11 +8,10 @@ import { buildPageMetadata } from '@/lib/seo';
 import { getCachedSiteSettings } from '@/lib/site-settings-store';
 
 export const metadata = buildPageMetadata({
-  title: 'Stock Broker in Indore | Open Demat Account Online & Financial Services',
-  absoluteTitle:
-    'Nivesharambh | Stock Broker in Indore, Open Demat Account Online & Share Market Services',
+  title: 'Stock Broker in Indore | SIP, Mutual Funds & Demat',
+  absoluteTitle: 'Nivesharambh | Stock Broker in Indore, SIP & Mutual Funds',
   description:
-    'Trusted stock broker in Indore (Angel One Authorised Partner) & AMFI wealth desk. Open a Demat account online in minutes, explore top shares research, mutual funds & SIPs, and financial services in Indore.',
+    'Trusted stock broker in Indore. Open a Demat account online, invest in mutual funds & SIPs, and plan retirement & protection with Nivesharambh.',
   path: '/',
   keywords: [
     'stock broker in Indore',
@@ -371,12 +371,14 @@ export default async function HomePage() {
                 className="reveal group flex flex-col overflow-hidden rounded-[20px] border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated"
                 href={`/blog/${post.slug}`}
               >
-                <div className="h-[205px] overflow-hidden bg-peach">
-                  <img
+                <div className="relative h-[205px] overflow-hidden bg-peach">
+                  <Image
                     src={post.image}
                     alt={post.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
@@ -443,10 +445,14 @@ export default async function HomePage() {
             </div>
 
             <div className="reveal d1 relative mx-auto aspect-4/5 w-full max-w-[380px] overflow-hidden rounded-[20px] shadow-elevated md:max-w-none">
-              <img
+              <Image
                 src={settings.founderImage}
                 alt={settings.founderName}
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 768px) 380px, 420px"
+                loading="lazy"
+                unoptimized={!settings.founderImage.startsWith('/images/')}
+                className="object-cover"
               />
               <div className="absolute right-5 bottom-5 left-5 rounded-[14px] bg-white/95 px-4.5 py-4 backdrop-blur-md">
                 <b className="block text-[16px] text-ink">{settings.founderName}</b>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { BLOG_ARTICLES, BLOG_CATEGORIES } from '@/data/blog';
 import { NaIcon } from '@/components/Icons';
 import { cn } from '@/lib/utils';
@@ -78,12 +79,14 @@ export function BlogArchiveClient() {
               className="group overflow-hidden rounded-[20px] border border-border bg-linear-to-br from-white via-white to-soft-orange transition-all duration-300 hover:-translate-y-1 hover:shadow-soft"
             >
               <Link className="flex h-full flex-col" href={`/blog/${art.slug}`}>
-                <div className="h-[210px] overflow-hidden bg-peach">
-                  <img
+                <div className="relative h-[210px] overflow-hidden bg-peach">
+                  <Image
                     src={art.image}
                     alt={art.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5.5">

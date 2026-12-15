@@ -76,6 +76,10 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
       typeof rawSocial.facebook === 'string'
         ? cleanUrl(rawSocial.facebook, '')
         : DEFAULT_SITE_SETTINGS.social.facebook,
+    x:
+      typeof rawSocial.x === 'string'
+        ? cleanUrl(rawSocial.x, '')
+        : DEFAULT_SITE_SETTINGS.social.x,
     linkedin:
       typeof rawSocial.linkedin === 'string'
         ? cleanUrl(rawSocial.linkedin, '')

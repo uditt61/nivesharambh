@@ -6,6 +6,7 @@ export interface GalleryImage {
 export interface SocialLinks {
   whatsapp: string;
   facebook: string;
+  x: string;
   linkedin: string;
   instagram: string;
   youtube: string;
@@ -67,6 +68,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   social: {
     whatsapp: 'https://wa.me/919811045678',
     facebook: 'https://www.facebook.com',
+    x: '',
     linkedin: 'https://www.linkedin.com',
     instagram: 'https://www.instagram.com',
     youtube: 'https://www.youtube.com',
