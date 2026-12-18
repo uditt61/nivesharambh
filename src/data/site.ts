@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
   email: 'hello@nivesharambh.com',
   officeAddress: '504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, Madhya Pradesh 452001, India',
   founderName: 'Rajesh Sharma',
-  founderRole: 'Founder & AMFI-Registered Mutual Fund Distributor',
+  founderRole: 'Founder',
   aumStat: 20,
   clientsStat: 15000,
   yearsStat: 10,

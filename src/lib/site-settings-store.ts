@@ -183,7 +183,9 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
         : DEFAULT_SITE_SETTINGS.googleMapsUrl,
     officeHours: cleanText(input.officeHours, DEFAULT_SITE_SETTINGS.officeHours, 120),
     founderName: cleanText(input.founderName, DEFAULT_SITE_SETTINGS.founderName, 100),
-    founderRole: /advisor/i.test(String(input.founderRole ?? ''))
+    founderRole: /advisor|amfi-registered mutual fund distributor/i.test(
+      String(input.founderRole ?? '')
+    )
       ? DEFAULT_SITE_SETTINGS.founderRole
       : cleanText(input.founderRole, DEFAULT_SITE_SETTINGS.founderRole, 120),
     founderImage:

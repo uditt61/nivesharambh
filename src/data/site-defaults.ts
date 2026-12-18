@@ -62,7 +62,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     'https://www.google.com/maps/search/?api=1&query=Nivesharambh%2C+504+The+View+Building%2C+01+Lead+Colony%2C+Near+Vishal+Megha+Mart%2C+Indore%2C+Madhya+Pradesh+452001',
   officeHours: 'Mon – Sat • 10:00 AM – 6:30 PM IST',
   founderName: 'Rajesh Sharma',
-  founderRole: 'Founder & AMFI-Registered Mutual Fund Distributor',
+  founderRole: 'Founder',
   founderImage: '/images/founder-portrait.jpg',
   arnNumber: 'ARN-DIPTESH TIWARI-151993',
   social: {
