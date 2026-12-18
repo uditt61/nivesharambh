@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   description:
     'Trusted stock broker in Indore. Open a Demat account online, invest in mutual funds & SIPs, and plan retirement & protection with Nivesharambh.',
   keywords: CORE_SEO_KEYWORDS,
-  authors: [{ name: 'Nivesharambh Financial Services' }],
-  creator: 'Nivesharambh Financial Services',
-  publisher: 'Nivesharambh Financial Services',
+  authors: [{ name: 'Nivesharambh United Pvt. Ltd.' }],
+  creator: 'Nivesharambh United Pvt. Ltd.',
+  publisher: 'Nivesharambh United Pvt. Ltd.',
   robots: {
     index: true,
     follow: true,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
         url: '/images/hero-slide-1.jpg',
         width: 1200,
         height: 630,
-        alt: 'Nivesharambh Financial Services Indore',
+        alt: 'Nivesharambh United Pvt. Ltd. Indore',
       },
     ],
   },

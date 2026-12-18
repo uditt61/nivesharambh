@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
   brandName: 'Nivesharambh',
-  legalName: 'Nivesharambh Financial Services',
+  legalName: 'Nivesharambh United Pvt. Ltd.',
   tagline: 'PLAN • INVEST • GROW',
   arnNumber: 'ARN-151993 (AMFI Registered)',
   nseCode: 'AP0397110031',

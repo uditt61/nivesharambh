@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy',
   description:
-    'How Nivesharambh Financial Services collects, uses, and protects your personal enquiry and onboarding details.',
+    'How Nivesharambh United Pvt. Ltd. collects, uses, and protects your personal enquiry and onboarding details.',
   path: '/privacy-policy',
 });
 

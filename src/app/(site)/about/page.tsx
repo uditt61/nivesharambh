@@ -6,7 +6,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: 'About Nivesharambh | Trusted Stock Broker & Wealth Desk Indore',
   absoluteTitle: 'About Nivesharambh | Trusted Stock Broker & Financial Services in Indore',
   description:
-    'Built on 10+ years of Indian capital-market perspective—discover Nivesharambh Financial Services in Indore, our philosophy, founder, and client-first culture.',
+    'Built on 10+ years of Indian capital-market perspective—discover Nivesharambh United Pvt. Ltd. in Indore, our philosophy, founder, and client-first culture.',
   path: '/about-nivesh-arambh',
 });
 

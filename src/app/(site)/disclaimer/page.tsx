@@ -4,7 +4,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Disclaimer',
-  description: 'General investment risk disclaimer for Nivesharambh Financial Services.',
+  description: 'General investment risk disclaimer for Nivesharambh United Pvt. Ltd.',
   path: '/disclaimer',
 });
 
