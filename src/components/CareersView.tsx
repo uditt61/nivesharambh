@@ -81,7 +81,7 @@ export function CareersView({
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
-              Explore current openings across client support, operations, research, and partner growth.
+              Explore current openings across client support, operations, investor education, and partner growth.
             </p>
           </div>
 

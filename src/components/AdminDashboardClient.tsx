@@ -852,7 +852,7 @@ export function AdminDashboardClient({
                     type="text"
                     value={settings.arnNumber}
                     onChange={(e) => setSettings({ ...settings, arnNumber: e.target.value })}
-                    placeholder="ARN-151993"
+                    placeholder="ARN-DIPTESH TIWARI-151993"
                     className={inputClass}
                     required
                   />

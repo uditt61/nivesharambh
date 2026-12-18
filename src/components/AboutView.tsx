@@ -25,7 +25,7 @@ export async function AboutView() {
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
                 We combine 10+ years of Indian capital-market experience with a calm,
-                research-led mutual fund distribution and execution framework&mdash;helping families,
+                disciplined mutual fund distribution and execution framework&mdash;helping families,
                 professionals, and NRIs pursue clearer financial goals.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">

@@ -110,7 +110,7 @@ export default async function BlogArticlePage({
                 </span>
                 <div>
                   <strong className="block text-[14px] text-ink">
-                    {SITE_CONFIG.brandName} Research Desk
+                    {SITE_CONFIG.brandName} Insights Desk
                   </strong>
                   <small className="text-[12px] text-muted-ink">
                     AMFI Registered Mutual Fund Distributor

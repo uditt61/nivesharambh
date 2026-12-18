@@ -946,7 +946,7 @@ export function AngelOneApClient({
                 <blockquote className="ap-testimonial-quote">
                   I joined Angel One as a Authorised personnel in 2007. Angel One&apos;s brand name
                   &amp; superb service support did wonders for my career. Their Service APP, ARQ,
-                  Research, Morning Updates, quick service and spot solving of queries highly
+                  Morning Updates, quick service and spot solving of queries highly
                   boosted my business growth. However, the best part about Angel One is the Elite
                   Awards, through which the company recognizes our work and motivates us to bring in
                   more business.

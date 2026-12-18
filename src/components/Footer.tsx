@@ -104,7 +104,7 @@ export function Footer({
               {settings.arnNumber}
             </div>
             <p className="my-3 max-w-[34ch] text-[13px] leading-[1.55]">
-              Structured, research-driven financial services in India across mutual funds, SIPs,
+              Structured, disciplined financial services in India across mutual funds, SIPs,
               Demat accounts, insurance, lending, and long-term wealth planning.
             </p>
             <div className="mt-4.5 grid gap-2">

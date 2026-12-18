@@ -1623,7 +1623,7 @@ const HeroCopy = () => (
     </dl>
     <p className="mt-3 text-[11px] leading-[1.45] text-muted-ink">
       Source: Internal Nivesharambh records, as of December 2026. Capacity: AMFI-Registered Mutual
-      Fund Distributor (ARN-151993) &amp; Authorised Person of Angel One Limited.
+      Fund Distributor (ARN-DIPTESH TIWARI-151993) &amp; Authorised Person of Angel One Limited.
     </p>
   </div>
 );

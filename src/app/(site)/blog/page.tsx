@@ -40,7 +40,7 @@ export default function BlogArchivePage() {
             <div className="relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[28px] bg-linear-to-br from-ink to-ink-soft p-7 text-white shadow-[0_34px_80px_rgba(23,23,23,0.22)]">
               <div className="relative z-10 flex items-start justify-between">
                 <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
-                  Research Journal
+                  Insights Journal
                 </span>
                 <span className="text-[42px] leading-none font-bold text-peach-light">NA</span>
               </div>

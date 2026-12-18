@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
         destination: '/stock-broker-in-indore',
         permanent: true,
       },
+      {
+        source: '/market-insights-research',
+        destination: '/market-insights',
+        permanent: true,
+      },
     ];
   },
 };

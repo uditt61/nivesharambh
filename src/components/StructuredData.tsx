@@ -38,7 +38,7 @@ export function SiteStructuredData({
         logo: `${baseUrl}/images/nivesh-arambh-logo.png`,
         image: `${baseUrl}/images/office-lounge.jpg`,
         description:
-          'Trusted stock broker in Indore and AMFI-registered financial services desk offering online stock trading, stock investment, a digital stock trading platform (Angel One Authorised Person), demat services, mutual funds, NPS, Sovereign Gold Bonds (SGB), and top shares research insights.',
+          'Trusted stock broker in Indore and AMFI-registered financial services desk offering online stock trading, stock investment, a digital stock trading platform (Angel One Authorised Person), demat services, mutual funds, NPS, Sovereign Gold Bonds (SGB), and top shares market insights.',
         knowsAbout: [
           'Stock Broker in Indore',
           'Online Stock Trading',
@@ -47,7 +47,7 @@ export function SiteStructuredData({
           'Stock Investment',
           'Stock Trading Platform',
           'Demat Services & Online Demat Account Opening in Indore',
-          'Share Market & Top Shares Research',
+          'Share Market & Top Shares Insights',
           'Mutual Funds & SIP Distribution',
           'National Pension System (NPS)',
           'Sovereign Gold Bonds (SGB)',
@@ -116,8 +116,8 @@ export function SiteStructuredData({
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                name: 'Stock Market & Top Shares Research Insights',
-                url: `${baseUrl}/market-insights-research`,
+                name: 'Stock Market & Top Shares Insights',
+                url: `${baseUrl}/market-insights`,
               },
             },
             {

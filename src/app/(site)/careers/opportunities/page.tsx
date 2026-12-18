@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Open Opportunities | Nivesharambh Indore',
   description:
-    'Current job openings at Nivesharambh across Mutual Fund Advisory, Operations & KYC, Research, and Partner Growth in Indore.',
+    'Current job openings at Nivesharambh across Mutual Fund Distribution, Operations & KYC, Investor Education, and Partner Growth in Indore.',
   path: '/careers/opportunities',
 });
 

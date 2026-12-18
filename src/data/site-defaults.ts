@@ -46,7 +46,7 @@ export interface SiteSettings {
 
 export const DEFAULT_ABOUT_GALLERY: GalleryImage[] = [
   { src: '/images/office-lounge.jpg', alt: 'Nivesharambh Client Lounge' },
-  { src: '/images/insight-feature.jpg', alt: 'Research & Planning Desk' },
+  { src: '/images/insight-feature.jpg', alt: 'Market Insights & Planning Desk' },
   { src: '/images/hero-slide-1.jpg', alt: 'Client Workspace' },
   { src: '/images/hero-slide-2.jpg', alt: 'Client Meeting Desk' },
   { src: '/images/hero-slide-3.jpg', alt: 'Portfolio Review Room' },
@@ -64,7 +64,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   founderName: 'Rajesh Sharma',
   founderRole: 'Founder & AMFI-Registered Mutual Fund Distributor',
   founderImage: '/images/founder-portrait.jpg',
-  arnNumber: 'ARN-151993',
+  arnNumber: 'ARN-DIPTESH TIWARI-151993',
   social: {
     whatsapp: 'https://wa.me/919811045678',
     facebook: 'https://www.facebook.com',

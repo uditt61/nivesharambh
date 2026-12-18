@@ -182,9 +182,9 @@ export default async function StockBrokerIndorePage() {
                 },
                 {
                   num: '02',
-                  title: 'Equities, IPOs, ETFs & Research',
+                  title: 'Equities, IPOs, ETFs & Insights',
                   desc: 'Invest in blue-chip top shares, NIFTY/Bank Nifty ETFs, and ASBA/UPI IPOs from mobile or web with clear fundamental perspectives.',
-                  href: '/market-insights-research',
+                  href: '/market-insights',
                   cta: 'View Market Insights',
                 },
                 {

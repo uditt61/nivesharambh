@@ -24,7 +24,17 @@ function normalizeBrandName(text: string): string {
     .replace(/\bNivesh\s+[Aa]rambh\b/g, 'Nivesharambh')
     .replace(/\bnivesh\s+arambh\b/gi, 'Nivesharambh')
     .replace(/\bAdvisory\b/g, 'Client')
-    .replace(/\badvisory\b/g, 'client support');
+    .replace(/\badvisory\b/g, 'client support')
+    .replace(/\bResearch\b/g, 'Insights')
+    .replace(/\bresearch\b/g, 'insights');
+}
+
+function normalizeArnNumber(val: unknown): string {
+  const cleaned = cleanText(val, DEFAULT_SITE_SETTINGS.arnNumber, 120);
+  if (/^ARN-(?:151993|XXXXXX)(?:\s*\(AMFI Registered\))?$/i.test(cleaned)) {
+    return DEFAULT_SITE_SETTINGS.arnNumber;
+  }
+  return cleaned;
 }
 
 function normalizeOfficeAddress(val: unknown): string {
@@ -180,7 +190,7 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
       typeof input.founderImage === 'string' && input.founderImage.trim()
         ? input.founderImage.trim().slice(0, 500)
         : DEFAULT_SITE_SETTINGS.founderImage,
-    arnNumber: cleanText(input.arnNumber, DEFAULT_SITE_SETTINGS.arnNumber, 120),
+    arnNumber: normalizeArnNumber(input.arnNumber),
     social,
     aboutGallery,
     angelOneAp,

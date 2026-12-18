@@ -19,11 +19,11 @@ export function PartnerView() {
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
                 Built for aspiring Mutual Fund Distributors (NISM V-A), Chartered Accountants,
-                insurance partners, and finance professionals who want research, technology, and
+                insurance partners, and finance professionals who want insights, technology, and
                 operations support behind their client relationships.
               </p>
               <div className="mb-7 flex flex-wrap gap-2.5">
-                {['AMFI & NISM V-A Guidance', 'Digital Onboarding', 'Research & Operations Desk'].map(
+                {['AMFI & NISM V-A Guidance', 'Digital Onboarding', 'Insights & Operations Desk'].map(
                   (pill) => (
                     <span
                       key={pill}
@@ -162,7 +162,7 @@ export function PartnerView() {
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
               You focus on client trust and relationships; our infrastructure handles onboarding,
-              reporting, research notes, and back-office tracking.
+              reporting, educational notes, and back-office tracking.
             </p>
           </div>
 
@@ -193,7 +193,7 @@ export function PartnerView() {
             </div>
             <div className="flex min-h-[255px] flex-col rounded-[20px] border border-border bg-linear-to-br from-white via-white to-soft-orange p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-soft">
               <span className="text-[11px] font-extrabold tracking-[0.12em] text-brand uppercase">
-                03 / TRAINING &amp; RESEARCH
+                03 / TRAINING &amp; EDUCATION
               </span>
               <h3 className="mt-auto mb-3 text-[22px] font-bold text-ink">
                 Build Trust Before Scale

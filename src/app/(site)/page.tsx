@@ -295,7 +295,7 @@ export default async function HomePage() {
             {[
               {
                 num: '01',
-                title: 'Research-Driven Selection',
+                title: 'Disciplined Scheme Selection',
                 desc: 'Scheme evaluation focuses on rolling consistency, portfolio overlap, and downside resilience—never short-term star ratings.',
                 delay: '',
               },
@@ -341,7 +341,7 @@ export default async function HomePage() {
           <div className="reveal mb-[clamp(36px,4.5vw,54px)] flex flex-wrap items-end justify-between gap-5">
             <div>
               <span className="mb-4 inline-flex items-center gap-2.5 text-[11.5px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-[2px] before:w-5.5 before:rounded-sm before:bg-brand">
-                Learn &amp; Research
+                Learn &amp; Insights
               </span>
               <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
                 Insights Without the Noise.
@@ -474,7 +474,7 @@ export default async function HomePage() {
               <p className="mt-3 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted-ink">
                 Access online stock trading, share trading, and disciplined stock investment on a
                 reliable stock trading platform in Indore. From paperless demat services and top
-                shares research to mutual funds, NPS, and Sovereign Gold Bonds (SGB), our Lead
+                shares market updates to mutual funds, NPS, and Sovereign Gold Bonds (SGB), our Lead
                 Colony, Indore desk (504 The View Building, Near Vishal Megha Mart) supports
                 families locally and across India.
               </p>
@@ -503,7 +503,7 @@ export default async function HomePage() {
             <div className="grid grid-cols-2 gap-3.5 text-[13px]">
               {[
                 { title: 'Online Demat KYC', sub: '100% digital Aadhaar eSign setup', href: '/open-demat-account' },
-                { title: 'Equity & Top Shares', sub: 'Research-backed market perspectives', href: '/market-insights-research' },
+                { title: 'Equity & Top Shares', sub: 'Data-backed market perspectives', href: '/market-insights' },
                 { title: 'Mutual Funds & SIP', sub: 'Goal-mapped mutual fund distribution', href: '/mutual-funds-sip' },
                 { title: 'Indore Consultation', sub: 'In-person & video portfolio reviews', href: '/contact' },
               ].map((item) => (

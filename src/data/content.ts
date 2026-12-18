@@ -79,8 +79,8 @@ export const CAREER_ROLES: CareerRole[] = [
     desc: 'Manage digital KYC, e-mandates, Demat onboarding support, and seamless execution across RTA/AMC platforms.',
   },
   {
-    dept: 'Research & Content',
-    title: 'Investment Research & Investor Education Analyst',
+    dept: 'Insights & Content',
+    title: 'Market Insights & Investor Education Analyst',
     loc: 'Remote / New Delhi',
     type: 'Full-Time',
     desc: 'Analyse mutual fund consistency, macro trends, and write plain-English educational articles for our Learn desk.',

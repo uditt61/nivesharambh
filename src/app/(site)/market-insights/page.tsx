@@ -3,19 +3,19 @@ import { getServiceBySlug } from '@/data/services';
 import { ServiceDetailView } from '@/components/ServiceDetailView';
 import { buildPageMetadata } from '@/lib/seo';
 
-const SLUG = 'market-insights-research';
+const SLUG = 'market-insights';
 const srv = getServiceBySlug(SLUG);
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Top Shares & Stock Market Research in Indore | Market Insights',
+  title: 'Top Shares & Stock Market Insights in Indore | Market Perspectives',
   description: `${srv.bentoSummary} Curated NSE/BSE sector notes, top shares watchlist guidance, and disciplined share market education from Indore.`,
   path: `/${SLUG}`,
   keywords: [
     'top shares',
-    'stock market research Indore',
+    'stock market insights Indore',
     'share market insights India',
     'best shares to watch India',
-    'equity research Indore',
+    'equity insights Indore',
   ],
 });
 

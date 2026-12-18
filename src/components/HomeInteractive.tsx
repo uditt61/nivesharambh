@@ -203,7 +203,7 @@ const ARCH_DATA = {
   grow: {
     kicker: '02 / COMPOUNDING',
     tabLabel: 'Grow',
-    title: 'Compound steadily with research-led mutual funds & SIPs.',
+    title: 'Compound steadily with disciplined mutual funds & SIPs.',
     desc: 'Select equity, hybrid, and debt mutual funds screened for rolling consistency and risk-adjusted behaviour.',
     pills: ['Goal-Linked SIPs', 'AMFI Registered', 'Step-Up Strategy'],
     cardTitle: 'Compounding Execution',

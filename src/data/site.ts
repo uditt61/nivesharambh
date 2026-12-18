@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   brandName: 'Nivesharambh',
   legalName: 'Nivesharambh United Pvt. Ltd.',
   tagline: 'PLAN • INVEST • GROW',
-  arnNumber: 'ARN-151993 (AMFI Registered)',
+  arnNumber: 'ARN-DIPTESH TIWARI-151993 (AMFI Registered)',
   nseCode: 'AP0397110031',
   bseCode: 'BSE -AP0106120140460',
   mcxCode: 'MCX/AP/59808',

@@ -69,7 +69,7 @@ export const SERVICES: ServiceItem[] = [
     heroTitlePlain: 'Mutual Fund and SIP Services in India,',
     heroTitleEm: 'built around your goals.',
     heroLede:
-      'Start a monthly SIP or allocate lump-sum capital through a structured, research-led selection process designed for your time horizon and risk comfort.',
+      'Start a monthly SIP or allocate lump-sum capital through a structured, goal-led selection process designed for your time horizon and risk comfort.',
     heroNote:
       'AMFI-Registered Mutual Fund Distributor • Regular plan distribution with ongoing portfolio review support.',
     image: '/images/hero-slide-2.jpg',
@@ -251,7 +251,7 @@ export const SERVICES: ServiceItem[] = [
         'Yes, our onboarding team guides you through resolving KRA/KYC discrepancies quickly.',
       ],
     ],
-    related: ['mutual-funds-sip', 'market-insights-research', 'investment-education'],
+    related: ['mutual-funds-sip', 'market-insights', 'investment-education'],
   },
   {
     index: '03',
@@ -733,28 +733,28 @@ export const SERVICES: ServiceItem[] = [
         'No. Often we retain strong core holdings, pause redundant SIPs, and redirect fresh flows cleanly.',
       ],
     ],
-    related: ['mutual-funds-sip', 'financial-planning', 'market-insights-research'],
+    related: ['mutual-funds-sip', 'financial-planning', 'market-insights'],
   },
   {
     index: '08',
-    slug: 'market-insights-research',
-    title: 'Market Insights & Research',
-    shortTitle: 'Market Insights & Research',
+    slug: 'market-insights',
+    title: 'Market Insights & Perspectives',
+    shortTitle: 'Market Insights',
     menuDesc: 'Signal without the noise',
-    category: 'Research Desk',
+    category: 'Insights Desk',
     icon: 'clipboard',
     bentoSummary:
-      'Calm, data-backed market context, macro commentary, and fund research that cut through daily financial noise.',
+      'Calm, data-backed market context, macro commentary, and fund evaluation notes that cut through daily financial noise.',
     disclaimer:
-      'Research commentary is for educational and informational purposes only and not personalized investment advice.',
+      'Market commentary is for educational and informational purposes only and not personalized investment advice.',
     heroKicker: 'Signal Over Noise',
-    heroTitlePlain: 'Market Insights & Research',
+    heroTitlePlain: 'Market Insights & Perspectives',
     heroTitleEm: 'without the daily panic.',
     heroLede:
       'Make sense of RBI policy shifts, equity valuations, debt yield movements, and tax updates through calm, practical notes.',
     heroNote: 'Macro & Valuation Context • Asset Class Notes • Long-Term Perspective.',
     image: '/images/hero-slide-2.jpg',
-    visualTag: 'RESEARCH PERSPECTIVE',
+    visualTag: 'MARKET PERSPECTIVE',
     visualQuote: 'Context turns market volatility from fear into patience.',
     proof: [
       [
@@ -818,7 +818,7 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       [
         'Do you provide daily stock tips or intraday calls?',
-        'No. Nivesharambh focuses on structured, research-led wealth creation and long-term asset allocation rather than speculative tips.',
+        'No. Nivesharambh focuses on structured, disciplined wealth creation and long-term asset allocation rather than speculative tips.',
       ],
     ],
     related: ['investment-education', 'portfolio-review-planning', 'mutual-funds-sip'],
@@ -994,7 +994,7 @@ export const SERVICES: ServiceItem[] = [
         'Start with our Financial Calculators and our Learn articles on SIP basics, emergency funds, and EPF vs PPF vs NPS.',
       ],
     ],
-    related: ['market-insights-research', 'mutual-funds-sip', 'financial-planning'],
+    related: ['market-insights', 'mutual-funds-sip', 'financial-planning'],
   },
 ];
 

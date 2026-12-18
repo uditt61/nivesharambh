@@ -173,7 +173,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         id: 'when-mutual-funds-anchor-the-core',
         heading: 'When Mutual Funds Should Anchor Your Core Portfolio',
         paragraphs: [
-          'If you have a full-time career or business and cannot track quarterly earnings and balance sheets regularly, diversified mutual fund SIPs deliver professional research, automatic diversification, and rupee-cost averaging.',
+          'If you have a full-time career or business and cannot track quarterly earnings and balance sheets regularly, diversified mutual fund SIPs deliver professional fund management, automatic diversification, and rupee-cost averaging.',
         ],
       },
       {

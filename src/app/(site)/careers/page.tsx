@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Careers at Nivesharambh Indore',
   description:
-    'Join Nivesharambh United Pvt. Ltd. in Indore—explore open roles in wealth advisory, operations, investment research, and partner growth.',
+    'Join Nivesharambh United Pvt. Ltd. in Indore—explore open roles in client relations, operations, investor education, and partner growth.',
   path: '/careers',
 });
 
