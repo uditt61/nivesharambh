@@ -19,11 +19,11 @@ export function PartnerView() {
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
                 Built for aspiring Mutual Fund Distributors (NISM V-A), Chartered Accountants,
-                insurance advisors, and finance professionals who want research, technology, and
+                insurance partners, and finance professionals who want research, technology, and
                 operations support behind their client relationships.
               </p>
               <div className="mb-7 flex flex-wrap gap-2.5">
-                {['40+ AMCs Access', 'NISM V-A Guidance', 'Research & Operations Desk'].map(
+                {['AMFI & NISM V-A Guidance', 'Digital Onboarding', 'Research & Operations Desk'].map(
                   (pill) => (
                     <span
                       key={pill}
@@ -114,8 +114,8 @@ export function PartnerView() {
                   <select id="p-arn" name="pw_arn" defaultValue="Active ARN Holder" className={fieldClass}>
                     <option value="Active ARN Holder">Active ARN Holder</option>
                     <option value="Preparing for NISM V-A">Preparing for NISM V-A</option>
-                    <option value="Insurance / CA / Loan Advisor">
-                      Insurance / CA / Loan Advisor
+                    <option value="Insurance / CA / Loan Partner">
+                      Insurance / CA / Loan Partner
                     </option>
                     <option value="New to Distribution">New to Financial Distribution</option>
                   </select>
@@ -175,8 +175,8 @@ export function PartnerView() {
                 Multi-Asset Client Capabilities
               </h3>
               <p className="text-[14px] leading-[1.7] text-white/80">
-                Offer 1,500+ mutual fund schemes across 40+ AMCs, Demat onboarding, protection, and
-                lending solutions.
+                Offer mutual fund distribution, Demat onboarding, protection, and planning tools
+                through an integrated partner platform.
               </p>
             </div>
             <div className="flex min-h-[255px] flex-col rounded-[20px] border border-border bg-linear-to-br from-white via-white to-soft-orange p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-soft">

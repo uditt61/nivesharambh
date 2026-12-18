@@ -22,7 +22,9 @@ function normalizeBrandName(text: string): string {
   return text
     .replace(/\bNIVESH\s+ARAMBH\b/g, 'NIVESHARAMBH')
     .replace(/\bNivesh\s+[Aa]rambh\b/g, 'Nivesharambh')
-    .replace(/\bnivesh\s+arambh\b/gi, 'Nivesharambh');
+    .replace(/\bnivesh\s+arambh\b/gi, 'Nivesharambh')
+    .replace(/\bAdvisory\b/g, 'Client')
+    .replace(/\badvisory\b/g, 'client support');
 }
 
 function normalizeOfficeAddress(val: unknown): string {
@@ -104,7 +106,7 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
       .slice(0, 18)
       .map((item) => ({
         src: item.src.trim().slice(0, 500),
-        alt: cleanText(item.alt, 'Nivesharambh Advisory Space', 140),
+        alt: cleanText(item.alt, 'Nivesharambh Office Space', 140),
       }));
     if (valid.length > 0) aboutGallery = valid;
   }
@@ -145,11 +147,13 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
       DEFAULT_SITE_SETTINGS.angelOneAp.connectHeadline,
       160
     ),
-    connectSubtext: cleanText(
-      rawAp.connectSubtext,
-      DEFAULT_SITE_SETTINGS.angelOneAp.connectSubtext,
-      240
-    ),
+    connectSubtext: /11000\+|11,000\+/i.test(String(rawAp.connectSubtext ?? ''))
+      ? DEFAULT_SITE_SETTINGS.angelOneAp.connectSubtext
+      : cleanText(
+          rawAp.connectSubtext,
+          DEFAULT_SITE_SETTINGS.angelOneAp.connectSubtext,
+          240
+        ),
     partnerDisclosure: cleanText(
       rawAp.partnerDisclosure,
       DEFAULT_SITE_SETTINGS.angelOneAp.partnerDisclosure,
@@ -169,7 +173,9 @@ function normalizeSettings(raw: Partial<SiteSettings> | null | undefined): SiteS
         : DEFAULT_SITE_SETTINGS.googleMapsUrl,
     officeHours: cleanText(input.officeHours, DEFAULT_SITE_SETTINGS.officeHours, 120),
     founderName: cleanText(input.founderName, DEFAULT_SITE_SETTINGS.founderName, 100),
-    founderRole: cleanText(input.founderRole, DEFAULT_SITE_SETTINGS.founderRole, 120),
+    founderRole: /advisor/i.test(String(input.founderRole ?? ''))
+      ? DEFAULT_SITE_SETTINGS.founderRole
+      : cleanText(input.founderRole, DEFAULT_SITE_SETTINGS.founderRole, 120),
     founderImage:
       typeof input.founderImage === 'string' && input.founderImage.trim()
         ? input.founderImage.trim().slice(0, 500)

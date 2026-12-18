@@ -204,8 +204,8 @@ const ARCH_DATA = {
     kicker: '02 / COMPOUNDING',
     tabLabel: 'Grow',
     title: 'Compound steadily with research-led mutual funds & SIPs.',
-    desc: 'Select equity, hybrid, and debt mutual funds across 40+ AMCs screened for rolling consistency and risk-adjusted behaviour.',
-    pills: ['Goal-Linked SIPs', '40+ AMCs', 'Step-Up Strategy'],
+    desc: 'Select equity, hybrid, and debt mutual funds screened for rolling consistency and risk-adjusted behaviour.',
+    pills: ['Goal-Linked SIPs', 'AMFI Registered', 'Step-Up Strategy'],
     cardTitle: 'Compounding Execution',
     items: [
       'Paperless KYC & automated monthly e-mandates',
@@ -420,7 +420,7 @@ export function HowItWorks() {
       <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
         <div className="reveal mb-[clamp(36px,4.5vw,54px)] max-w-[720px]">
           <span className="mb-4 inline-flex items-center gap-2.5 text-[11.5px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-[2px] before:w-5.5 before:rounded-sm before:bg-brand">
-            Advisory Rhythm
+            Process Rhythm
           </span>
           <h2 className="text-[clamp(2rem,3.6vw,3.05rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
             A Calm, Repeatable 4-Step Process.

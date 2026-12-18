@@ -31,8 +31,8 @@ export function CareersView({
                 Your Journey Starts Here.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
-                Join a calm, client-first wealth advisory firm where ethics, analytical rigour, and
-                long-term thinking matter more than aggressive sales targets.
+                Join a calm, client-first mutual fund distribution and broking team where ethics,
+                analytical rigour, and long-term thinking matter more than aggressive sales targets.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
@@ -81,7 +81,7 @@ export function CareersView({
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
-              Explore current openings across advisory, operations, research, and partner growth.
+              Explore current openings across client support, operations, research, and partner growth.
             </p>
           </div>
 

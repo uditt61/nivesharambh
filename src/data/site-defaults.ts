@@ -45,12 +45,12 @@ export interface SiteSettings {
 }
 
 export const DEFAULT_ABOUT_GALLERY: GalleryImage[] = [
-  { src: '/images/office-lounge.jpg', alt: 'Nivesharambh Advisory Lounge' },
+  { src: '/images/office-lounge.jpg', alt: 'Nivesharambh Client Lounge' },
   { src: '/images/insight-feature.jpg', alt: 'Research & Planning Desk' },
-  { src: '/images/hero-slide-1.jpg', alt: 'Advisory Workspace' },
+  { src: '/images/hero-slide-1.jpg', alt: 'Client Workspace' },
   { src: '/images/hero-slide-2.jpg', alt: 'Client Meeting Desk' },
   { src: '/images/hero-slide-3.jpg', alt: 'Portfolio Review Room' },
-  { src: '/images/founder-portrait.jpg', alt: 'Principal Wealth Advisory Desk' },
+  { src: '/images/founder-portrait.jpg', alt: 'Principal Wealth Desk' },
 ];
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -62,9 +62,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     'https://www.google.com/maps/search/?api=1&query=Nivesharambh%2C+504+The+View+Building%2C+01+Lead+Colony%2C+Near+Vishal+Megha+Mart%2C+Indore%2C+Madhya+Pradesh+452001',
   officeHours: 'Mon – Sat • 10:00 AM – 6:30 PM IST',
   founderName: 'Rajesh Sharma',
-  founderRole: 'Founder & Principal Wealth Advisor',
+  founderRole: 'Founder & AMFI-Registered Mutual Fund Distributor',
   founderImage: '/images/founder-portrait.jpg',
-  arnNumber: 'ARN-XXXXXX (AMFI Registered)',
+  arnNumber: 'ARN-151993',
   social: {
     whatsapp: 'https://wa.me/919811045678',
     facebook: 'https://www.facebook.com',
@@ -77,16 +77,16 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   angelOneAp: {
     companyName: 'NIVESHARAMBH',
     displayName: 'Nivesharambh',
-    nseCode: 'AP-NSE-XXXXXX',
-    bseCode: 'AP-BSE-XXXXXXXXX',
-    mcxCode: 'MCX/AP/XXXXXX',
+    nseCode: 'AP0397110031',
+    bseCode: 'BSE -AP0106120140460',
+    mcxCode: 'MCX/AP/59808',
     heroKicker: 'EXPLORE A BUSINESS OPPORTUNITY',
     heroTitlePrefix: 'Build Your Stock Broking Business',
     heroTitleHighlight: 'with Angel One.',
     heroSubtitle:
       'Explore the Authorised Person opportunity with Nivesharambh. Understand eligibility, the partnership process and how to take the next step.',
     connectHeadline: 'Interested to partner with Angel One?',
-    connectSubtext: 'Be part of our 11000+ strong business partners community.',
+    connectSubtext: 'Connect with our Indore desk to explore Authorised Person onboarding.',
     partnerDisclosure:
       'This is a business enquiry / lead-generation page operated by the Authorised Person and is not the official Angel One website.',
   },

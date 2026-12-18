@@ -42,7 +42,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 min read',
     image: '/images/office-lounge.jpg',
     excerpt:
-      'What Indore investors should verify before choosing a stock broker—SEBI/exchange AP registration, brokerage transparency, digital KYC, and local advisory support.',
+      'What Indore investors should verify before choosing a stock broker—SEBI/exchange AP registration, brokerage transparency, digital KYC, and local client support.',
     lead: 'Whether you are buying your first NIFTY 50 ETF or managing a multi-year equity portfolio, selecting a reliable stock broker in Indore shapes your trading discipline, onboarding speed, and ongoing service experience.',
     sections: [
       {
@@ -123,7 +123,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'financial-advisory-services-in-indore-families-guide',
-    title: 'Financial Advisory Services in Indore: Structuring SIPs, Protection & Retirement',
+    title: 'Financial Planning & Mutual Fund Distribution in Indore: Structuring SIPs & Protection',
     categorySlug: 'indore-investing',
     categoryName: 'Indore Investing',
     date: 'November 29, 2026',
@@ -131,7 +131,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     image: '/images/insight-feature.jpg',
     excerpt:
       'How Indore salaried professionals, business owners, and families organize emergency buffers, mutual fund SIPs, insurance cover, and retirement buckets.',
-    lead: 'Most households in Indore accumulate scattered policies, fixed deposits, and random mutual funds over time without a unified plan. Structured financial advisory services bring goal timelines, liquidity, and risk management into one system.',
+    lead: 'Most households in Indore accumulate scattered policies, fixed deposits, and random mutual funds over time without a unified plan. Structured financial planning and mutual fund distribution bring goal timelines, liquidity, and risk management into one system.',
     sections: [
       {
         id: 'four-pillars-of-household-finance',
@@ -139,7 +139,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         bullets: [
           'Liquidity: 6–12 months of household expenses in liquid or short-duration buffers.',
           'Protection: Adequate term life and family floater health insurance.',
-          'Compounding: Goal-mapped equity & hybrid mutual fund SIPs across 40+ AMCs.',
+          'Compounding: Goal-mapped equity & hybrid mutual fund SIPs distributed under AMFI guidelines.',
           'Review: Annual rebalancing to control overlap and align with life milestones.',
         ],
       },
@@ -152,7 +152,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
     relatedLinks: [
-      { label: 'Financial Advisory Services in Indore', href: '/services' },
+      { label: 'Financial Services in Indore', href: '/services' },
       { label: 'Financial Planning Desk', href: '/financial-planning' },
       { label: 'Start Your SIP Roadmap', href: '/start-your-sip' },
     ],

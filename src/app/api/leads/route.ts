@@ -15,7 +15,7 @@ const VALID_TYPES: ReadonlySet<LeadFormType> = new Set([
 
 const CONFIRMATION_MESSAGES: Record<LeadFormType, (name: string) => string> = {
   contact: (name) =>
-    `Thank you, ${name}. Our advisory desk will reach out within one business day.`,
+    `Thank you, ${name}. Our client support desk will reach out within one business day.`,
   sip: (name) =>
     `Thank you, ${name}! Your SIP starter request is registered. Our mutual fund desk will connect shortly.`,
   demat: (name) =>

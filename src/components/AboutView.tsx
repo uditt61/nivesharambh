@@ -24,9 +24,9 @@ export async function AboutView() {
                 About {SITE_CONFIG.brandName}. Built for the Long Term.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
-                We combine over 25 years of Indian capital-market experience with a calm,
-                research-led advisory framework&mdash;helping families, professionals, and NRIs make
-                clearer financial decisions.
+                We combine 10+ years of Indian capital-market experience with a calm,
+                research-led mutual fund distribution and execution framework&mdash;helping families,
+                professionals, and NRIs pursue clearer financial goals.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
@@ -51,16 +51,18 @@ export async function AboutView() {
               />
               <div className="relative z-10 flex items-start justify-between">
                 <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
-                  Since 2005
+                  10+ Years Experience
                 </span>
-                <span className="text-[42px] leading-none font-bold text-peach-light">25+</span>
+                <span className="text-[42px] leading-none font-bold text-peach-light">10+</span>
               </div>
               <blockquote className="relative z-10 my-5.5 max-w-[16ch] text-[26px] leading-[1.2] font-semibold">
-                Clarity before capital. Protection before acceleration. Discipline over decades.
+                Clarity before capital. Protection before acceleration. Discipline over time.
               </blockquote>
-              <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
+              <div className="relative z-10 flex flex-wrap justify-between gap-3 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
                 <span>{settings.arnNumber}</span>
-                <span>PAN India Advisory</span>
+                <span>NSE: {settings.angelOneAp.nseCode}</span>
+                <span>BSE CM: {settings.angelOneAp.bseCode}</span>
+                <span>MCX: {settings.angelOneAp.mcxCode}</span>
               </div>
             </div>
           </div>
@@ -102,9 +104,10 @@ export async function AboutView() {
                 products to real life goals.
               </p>
               <p className="mb-4 leading-[1.8] text-muted-ink">
-                Over two decades, we have guided more than 25,000 investors across market highs,
-                corrections, tax transitions, and life milestones with patient, transparent
-                execution.
+                Over 10+ years of service (as of December 2026), we have supported more than 15,000
+                clients across market highs, corrections, tax transitions, and life milestones with
+                patient, transparent execution as an AMFI-Registered Mutual Fund Distributor (
+                {settings.arnNumber}) and Angel One Authorised Person.
               </p>
               <div className="rounded-r-[14px] border-l-[3px] border-l-brand bg-brand/7 px-5 py-5.5 sm:px-7.5 sm:py-7">
                 <p className="m-0 text-[19px] leading-[1.45] font-semibold text-ink sm:text-[22px] sm:leading-[1.4]">
@@ -114,18 +117,22 @@ export async function AboutView() {
               </div>
               <div className="mt-8.5 grid grid-cols-1 gap-px overflow-hidden rounded-[18px] border border-border bg-border sm:grid-cols-3">
                 <div className="bg-white p-5.5">
-                  <strong className="block text-[28px] text-ink">&#8377;200Cr+</strong>
-                  <span className="text-[12px] text-muted-ink">Assets Managed</span>
+                  <strong className="block text-[28px] text-ink">&#8377;20 Cr+</strong>
+                  <span className="text-[12px] text-muted-ink">Assets Distributed</span>
                 </div>
                 <div className="bg-white p-5.5">
-                  <strong className="block text-[28px] text-ink">40+</strong>
-                  <span className="text-[12px] text-muted-ink">Partner AMCs</span>
+                  <strong className="block text-[28px] text-ink">10+ Years</strong>
+                  <span className="text-[12px] text-muted-ink">Industry Experience</span>
                 </div>
                 <div className="bg-white p-5.5">
-                  <strong className="block text-[28px] text-ink">25,000+</strong>
+                  <strong className="block text-[28px] text-ink">15,000+</strong>
                   <span className="text-[12px] text-muted-ink">Clients Served</span>
                 </div>
               </div>
+              <p className="mt-3 text-[11.5px] text-muted-ink">
+                Source: Internal Nivesharambh records, as of December 2026. Mutual Fund investments
+                are subject to market risks, read all scheme-related documents carefully.
+              </p>
             </div>
           </div>
         </div>
@@ -143,7 +150,7 @@ export async function AboutView() {
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
-              Thoughtfully designed advisory spaces for confidential portfolio reviews, goal
+              Thoughtfully designed client spaces for confidential portfolio reviews, goal
               planning sessions, and welcoming client conversations.
             </p>
           </div>

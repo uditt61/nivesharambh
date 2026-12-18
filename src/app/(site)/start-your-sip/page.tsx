@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Start Your SIP Online | Mutual Funds & Goal Investing in Indore',
   description:
-    'Begin a goal-aligned Systematic Investment Plan (SIP) across 40+ mutual funds in India with Nivesharambh Indore—long-term equity, hybrid, and NPS wealth planning.',
+    'Begin a goal-aligned Systematic Investment Plan (SIP) in mutual funds across India with AMFI-registered Nivesharambh Indore—long-term equity, hybrid, and NPS wealth planning.',
   path: '/start-your-sip',
   keywords: ['mutual funds', 'start SIP online', 'SIP Indore', 'stock investment', 'nps'],
 });
@@ -26,11 +26,11 @@ export default function StartYourSipPage() {
               </h1>
               <p className="mb-6 max-w-[60ch] text-[clamp(1.02rem,1.35vw,1.18rem)] leading-[1.65] text-muted-ink">
                 Build long-term wealth one month at a time. Select your primary goal, test your SIP
-                projection below, and our mutual fund desk will help structure the right funds
-                across 40+ AMCs.
+                projection below, and our AMFI-registered mutual fund distribution desk will help
+                structure suitable schemes for your horizon.
               </p>
               <div className="mb-7 flex flex-wrap gap-2.5">
-                {['Start From \u20B9500/mo', '40+ AMCs', 'Goal-Linked Reviews'].map((pill) => (
+                {['Start From \u20B9500/mo', 'AMFI Registered', 'Goal-Linked Reviews'].map((pill) => (
                   <span
                     key={pill}
                     className="rounded-full border border-border bg-white px-3.5 py-2 text-[13px] font-semibold text-ink"

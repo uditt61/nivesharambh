@@ -62,9 +62,9 @@ export const SERVICES: ServiceItem[] = [
     category: 'Investing & Wealth Creation',
     icon: 'trending',
     bentoSummary:
-      'Goal-aligned equity, hybrid, and debt mutual fund portfolios built for disciplined long-term compounding across 40+ AMCs.',
+      'Goal-aligned equity, hybrid, and debt mutual fund distribution structured for disciplined long-term compounding.',
     disclaimer:
-      'Mutual Fund investments are subject to market risks, read all scheme related documents carefully.',
+      'Mutual Fund investments are subject to market risks, read all scheme-related documents carefully. Mutual Funds are not Exchange traded products, and the AOL (Angel One Limited) is just acting as distributor. Please note that all disputes with respect to the distribution activity would not have access to Exchange investor redressal forum or Arbitration mechanism.',
     heroKicker: 'Systematic Investing',
     heroTitlePlain: 'Mutual Fund and SIP Services in India,',
     heroTitleEm: 'built around your goals.',
@@ -77,8 +77,8 @@ export const SERVICES: ServiceItem[] = [
     visualQuote: 'Consistency beats timing when every rupee has a purpose.',
     proof: [
       [
-        '1,500+ Schemes Evaluated',
-        'Across equity, hybrid, debt, index, and ELSS categories from 40+ leading AMCs.',
+        'Curated Mutual Fund Categories',
+        'Structured screening across equity, hybrid, debt, index, and ELSS mutual fund categories.',
       ],
       [
         'Goal-Linked SIP Mapping',
@@ -828,7 +828,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'long-term-wealth-planning',
     title: 'Long-Term Wealth Planning',
     shortTitle: 'Long-Term Wealth Planning',
-    menuDesc: 'Discipline over decades',
+    menuDesc: 'Discipline over time',
     category: 'Multi-Decade Wealth',
     icon: 'clock',
     bentoSummary:
@@ -837,13 +837,13 @@ export const SERVICES: ServiceItem[] = [
       'Long-term wealth projections are illustrative and depend on asset performance, inflation, and discipline.',
     heroKicker: 'Multi-Decade Discipline',
     heroTitlePlain: 'Long-Term Wealth Planning built for',
-    heroTitleEm: 'discipline over decades.',
+    heroTitleEm: 'discipline over time.',
     heroLede:
       'Design resilient retirement corpuses, post-retirement cash flows, and multi-generational financial clarity without guesswork.',
     heroNote: 'Retirement & SWP Architecture • Core Equity-Debt Blending • Estate & Nominee Readiness.',
     image: '/images/hero-slide-3.jpg',
     visualTag: 'GENERATIONAL CLARITY',
-    visualQuote: 'Wealth is built in decades, protected by discipline.',
+    visualQuote: 'Wealth is built over time and protected by discipline.',
     proof: [
       [
         'Retirement Income Modeling',

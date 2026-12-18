@@ -35,8 +35,8 @@ export function ObfuscatedEmailLink({ encodedEmail, className }: ObfuscatedEmail
 
   if (!email) {
     return (
-      <span className={className} aria-label="Email advisory desk">
-        Email Advisory Desk
+      <span className={className} aria-label="Email support desk">
+        Email Support Desk
       </span>
     );
   }

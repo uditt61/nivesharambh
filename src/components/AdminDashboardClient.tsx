@@ -204,7 +204,7 @@ export function AdminDashboardClient({
         const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
         uploadedItems.push({
           src: url,
-          alt: cleanName || 'Nivesharambh Advisory Space',
+          alt: cleanName || 'Nivesharambh Office Space',
         });
       }
       const next = {
@@ -852,7 +852,7 @@ export function AdminDashboardClient({
                     type="text"
                     value={settings.arnNumber}
                     onChange={(e) => setSettings({ ...settings, arnNumber: e.target.value })}
-                    placeholder="ARN-134606"
+                    placeholder="ARN-151993"
                     className={inputClass}
                     required
                   />
@@ -871,7 +871,7 @@ export function AdminDashboardClient({
                         angelOneAp: { ...settings.angelOneAp, nseCode: e.target.value },
                       })
                     }
-                    placeholder="APXXXXXXXXXX"
+                    placeholder="AP0397110031"
                     className={inputClass}
                     required
                   />
@@ -893,7 +893,7 @@ export function AdminDashboardClient({
                         angelOneAp: { ...settings.angelOneAp, bseCode: e.target.value },
                       })
                     }
-                    placeholder="APXXXXXXXXXXXX"
+                    placeholder="BSE -AP0106120140460"
                     className={inputClass}
                     required
                   />
@@ -912,7 +912,7 @@ export function AdminDashboardClient({
                         angelOneAp: { ...settings.angelOneAp, mcxCode: e.target.value },
                       })
                     }
-                    placeholder="MCX/AP/XXXXXX"
+                    placeholder="MCX/AP/59808"
                     className={inputClass}
                     required
                   />

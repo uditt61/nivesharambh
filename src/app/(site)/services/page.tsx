@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Financial Advisory & Services in Indore | Mutual Funds, Demat & Stock Market',
+  title: 'Financial Services in Indore | Mutual Funds, Demat & Stock Market',
   description:
     'Explore 10 integrated financial advisory services in Indore from Nivesharambh: Share Market & Demat Trading, Mutual Funds & SIP, Portfolio Planning, Insurance, Loans, and NRI Wealth Services.',
   path: '/services',
@@ -37,7 +37,7 @@ export default function ServicesHubPage() {
                 Connected Financial Solutions
               </span>
               <h1 className="mt-4.5 mb-5.5 max-w-[14ch] text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.96] font-bold tracking-[-0.045em] text-ink">
-                Financial Advisory Services in Indore for every goal.
+                Financial Services in Indore for every goal.
               </h1>
               <p className="max-w-[60ch] text-[clamp(16px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
                 Explore mutual funds, Demat &amp; trading accounts, financial planning, insurance,
@@ -71,7 +71,7 @@ export default function ServicesHubPage() {
                 cleanly.
               </blockquote>
               <div className="relative z-10 flex justify-between gap-4 border-t border-white/17 pt-4.5 text-[12px] text-white/75">
-                <span>40+ AMCs</span>
+                <span>AMFI-Registered MFD</span>
                 <span>PAN India &amp; NRI Support</span>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function ServicesHubPage() {
           <div className="grid grid-cols-1 items-center gap-[clamp(28px,5vw,64px)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
             <div>
               <span className="inline-flex items-center gap-2 text-[12px] font-extrabold tracking-[0.16em] text-brand uppercase before:h-px before:w-7 before:bg-current">
-                Inside Your Advisory Desk
+                Inside Your Client Desk
               </span>
               <h2 className="mt-3.5 mb-4.5 text-[clamp(2rem,3.6vw,3.3rem)] leading-[1.04] font-bold tracking-[-0.035em] text-ink">
                 Ten Services. One Coordinated Workspace.

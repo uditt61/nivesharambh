@@ -307,8 +307,8 @@ export default async function HomePage() {
               },
               {
                 num: '03',
-                title: 'Unified Advisory & Execution',
-                desc: 'Coordinate mutual funds across 40+ AMCs, Demat onboarding, NRI accounts, insurance, and credit under one responsive team.',
+                title: 'Unified Distribution & Execution',
+                desc: 'Coordinate mutual fund distribution, Demat onboarding, NRI accounts, insurance, and credit under one responsive team.',
                 delay: '',
               },
               {
@@ -410,24 +410,28 @@ export default async function HomePage() {
                 transparent, and anchored to your household timeline.
               </p>
               <p className="mb-4 max-w-[52ch] text-muted-ink">
-                With over 25 years of capital-market perspective serving salaried professionals,
+                With over 10+ years of capital-market experience serving salaried professionals,
                 entrepreneurs, and NRIs, our principle remains simple: clarity before capital, and
                 patience over noise.
               </p>
               <div className="my-6 flex flex-wrap gap-7">
                 <div>
-                  <b className="block text-[26px] tracking-[-0.02em] text-ink">25+ Yrs</b>
-                  <span className="block text-[13px] text-muted-ink">Market Perspective</span>
+                  <b className="block text-[26px] tracking-[-0.02em] text-ink">10+ Yrs</b>
+                  <span className="block text-[13px] text-muted-ink">Industry Experience</span>
                 </div>
                 <div>
-                  <b className="block text-[26px] tracking-[-0.02em] text-ink">40+ AMCs</b>
-                  <span className="block text-[13px] text-muted-ink">Mutual Fund Access</span>
+                  <b className="block text-[26px] tracking-[-0.02em] text-ink">&#8377;20 Cr+</b>
+                  <span className="block text-[13px] text-muted-ink">Assets Distributed</span>
                 </div>
                 <div>
-                  <b className="block text-[26px] tracking-[-0.02em] text-ink">25,000+</b>
+                  <b className="block text-[26px] tracking-[-0.02em] text-ink">15,000+</b>
                   <span className="block text-[13px] text-muted-ink">Clients Served</span>
                 </div>
               </div>
+              <p className="mb-5 text-[11.5px] text-muted-ink">
+                Source: Internal Nivesharambh records, as of December 2026. AMFI-Registered Mutual
+                Fund Distributor ({settings.arnNumber}) &amp; Authorised Person of Angel One Limited.
+              </p>
               <Link
                 className="inline-flex items-center gap-2 rounded-xl bg-ink px-5.5 py-3.5 text-[14.5px] font-bold text-white transition-colors hover:bg-brand"
                 href="/about-nivesh-arambh"
@@ -485,7 +489,7 @@ export default async function HomePage() {
                   href="/services"
                   className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-ivory px-5 py-3 text-[13.5px] font-bold text-ink transition-colors hover:border-brand hover:text-brand"
                 >
-                  Advisory &amp; Financial Services
+                  Distribution &amp; Financial Services
                 </Link>
                 <Link
                   href="/open-demat-account"
@@ -500,7 +504,7 @@ export default async function HomePage() {
               {[
                 { title: 'Online Demat KYC', sub: '100% digital Aadhaar eSign setup', href: '/open-demat-account' },
                 { title: 'Equity & Top Shares', sub: 'Research-backed market perspectives', href: '/market-insights-research' },
-                { title: 'Mutual Funds & SIP', sub: '40+ AMCs & goal-mapped portfolios', href: '/mutual-funds-sip' },
+                { title: 'Mutual Funds & SIP', sub: 'Goal-mapped mutual fund distribution', href: '/mutual-funds-sip' },
                 { title: 'Indore Consultation', sub: 'In-person & video portfolio reviews', href: '/contact' },
               ].map((item) => (
                 <Link

@@ -472,7 +472,7 @@ const SyntraDepthBackdrop = (props: SVGProps<SVGSVGElement>) => (
 // ───── Nivesharambh Adapted Copy & Stages ─────
 
 const COPY = {
-  eyebrow: 'Research-led wealth advisory',
+  eyebrow: 'AMFI-Registered MFD & Angel One AP',
   headline: ['Build, protect', 'and compound your', 'family wealth with'],
   accentWord: 'Clarity.',
   body: 'Nivesharambh helps Indian families, professionals, and NRIs structure mutual funds, SIPs, Demat accounts, protection, and retirement income in one calm system.',
@@ -481,9 +481,9 @@ const COPY = {
 };
 
 const METRICS = [
-  { value: '25,000+', label: 'Families served', icon: 'users' },
-  { value: '₹200Cr+', label: 'Assets guided', icon: 'star' },
-  { value: '25+ Yrs', label: 'Market perspective', icon: 'shield' },
+  { value: '15,000+', label: 'Clients served', icon: 'users' },
+  { value: '₹20 Cr+', label: 'Assets distributed', icon: 'star' },
+  { value: '10+ Yrs', label: 'Industry experience', icon: 'shield' },
 ] as const;
 
 const MOTION = {
@@ -551,7 +551,7 @@ const STAGES = [
   },
   {
     title: 'Wealth Architecture',
-    items: ['Goal SIPs', '40+ AMCs', 'Allocation'],
+    items: ['Goal SIPs', 'AMFI MFD', 'Allocation'],
     badges: ['trending', 'pie', 'globe'] as BadgeKey[],
     side: 'right' as const,
     main: true as const,
@@ -1621,6 +1621,10 @@ const HeroCopy = () => (
         );
       })}
     </dl>
+    <p className="mt-3 text-[11px] leading-[1.45] text-muted-ink">
+      Source: Internal Nivesharambh records, as of December 2026. Capacity: AMFI-Registered Mutual
+      Fund Distributor (ARN-151993) &amp; Authorised Person of Angel One Limited.
+    </p>
   </div>
 );
 

@@ -49,7 +49,7 @@ export function FaqAccordion() {
       <div className="overflow-hidden rounded-[22px] border border-border bg-[#FFFBF7] shadow-[0_22px_58px_rgba(23,23,23,0.06)]">
         {filtered.length === 0 ? (
           <div className="px-5.5 py-7 text-muted-ink">
-            No questions matched &ldquo;{query}&rdquo;. Try another keyword or contact our advisory
+            No questions matched &ldquo;{query}&rdquo;. Try another keyword or contact our support
             desk below.
           </div>
         ) : (

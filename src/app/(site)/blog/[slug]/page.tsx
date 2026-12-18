@@ -221,7 +221,7 @@ export default async function BlogArticlePage({
                     Put this insight into action.
                   </h2>
                   <p className="mb-4 text-[13px] leading-[1.6] text-muted-ink">
-                    Explore our financial calculators or speak with our advisory desk for
+                    Explore our financial calculators or speak with our client support desk for
                     personalised goal mapping.
                   </p>
                   <Link

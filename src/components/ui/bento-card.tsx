@@ -40,7 +40,7 @@ const TABS: TabConfig[] = [
   },
   {
     id: 'management',
-    label: 'Advisory',
+    label: 'Wealth Desk',
     icon: Users,
     header: 'Service Pillars',
     description: 'Coordinated solutions across life stages.',
@@ -114,7 +114,7 @@ export function BentoCard({ className }: { className?: string }) {
               <div
                 className="flex w-24 shrink-0 flex-col gap-1 border-r border-border/40 bg-muted/40 p-1.5 pt-4 sm:w-36 sm:p-2 sm:pt-5"
                 role="tablist"
-                aria-label="Advisory workspace sections"
+                aria-label="Wealth workspace sections"
               >
                 <LayoutGroup>
                   {TABS.map((tab) => {
@@ -238,18 +238,18 @@ const OverviewDashboard = () => (
     <div className="grid grid-cols-2 gap-2">
       <div className="flex items-center justify-between rounded-xl border border-border/50 bg-background p-2.5">
         <div className="flex flex-col">
-          <span className="text-xs font-bold text-foreground">40+ AMCs</span>
+          <span className="text-xs font-bold text-foreground">10+ Years</span>
           <span className="text-[8.5px] font-semibold text-muted-foreground uppercase">
-            Fund Houses
+            Experience (Dec 2026)
           </span>
         </div>
         <Search size={14} className="opacity-25" aria-hidden />
       </div>
       <div className="flex items-center justify-between rounded-xl border border-border/50 bg-background p-2.5">
         <div className="flex flex-col">
-          <span className="text-xs font-bold text-foreground">25,000+</span>
+          <span className="text-xs font-bold text-foreground">15,000+</span>
           <span className="text-[8.5px] font-semibold text-muted-foreground uppercase">
-            Clients Served
+            Clients (Dec 2026)
           </span>
         </div>
         <Info size={14} className="opacity-25" aria-hidden />

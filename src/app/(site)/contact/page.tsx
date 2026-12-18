@@ -52,7 +52,7 @@ export default async function ContactPage() {
             <div className="relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[28px] bg-linear-to-br from-ink to-ink-soft p-7 text-white shadow-[0_34px_80px_rgba(23,23,23,0.22)]">
               <div className="relative z-10 flex items-start justify-between">
                 <span className="text-[11px] font-bold tracking-[0.13em] text-peach-pale uppercase">
-                  Advisory Desk
+                  Client Support Desk
                 </span>
                 <span className="text-[42px] leading-none font-bold text-peach-light">1:1</span>
               </div>
@@ -88,7 +88,7 @@ export default async function ContactPage() {
                   className="block rounded-[14px] border border-border bg-white p-4.5 transition-colors hover:border-brand"
                 >
                   <span className="mb-1 block text-[10px] font-extrabold tracking-[0.12em] text-brand uppercase">
-                    Call Advisory Desk
+                    Call Client Support Desk
                   </span>
                   <strong className="text-[14.5px] text-ink">{settings.phone}</strong>
                 </a>

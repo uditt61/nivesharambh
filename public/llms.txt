@@ -1,6 +1,6 @@
 # Nivesharambh
 
-> Nivesharambh (Nivesharambh Financial Services / Nivesharambh United Private Limited) is an AMFI-registered Mutual Fund Distributor (ARN-151993) and Angel One Authorised Person stockbroking & financial advisory desk based in Indore, Madhya Pradesh, India.
+> Nivesharambh (Nivesharambh Financial Services / Nivesharambh United Private Limited) is an AMFI-Registered Mutual Fund Distributor (ARN-151993) and Authorised Person of Angel One Limited (NSE: AP0397110031, BSE CM: BSE -AP0106120140460, MCX: MCX/AP/59808) based in Indore, Madhya Pradesh, India. Not a SEBI-Registered Investment Adviser.
 
 ## Primary Location & Contact
 - Office: 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, Madhya Pradesh 452001, India
@@ -9,16 +9,22 @@
 - Hours: Monday to Saturday, 10:00 AM – 6:30 PM IST
 
 ## Core Pages
-- [Home](https://nivesharambh.com): Overview of wealth planning, SIPs, Demat accounts, and financial advisory services.
-- [Stock Broker in Indore](https://nivesharambh.com/stock-broker-in-indore): NSE/BSE share trading, Angel One Authorised Partner desk, and local Indore support.
+- [Home](https://nivesharambh.com): Overview of wealth planning, mutual fund distribution, SIPs, and Demat onboarding.
+- [Stock Broker in Indore](https://nivesharambh.com/stock-broker-in-indore): NSE/BSE execution as an Angel One Limited Authorised Person and local Indore desk.
+- [Angel One Authorised Person](https://nivesharambh.com/angel-one-authorised-person): AP registration details (NSE/BSE/MCX/ARN-151993) and Angel One Limited disclosures.
 - [Open Demat Account Online](https://nivesharambh.com/open-demat-account): Paperless Aadhaar eSign KYC for equity, ETFs, IPOs, Mutual Funds, NPS, and Sovereign Gold Bonds.
-- [Financial Advisory Services](https://nivesharambh.com/services): Hub of all 10 integrated investment, protection, lending, and NRI solutions.
-- [Start Your SIP](https://nivesharambh.com/start-your-sip): Goal-based Systematic Investment Plan onboarding across 40+ AMCs.
-- [Financial Calculators](https://nivesharambh.com/calculators): Interactive SIP, Lump Sum, Retirement, Goal, EMI, and SWP calculators.
+- [Financial Services](https://nivesharambh.com/services): Hub of integrated investment, protection, lending, and NRI solutions.
+- [Start Your SIP](https://nivesharambh.com/start-your-sip): Goal-based Systematic Investment Plan onboarding under AMFI guidelines.
+- [Financial Calculators](https://nivesharambh.com/calculators): Interactive SIP, Lump Sum, Retirement, Goal, EMI, and SWP calculators (illustrative math only).
 - [Learn & Insights Blog](https://nivesharambh.com/blog): Educational investing guides for Indian families, NRIs, and Indore investors.
-- [About Nivesharambh](https://nivesharambh.com/about-nivesh-arambh): Advisory philosophy, credentials, and 25+ years of market perspective.
+- [About Nivesharambh](https://nivesharambh.com/about-nivesh-arambh): Credentials, compliance capacity, and 10+ years of experience (Source: Internal Nivesharambh records, as of December 2026).
 - [FAQs](https://nivesharambh.com/faq): Answers on Demat setup, SIPs, NRI investing, and onboarding.
+- [Compliance & Disclaimers](https://nivesharambh.com/compliance): Registration details, capacity, and mandatory Mutual Fund risk disclaimers.
 - [Contact](https://nivesharambh.com/contact): Schedule an office visit or online consultation.
+
+## Regulatory Disclaimers
+- Mutual Fund investments are subject to market risks, read all scheme-related documents carefully.
+- Mutual Funds are not Exchange traded products, and the AOL (Angel One Limited) is just acting as distributor. Please note that all disputes with respect to the distribution activity would not have access to Exchange investor redressal forum or Arbitration mechanism.
 
 ## Sitemap
 - [XML Sitemap](https://nivesharambh.com/sitemap.xml)

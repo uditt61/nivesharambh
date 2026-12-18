@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { SERVICES } from '@/data/services';
-import { SITE_CONFIG } from '@/data/site';
+import { AOL_REGISTRATION_DETAILS, SITE_CONFIG } from '@/data/site';
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '@/data/site-defaults';
 import { ObfuscatedEmailLink } from '@/components/ObfuscatedEmailLink';
 
@@ -310,7 +310,7 @@ export function Footer({
             </strong>
             <p className="my-2 text-[13px]">
               Have a question about mutual funds, SIPs, NRI investing, or your existing portfolio?
-              Speak directly with our research-led advisory team.
+              Speak directly with our client support and distribution desk.
             </p>
             <Link
               className="mt-2.5 inline-block rounded-lg bg-white px-4 py-2.5 text-[12.5px] font-bold text-ink transition-all hover:-translate-y-0.5 hover:bg-peach"
@@ -324,14 +324,28 @@ export function Footer({
 
       <div className="border-t border-white/6 bg-footer-bottom py-5.5">
         <div className="mx-auto w-full max-w-330 px-5 sm:px-8 lg:px-12">
-          <p className="mb-3 text-[11.5px] leading-[1.7] text-white/55">
-            <strong className="text-white/80">Regulatory Disclosure:</strong> Mutual Fund
-            investments are subject to market risks, read all scheme related documents carefully.
-            Past performance is not an indicator of future returns. {SITE_CONFIG.legalName}{' '}
-            operates as an AMFI-Registered Mutual Fund Distributor ({settings.arnNumber}).
-            Information on this website is for educational and planning clarity and does not
-            constitute a solicitation or guaranteed return commitment.
-          </p>
+          <div className="mb-3 space-y-2 text-[11.5px] leading-[1.7] text-white/60">
+            <p>
+              <strong className="text-white/85">Capacity &amp; Registration Details:</strong>{' '}
+              {SITE_CONFIG.legalName} operates strictly as an AMFI-Registered Mutual Fund Distributor
+              ({settings.arnNumber}) and Authorised Person of Angel One Limited (NSE:{' '}
+              {settings.angelOneAp.nseCode} | BSE CM: {settings.angelOneAp.bseCode} | MCX:{' '}
+              {settings.angelOneAp.mcxCode}), and does not operate as a SEBI-Registered Investment
+              Adviser.
+            </p>
+            <p>
+              <strong className="text-white/85">Mutual Fund Disclaimers:</strong> &ldquo;Mutual Fund
+              investments are subject to market risks, read all scheme-related documents
+              carefully.&rdquo; &ldquo;Mutual Funds are not Exchange traded products, and the AOL
+              (Angel One Limited) is just acting as distributor. Please note that all disputes with
+              respect to the distribution activity would not have access to Exchange investor
+              redressal forum or Arbitration mechanism.&rdquo;
+            </p>
+            <p>
+              <strong className="text-white/85">Principal Member (AOL) Details:</strong>{' '}
+              {AOL_REGISTRATION_DETAILS}
+            </p>
+          </div>
           <div className="flex flex-wrap justify-between gap-3 text-[13px]">
             <span>
               &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.brandName}. All rights reserved.

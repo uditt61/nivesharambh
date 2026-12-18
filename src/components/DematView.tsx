@@ -41,6 +41,11 @@ export function DematView() {
                   )
                 )}
               </div>
+              <p className="text-[12px] leading-relaxed text-muted-ink">
+                Authorised Person of Angel One Limited &bull; NSE: {SITE_CONFIG.nseCode} &bull; BSE
+                CM: {SITE_CONFIG.bseCode} &bull; MCX: {SITE_CONFIG.mcxCode} &bull; AMFI:{' '}
+                {SITE_CONFIG.arnNumber}
+              </p>
             </div>
 
             <LeadForm

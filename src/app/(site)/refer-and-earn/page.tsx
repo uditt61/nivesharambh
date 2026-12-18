@@ -154,8 +154,8 @@ export default function ReferAndEarnPage() {
               </h2>
             </div>
             <p className="max-w-[58ch] leading-[1.75] text-muted-ink">
-              You introduce the relationship; our advisory desk handles discovery, KYC, portfolio
-              setup, and ongoing client care.
+              You introduce the relationship; our client support desk handles discovery, KYC,
+              portfolio setup, and ongoing client care.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4.5 md:grid-cols-3">

@@ -5,9 +5,9 @@ import { getCachedSiteSettings } from '@/lib/site-settings-store';
 import { JsonLd } from '@/components/StructuredData';
 
 export const metadata = buildPageMetadata({
-  title: 'Stock Broker in Indore | Financial Advisory & Open Demat Account',
+  title: 'Stock Broker in Indore | Demat, Mutual Funds & Wealth Desk',
   absoluteTitle:
-    'Stock Broker in Indore | Financial Advisory Services & Open Demat Account | Nivesharambh',
+    'Stock Broker in Indore | Share Market, Open Demat Account & Financial Services | Nivesharambh',
   description:
     'Looking for a trusted stock broker in Indore or financial advisory services in Indore? Open a Demat account in Indore online with Nivesharambh (Angel One Authorised Partner) from 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore 452001.',
   path: '/stock-broker-in-indore',
@@ -29,7 +29,7 @@ export const metadata = buildPageMetadata({
 const BROKER_FAQS = [
   {
     q: 'Why choose Nivesharambh as your stock broker in Indore?',
-    a: 'Nivesharambh combines NSE/BSE share market execution as an Authorised Person with Angel One, fast 100% paperless Demat account opening, transparent brokerage clarity, and an experienced Indore advisory desk you can call or visit at 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, Madhya Pradesh 452001.',
+    a: 'Nivesharambh combines NSE/BSE share market execution as an Authorised Person with Angel One, fast 100% paperless Demat account opening, transparent brokerage clarity, and an experienced Indore client desk you can call or visit at 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, Madhya Pradesh 452001.',
   },
   {
     q: 'Can I open a Demat & trading account online with an Indore stock broker?',
@@ -80,7 +80,7 @@ export default async function StockBrokerIndorePage() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Stock Broker & Online Demat Services in Indore',
-    serviceType: 'Stockbroking, Online Demat Account & Share Market Advisory',
+    serviceType: 'Stockbroking Execution, Online Demat Account & Mutual Fund Distribution',
     areaServed: [
       { '@type': 'City', name: 'Indore' },
       { '@type': 'State', name: 'Madhya Pradesh' },
@@ -112,11 +112,11 @@ export default async function StockBrokerIndorePage() {
                   in Indore.
                 </h1>
                 <p className="max-w-[60ch] text-[clamp(15.5px,1.45vw,18.5px)] leading-[1.75] text-[#546175]">
-                  {SITE_CONFIG.brandName} gives Indore investors an integrated stockbroking and
-                  financial advisory desk in Indore&mdash;covering paperless online Demat account
-                  opening, NSE/BSE share trading, mutual funds, NPS, and Sovereign Gold Bonds
-                  (SGB) with human support at 504 The View Building, 01 Lead Colony, Near Vishal
-                  Megha Mart, Indore &amp; across Madhya Pradesh.
+                  {SITE_CONFIG.brandName} gives Indore investors an integrated stockbroking
+                  execution and mutual fund distribution desk in Indore&mdash;covering paperless
+                  online Demat account opening, NSE/BSE share trading, mutual funds, NPS, and
+                  Sovereign Gold Bonds (SGB) with human support at 504 The View Building, 01 Lead
+                  Colony, Near Vishal Megha Mart, Indore &amp; across Madhya Pradesh.
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Link
@@ -150,6 +150,9 @@ export default async function StockBrokerIndorePage() {
                 </div>
                 <div className="flex flex-wrap justify-between gap-3 border-t border-white/17 pt-4 text-[12px] text-white/75">
                   <span>{settings.arnNumber}</span>
+                  <span>NSE: {settings.angelOneAp.nseCode}</span>
+                  <span>BSE CM: {settings.angelOneAp.bseCode}</span>
+                  <span>MCX: {settings.angelOneAp.mcxCode}</span>
                   <span>{settings.phone}</span>
                 </div>
               </div>
@@ -186,8 +189,8 @@ export default async function StockBrokerIndorePage() {
                 },
                 {
                   num: '03',
-                  title: 'Local Indore Portfolio & Wealth Advisory',
-                  desc: 'Meet us at 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, or connect on video from Palasia, Rajwada, Rau, Dewas, Ujjain, or anywhere in MP for mutual funds, SIPs & portfolio reviews.',
+                  title: 'Local Indore Portfolio & Wealth Desk',
+                  desc: 'Meet us at 504 The View Building, 01 Lead Colony, Near Vishal Megha Mart, Indore, or connect on video from Palasia, Rajwada, Rau, Dewas, Ujjain, or anywhere in MP for mutual fund distribution, SIPs & portfolio reviews.',
                   href: '/services',
                   cta: 'Explore All 10 Services',
                 },

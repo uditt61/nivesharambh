@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { DM_Sans, Manrope } from 'next/font/google';
-import { SITE_CONFIG } from '@/data/site';
+import { AOL_REGISTRATION_DETAILS, SITE_CONFIG } from '@/data/site';
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '@/data/site-defaults';
 
 const dmSans = DM_Sans({
@@ -118,6 +118,12 @@ export function AngelOneApClient({
         <div className="ap-topbar">
           <div className="ap-topbar-content">
             <div className="ap-topbar-registrations">
+              <span>
+                AMFI Registration No. (ARN): <strong>{arnLabel}</strong>
+              </span>
+              <span className="ap-topbar-dot" aria-hidden="true">
+                &bull;
+              </span>
               <span>
                 NSE Registration Code: <strong>{ap.nseCode}</strong>
               </span>
@@ -940,7 +946,7 @@ export function AngelOneApClient({
                 <blockquote className="ap-testimonial-quote">
                   I joined Angel One as a Authorised personnel in 2007. Angel One&apos;s brand name
                   &amp; superb service support did wonders for my career. Their Service APP, ARQ,
-                  Advisory, Morning Updates, quick service and spot solving of queries highly
+                  Research, Morning Updates, quick service and spot solving of queries highly
                   boosted my business growth. However, the best part about Angel One is the Elite
                   Awards, through which the company recognizes our work and motivates us to bring in
                   more business.
@@ -1063,7 +1069,11 @@ export function AngelOneApClient({
         <section className="ap-disclosure" id="disclosure">
           <div className="ap-disclosure-container">
             <p className="ap-registration-details">
-              <strong>Registration Details:</strong>{' '}
+              <strong>Registration Details ({ap.companyName}):</strong>{' '}
+              <span>
+                AMFI Registration Number (ARN): <strong>{arnLabel}</strong>
+              </span>
+              <span className="ap-disclosure-separator">&middot;</span>
               <span>
                 NSE Registration Code: <strong>{ap.nseCode}</strong>
               </span>
@@ -1078,6 +1088,17 @@ export function AngelOneApClient({
             </p>
 
             <p>
+              <strong>Capacity &amp; Mutual Fund Disclaimers:</strong> {SITE_CONFIG.legalName}{' '}
+              operates strictly as an AMFI-Registered Mutual Fund Distributor ({arnLabel}) and
+              Authorised Person of Angel One Limited (not as a SEBI-Registered Investment Adviser).
+              &ldquo;Mutual Fund investments are subject to market risks, read all scheme-related
+              documents carefully.&rdquo; &ldquo;Mutual Funds are not Exchange traded products, and
+              the AOL (Angel One Limited) is just acting as distributor. Please note that all
+              disputes with respect to the distribution activity would not have access to Exchange
+              investor redressal forum or Arbitration mechanism.&rdquo;
+            </p>
+
+            <p>
               <strong>Risk Disclosure:</strong> Investments in the securities market are subject to
               market risks. Read all related documents carefully before investing. Registration with
               regulatory bodies or stock exchanges does not guarantee performance or investment
@@ -1089,17 +1110,7 @@ export function AngelOneApClient({
 
             <p>
               &ldquo;Investments in securities market are subject to market risks, read all the
-              related documents carefully before investing&rdquo; Angel One Limited (formerly known
-              as Angel Broking Limited), Registered Office: 601, 6th Floor, Ackruti Star, Central
-              Road, MIDC, Andheri East, Mumbai &ndash; 400093. Tel: 080-47480048, CIN:
-              L67120MH1996PLC101709, SEBI Regn. No.: INZ000161534-BSE Cash/F&amp;O/CD (Member ID:
-              612), NSE Cash/F&amp;O/CD (Member ID: 12798), MSEI Cash/F&amp;O/CD (Member ID:
-              10500), MCX Commodity Derivatives (Member ID: 12685) and NCDEX Commodity Derivatives
-              (Member ID: 220), CDSL Regn. No.: IN-DP-384-2018, PMS Regn. No.: INP000001546,
-              Research Analyst SEBI Regn. No.: INH000000164, Investment Adviser SEBI Regn. No.:
-              INA000008172, AMFI Regn. No.: ARN&ndash;77404, PFRDA Registration No.19092018.
-              Compliance officer: Mr. Bineet Jha, Tel: (022) 39413940 Email:
-              compliance@angelone.in
+              related documents carefully before investing.&rdquo; {AOL_REGISTRATION_DETAILS}
             </p>
           </div>
         </section>

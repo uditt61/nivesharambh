@@ -96,7 +96,7 @@ export default function FaqPage() {
               Still looking for an answer?
             </h2>
             <p className="mx-auto mb-6.5 max-w-[52ch] text-white/80">
-              Send us your question directly and our advisory team will reply clearly.
+              Send us your question directly and our client support team will reply clearly.
             </p>
             <Link
               className="inline-flex items-center gap-2 rounded-xl bg-white px-6.5 py-4 text-[15.5px] font-bold text-ink transition-colors hover:bg-peach"

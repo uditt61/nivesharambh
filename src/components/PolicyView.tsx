@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { POLICY_PAGES } from '@/data/content';
-import { SITE_CONFIG } from '@/data/site';
+import { AOL_REGISTRATION_DETAILS, SITE_CONFIG } from '@/data/site';
 import { cn } from '@/lib/utils';
 import { getCachedSiteSettings } from '@/lib/site-settings-store';
 
@@ -84,8 +84,23 @@ export async function PolicyView({ slug }: { slug: string }) {
                         <dd className="text-[13.5px] font-semibold text-ink">{SITE_CONFIG.legalName}</dd>
                       </div>
                       <div className="grid grid-cols-1 gap-4 py-3 sm:grid-cols-[0.75fr_1.25fr]">
-                        <dt className="text-[12.5px] text-muted-ink">AMFI Registration</dt>
+                        <dt className="text-[12.5px] text-muted-ink">AMFI Registration (ARN)</dt>
                         <dd className="text-[13.5px] font-semibold text-ink">{settings.arnNumber}</dd>
+                      </div>
+                      <div className="grid grid-cols-1 gap-4 py-3 sm:grid-cols-[0.75fr_1.25fr]">
+                        <dt className="text-[12.5px] text-muted-ink">Capacity</dt>
+                        <dd className="text-[13.5px] font-semibold text-ink">
+                          AMFI-Registered Mutual Fund Distributor &amp; Authorised Person of Angel One
+                          Limited (Execution &amp; Distribution Only; Not a SEBI-Registered
+                          Investment Adviser)
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-1 gap-4 py-3 sm:grid-cols-[0.75fr_1.25fr]">
+                        <dt className="text-[12.5px] text-muted-ink">Angel One AP Codes</dt>
+                        <dd className="text-[13.5px] font-semibold text-ink">
+                          NSE: {settings.angelOneAp.nseCode} &bull; BSE CM:{' '}
+                          {settings.angelOneAp.bseCode} &bull; MCX: {settings.angelOneAp.mcxCode}
+                        </dd>
                       </div>
                       <div className="grid grid-cols-1 gap-4 py-3 sm:grid-cols-[0.75fr_1.25fr]">
                         <dt className="text-[12.5px] text-muted-ink">Office</dt>
@@ -105,9 +120,16 @@ export async function PolicyView({ slug }: { slug: string }) {
                       Investor Information &amp; Risk Disclosure
                     </h2>
                     <p className="text-[14.5px] leading-[1.8] text-muted-ink">
-                      Mutual fund investments are subject to market risks. Please read all scheme
-                      related documents (SID, KIM, SAI) carefully before investing. Past performance
-                      does not guarantee future returns.
+                      &ldquo;Mutual Fund investments are subject to market risks, read all
+                      scheme-related documents carefully.&rdquo; &ldquo;Mutual Funds are not Exchange
+                      traded products, and the AOL (Angel One Limited) is just acting as distributor.
+                      Please note that all disputes with respect to the distribution activity would
+                      not have access to Exchange investor redressal forum or Arbitration
+                      mechanism.&rdquo;
+                    </p>
+                    <p className="mt-3 text-[13px] leading-[1.75] text-muted-ink">
+                      <strong>Angel One Limited (AOL) Registration Details:</strong>{' '}
+                      {AOL_REGISTRATION_DETAILS}
                     </p>
                   </div>
                   <div className="mt-8 border-t border-border pt-8">
@@ -198,6 +220,10 @@ export async function PolicyView({ slug }: { slug: string }) {
                     suitability for open positions at {SITE_CONFIG.brandName} and coordinate
                     interview communications.
                   </p>
+                  <p className="mt-3 text-[13px] leading-[1.75] text-muted-ink">
+                    <strong>Angel One Limited (AOL) Registration Details:</strong>{' '}
+                    {AOL_REGISTRATION_DETAILS}
+                  </p>
                 </div>
               )}
 
@@ -208,15 +234,24 @@ export async function PolicyView({ slug }: { slug: string }) {
                     General Investment Disclaimer
                   </h2>
                   <p className="text-[14.5px] leading-[1.8] text-muted-ink">
-                    Mutual Fund investments are subject to market risks, read all scheme related
-                    documents carefully. The NAVs of the schemes may go up or down depending upon the
-                    factors and forces affecting the securities market including fluctuations in
-                    interest rates.
+                    &ldquo;Mutual Fund investments are subject to market risks, read all
+                    scheme-related documents carefully.&rdquo; &ldquo;Mutual Funds are not Exchange
+                    traded products, and the AOL (Angel One Limited) is just acting as distributor.
+                    Please note that all disputes with respect to the distribution activity would
+                    not have access to Exchange investor redressal forum or Arbitration
+                    mechanism.&rdquo;
                   </p>
                   <p className="mt-3 text-[14.5px] leading-[1.8] text-muted-ink">
-                    Content on {SITE_CONFIG.brandName} is provided for informational and educational
-                    clarity and does not constitute a guarantee of returns or an offer to buy or
-                    sell any security.
+                    {SITE_CONFIG.legalName} operates as an AMFI-Registered Mutual Fund Distributor (
+                    {settings.arnNumber}) and Authorised Person of Angel One Limited (NSE:{' '}
+                    {settings.angelOneAp.nseCode}, BSE CM: {settings.angelOneAp.bseCode}, MCX:{' '}
+                    {settings.angelOneAp.mcxCode}). Content on {SITE_CONFIG.brandName} is provided
+                    for informational and educational clarity and does not constitute investment
+                    advice, a guarantee of returns, or an offer to buy or sell any security.
+                  </p>
+                  <p className="mt-3 text-[13px] leading-[1.75] text-muted-ink">
+                    <strong>Angel One Limited (AOL) Registration Details:</strong>{' '}
+                    {AOL_REGISTRATION_DETAILS}
                   </p>
                 </div>
               )}

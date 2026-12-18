@@ -6,7 +6,7 @@ export interface FaqEntry {
 
 export const FAQS: FaqEntry[] = [
   {
-    category: 'Advisory & Services',
+    category: 'Services & Distribution',
     question: 'What services does Nivesharambh provide?',
     answer:
       'Nivesharambh offers structured mutual fund & SIP distribution, Demat & trading onboarding, goal-based financial planning, life & health insurance guidance, loans & credit support, NRI investment services, and ongoing portfolio reviews.',
@@ -36,7 +36,7 @@ export const FAQS: FaqEntry[] = [
       'Yes. Share your Consolidated Account Statement (CAS) and we evaluate fund overlap, asset allocation drift, category concentration, and tax-aware consolidation steps.',
   },
   {
-    category: 'Advisory & Services',
+    category: 'Services & Distribution',
     question: 'Is there a fee for an introductory conversation?',
     answer:
       'No. Your initial discovery call to understand how Nivesharambh works and discuss your broad financial priorities carries no obligation.',
@@ -51,7 +51,7 @@ export const FAQS: FaqEntry[] = [
     category: 'KYC & Account',
     question: 'How do I check my KYC status or update my nominee?',
     answer:
-      'You can check KRA/KYC status via our Login menu quick-link or reach out to our advisory desk for guided KYC & nomination updates.',
+      'You can check KRA/KYC status via our Login menu quick-link or reach out to our client support desk for guided KYC & nomination updates.',
   },
 ];
 
@@ -65,7 +65,7 @@ export interface CareerRole {
 
 export const CAREER_ROLES: CareerRole[] = [
   {
-    dept: 'Wealth Advisory',
+    dept: 'Wealth Desk',
     title: 'Relationship Manager — Mutual Funds & Wealth',
     loc: 'New Delhi / Hybrid',
     type: 'Full-Time',

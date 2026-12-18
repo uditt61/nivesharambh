@@ -7,7 +7,7 @@ const SLUG = 'insurance';
 const srv = getServiceBySlug(SLUG);
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Term & Health Insurance Advisory in Indore',
+  title: 'Term & Health Insurance Services in Indore',
   description: `${srv.bentoSummary} Protect your family wealth in Indore with unbiased term life and health insurance coverage.`,
   path: `/${SLUG}`,
   keywords: ['insurance advisor Indore', 'financial services in Indore', 'term insurance Indore'],
